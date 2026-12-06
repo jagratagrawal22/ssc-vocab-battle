@@ -6,6 +6,7 @@
   <title>SSC Vocab Battle</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.socket.io/4.8.0/socket.io.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -70,9 +71,7 @@
       color: inherit;
     }
 
-    input {
-      font-family: inherit;
-    }
+    input { font-family: inherit; }
 
     .app-shell {
       max-width: 480px;
@@ -99,12 +98,7 @@
       gap: 10px;
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .avatar-circle {
       width: 38px;
@@ -122,32 +116,9 @@
     }
 
     .brand-text { min-width: 0; }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--text-3);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11.5px; font-weight: 500; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .status-pill {
       display: inline-flex;
@@ -162,24 +133,9 @@
       color: var(--text-2);
     }
 
-    .status-pill.live {
-      background: var(--green-soft);
-      border-color: var(--green-border);
-      color: var(--green);
-    }
-
-    .status-pill.connecting {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .status-pill.live { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .status-pill.connecting { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
     .icon-btn {
       width: 34px;
@@ -188,21 +144,21 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-2);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .icon-btn:active { background: var(--surface-soft); }
+    .icon-btn.starred { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .icon-btn.speaking { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
 
     /* ================= MAIN CONTENT ================= */
     .main-pad { padding: 16px; }
-
     .screen { display: none; }
-    .screen.active {
-      display: block;
-      animation: fadeUp 0.18s ease-out;
-    }
+    .screen.active { display: block; animation: fadeUp 0.18s ease-out; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(4px); }
@@ -224,40 +180,13 @@
       gap: 8px;
     }
 
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .section-meta {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-3);
-    }
+    .section-title { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .section-meta { font-size: 11.5px; font-weight: 600; color: var(--text-3); }
 
     /* ================= RANK HERO CARD ================= */
-    .rank-card {
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .rank-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .user-greeting {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
+    .rank-card { padding: 15px 16px; margin-bottom: 12px; }
+    .rank-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+    .user-greeting { font-size: 16.5px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; margin-bottom: 4px; }
 
     .rank-badge {
       display: inline-flex;
@@ -273,44 +202,14 @@
     }
 
     .xp-box { text-align: right; }
+    .xp-val { font-size: 18px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .xp-next { font-size: 11.5px; color: var(--text-3); font-weight: 500; }
 
-    .xp-val {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .xp-next {
-      font-size: 11.5px;
-      color: var(--text-3);
-      font-weight: 500;
-    }
-
-    .progress-track {
-      height: 8px;
-      border-radius: 999px;
-      background: #E2E8F0;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--primary);
-      width: 6%;
-      transition: width 0.35s ease;
-    }
+    .progress-track { height: 8px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: var(--primary); width: 6%; transition: width 0.35s ease; }
 
     /* ================= 3-COLUMN STATS ================= */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
     .stat-tile {
       border-radius: var(--radius-md);
       padding: 11px 10px;
@@ -318,147 +217,71 @@
       background: var(--surface);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .stat-tile.streak { background: var(--amber-soft); border-color: var(--amber-border); }
     .stat-tile.winrate { background: var(--green-soft); border-color: var(--green-border); }
     .stat-tile.battles { background: var(--primary-soft); border-color: var(--primary-border); }
-
-    .stat-top {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-2);
-    }
-
+    .stat-top { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--text-2); }
     .stat-tile.streak .stat-top { color: #92400E; }
     .stat-tile.winrate .stat-top { color: #065F46; }
     .stat-tile.battles .stat-top { color: #1E40AF; }
+    .stat-num { font-size: 18.5px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
-    .stat-num {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    /* ================= SPECIAL MODES ROW (SURVIVAL + GROUP ROOM) ================= */
-    .modes-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
+    /* ================= 2x2 MODES GRID ================= */
+    .modes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
 
     .mode-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 13px 12px;
+      padding: 12px;
       text-align: left;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.15s ease, transform 0.1s ease;
+      gap: 7px;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .mode-card:active {
-      transform: scale(0.985);
-      background: var(--surface-soft);
-    }
+    .mode-card:active { transform: scale(0.985); }
+    .mode-card.blitz { border-color: var(--amber-border); background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%); }
+    .mode-card.survival { border-color: var(--red-border); background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F8 100%); }
+    .mode-card.flashcards { border-color: var(--green-border); background: linear-gradient(180deg, #FFFFFF 0%, #F4FDF9 100%); }
+    .mode-card.group { border-color: var(--purple-border); background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%); }
 
-    .mode-card.survival {
-      border-color: var(--red-border);
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F7 100%);
-    }
+    .mode-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .mode-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; }
 
-    .mode-card.group {
-      border-color: var(--purple-border);
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8FF 100%);
-    }
+    .mode-card.blitz .mode-icon { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .mode-card.survival .mode-icon { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .mode-card.flashcards .mode-icon { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+    .mode-card.group .mode-icon { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border); }
 
-    .mode-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
+    .mode-pill { font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .mode-card.blitz .mode-pill { background: var(--amber-soft); color: #92400E; }
+    .mode-card.survival .mode-pill { background: var(--red-soft); color: var(--red); }
+    .mode-card.flashcards .mode-pill { background: var(--green-soft); color: var(--green); }
+    .mode-card.group .mode-pill { background: var(--purple-soft); color: var(--purple); }
 
-    .mode-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .mode-card.survival .mode-icon {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid var(--red-border);
-    }
-
-    .mode-card.group .mode-icon {
-      background: var(--purple-soft);
-      color: var(--purple);
-      border: 1px solid var(--purple-border);
-    }
-
-    .mode-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .mode-card.survival .mode-pill {
-      background: var(--red-soft);
-      color: var(--red);
-    }
-
-    .mode-card.group .mode-pill {
-      background: var(--purple-soft);
-      color: var(--purple);
-    }
-
-    .mode-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .mode-sub {
-      font-size: 11.5px;
-      color: var(--text-3);
-      line-height: 1.35;
-    }
+    .mode-title { font-size: 13.5px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .mode-sub { font-size: 11px; color: var(--text-3); line-height: 1.35; }
 
     /* ================= CATEGORY LIST ================= */
-    .cat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .cat-list { display: flex; flex-direction: column; gap: 9px; }
 
     .cat-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 13px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      gap: 10px;
       text-align: left;
       width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .cat-card.selected {
@@ -467,16 +290,10 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
     }
 
-    .cat-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
+    .cat-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .cat-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -487,28 +304,20 @@
       color: var(--text-2);
     }
 
-    .cat-card.selected .cat-icon {
-      background: var(--primary-soft);
-      border-color: var(--primary-border);
-      color: var(--primary);
-    }
-
+    .cat-card.selected .cat-icon { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
     .cat-info { min-width: 0; }
+    .cat-name { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; display: flex; align-items: center; gap: 6px; }
+    .cat-desc { font-size: 11.5px; color: var(--text-3); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .cat-name {
-      font-size: 14px;
+    .new-tag {
+      font-size: 9.5px;
       font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.01em;
-    }
-
-    .cat-desc {
-      font-size: 12px;
-      color: var(--text-3);
-      margin-top: 1px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #92400E;
+      border: 1px solid var(--amber-border);
     }
 
     .cat-action {
@@ -522,27 +331,35 @@
       flex-shrink: 0;
     }
 
-    .cat-card.selected .cat-action {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
+    .cat-card.selected .cat-action { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
+
+    /* ================= INLINE GROUP SHARE BANNER ================= */
+    .inline-share-banner {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
     }
 
+    .inline-share-banner:active { background: var(--surface-soft); }
+
     /* ================= BUTTONS ================= */
-    .friend-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-top: 14px;
-    }
+    .friend-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px; }
 
     .btn-primary {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-radius: var(--radius-md);
       background: var(--primary);
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -553,25 +370,11 @@
     }
 
     .btn-primary:active { background: var(--primary-hover); transform: scale(0.99); }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-danger {
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background: var(--red);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-secondary {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       background: var(--surface);
       border: 1px solid var(--border-strong);
@@ -587,12 +390,12 @@
     .btn-secondary:active { background: var(--surface-soft); }
 
     .btn-ghost {
-      padding: 9px 13px;
+      padding: 8px 12px;
       border-radius: var(--radius-md);
       background: var(--surface-soft);
       border: 1px solid var(--border);
       color: var(--text-2);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -679,15 +482,9 @@
     }
 
     .nav-battle-btn:active { transform: scale(0.94); background: var(--primary-hover); }
+    .nav-battle-label { font-size: 11px; font-weight: 700; color: var(--primary); margin-top: 32px; }
 
-    .nav-battle-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      margin-top: 32px;
-    }
-
-    /* ================= TABS / PILLS ================= */
+    /* ================= PILLS, CHIPS, LISTS ================= */
     .pill-tabs {
       display: inline-flex;
       background: var(--surface);
@@ -697,26 +494,26 @@
       gap: 3px;
     }
 
-    .pill-tab {
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-size: 12px;
+    .pill-tab { padding: 6px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--text-3); }
+    .pill-tab.active { background: var(--primary); color: #FFFFFF; }
+
+    .exam-chip {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11px;
       font-weight: 600;
-      color: var(--text-3);
     }
 
-    .pill-tab.active {
-      background: var(--primary);
-      color: #FFFFFF;
-    }
+    .exam-chip.red { background: var(--red-soft); color: var(--red); }
+    .exam-chip.green { background: var(--green-soft); color: var(--green); }
+    .exam-chip.amber { background: var(--amber-soft); color: #92400E; }
+    .exam-chip.purple { background: var(--purple-soft); color: var(--purple); }
 
     /* ================= LEADERBOARD ================= */
-    .lb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .lb-list { display: flex; flex-direction: column; gap: 8px; }
     .lb-row {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -728,17 +525,8 @@
       gap: 10px;
     }
 
-    .lb-row.me {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .lb-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .lb-row.me { border-color: var(--primary); background: var(--primary-soft); }
+    .lb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
     .lb-rank {
       width: 28px;
@@ -759,36 +547,16 @@
     .lb-rank.top1 { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
     .lb-rank.top2 { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }
     .lb-rank.top3 { background: #FFEDD5; border-color: #FDBA74; color: #9A3412; }
+    .lb-name { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-sub { font-size: 11.5px; color: var(--text-3); font-weight: 500; }
+    .lb-xp { font-size: 14px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
-    .lb-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lb-sub {
-      font-size: 11.5px;
-      color: var(--text-3);
-      font-weight: 500;
-    }
-
-    .lb-xp {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    /* ================= MISTAKES VAULT ================= */
-    .revision-hero {
+    /* ================= VAULT (MISTAKES + STARRED + PDF EXPORT) ================= */
+    .vault-hero {
       background: var(--surface);
       border: 1.5px solid var(--primary-border);
       border-radius: var(--radius-lg);
-      padding: 15px;
+      padding: 14px;
       margin-bottom: 14px;
       display: flex;
       flex-direction: column;
@@ -803,28 +571,16 @@
       margin-bottom: 10px;
     }
 
-    .exam-chip {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 600;
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 8px;
     }
 
-    .exam-chip.red { background: var(--red-soft); color: var(--red); }
-    .exam-chip.green { background: var(--green-soft); color: var(--green); }
-    .exam-chip.purple { background: var(--purple-soft); color: var(--purple); }
-
-    .mistake-q {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
+    .card-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .mistake-q { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
     .mistake-ans {
       display: inline-flex;
       align-items: center;
@@ -839,16 +595,10 @@
       margin-bottom: 8px;
     }
 
-    .mistake-exp {
-      font-size: 12.5px;
-      color: var(--text-2);
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
+    .mistake-exp { font-size: 12.5px; color: var(--text-2); line-height: 1.5; margin-bottom: 10px; }
 
     /* ================= ROADMAP ================= */
     .tier-list { display: flex; flex-direction: column; gap: 8px; }
-
     .tier-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -959,7 +709,6 @@
     }
 
     .vs-player { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-
     .vs-avatar {
       width: 52px;
       height: 52px;
@@ -975,18 +724,9 @@
     }
 
     .vs-avatar.opp { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .vs-badge { font-size: 12px; font-weight: 800; color: var(--text-3); background: var(--surface-soft); border: 1px solid var(--border); padding: 5px 9px; border-radius: 999px; }
 
-    .vs-badge {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-3);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      padding: 5px 9px;
-      border-radius: 999px;
-    }
-
-    /* ================= ARENA COMMON STYLES ================= */
+    /* ================= LIVE ARENA ================= */
     .arena-scorebar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -996,31 +736,17 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .score-side { display: flex; flex-direction: column; }
     .score-side.right { text-align: right; align-items: flex-end; }
-
-    .score-name {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-3);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .score-pts {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-
+    .score-name { font-size: 11.5px; font-weight: 600; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .score-pts { font-size: 19px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
     .score-pts.you { color: var(--primary); }
     .score-pts.fire { color: var(--red); }
     .score-pts.green { color: var(--green); }
+    .score-pts.amber { color: var(--amber); }
 
     .round-pill {
       padding: 4px 10px;
@@ -1031,59 +757,41 @@
       font-weight: 700;
       color: var(--text-2);
       font-variant-numeric: tabular-nums;
+      position: relative;
     }
 
-    .timer-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .timer-track {
-      flex: 1;
-      height: 7px;
-      border-radius: 999px;
-      background: #E2E8F0;
-      overflow: hidden;
-    }
-
-    .timer-bar {
-      height: 100%;
-      width: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.1s linear, background-color 0.2s ease;
-    }
-
-    .timer-bar.urgent { background: var(--red); }
-
-    .timer-sec {
-      font-size: 13px;
+    .time-delta-pop {
+      position: absolute;
+      top: -18px;
+      right: -12px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--text);
-      min-width: 30px;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
+      padding: 2px 6px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
     }
+
+    .time-delta-pop.plus { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); opacity: 1; transform: translateY(-4px); }
+    .time-delta-pop.minus { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); opacity: 1; transform: translateY(-4px); }
+
+    .timer-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .timer-track { flex: 1; height: 7px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .timer-bar { height: 100%; width: 100%; background: var(--primary); border-radius: 999px; transition: width 0.1s linear, background-color 0.2s ease; }
+    .timer-bar.urgent { background: var(--red); }
+    .timer-sec { font-size: 13px; font-weight: 800; color: var(--text); min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
 
     .question-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 17px 16px;
-      margin-bottom: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
       box-shadow: var(--shadow-xs);
     }
 
-    .question-text {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.5;
-      letter-spacing: -0.01em;
-    }
-
+    .question-text { font-size: 15.5px; font-weight: 700; color: var(--text); line-height: 1.5; letter-spacing: -0.01em; }
     .options-stack { display: flex; flex-direction: column; gap: 9px; }
 
     .opt-btn {
@@ -1141,7 +849,6 @@
     .exp-banner.show { display: block; animation: fadeUp 0.15s ease; }
     .exp-banner strong { color: var(--text); }
 
-    /* Live Group Mini-Scoreboard */
     .live-board {
       margin-top: 12px;
       background: var(--surface);
@@ -1152,39 +859,123 @@
     }
 
     .live-board.show { display: block; animation: fadeUp 0.15s ease; }
-
-    .live-board-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
+    .live-board-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .live-board-row:last-child { border-bottom: none; }
 
-    /* ================= GROUP LOBBY ================= */
-    .lobby-player-list {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .lobby-player {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
+    /* ================= TINDER-STYLE SWIPE FLASHCARDS ================= */
+    .fc-stage {
+      flex: 1;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
+      position: relative;
+      min-height: 360px;
+      margin: 10px 0 14px;
+      touch-action: pan-y;
     }
 
-    /* ================= RESULT & FULL POST-MATCH REVIEW ================= */
+    .fc-card {
+      width: 100%;
+      min-height: 330px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+      will-change: transform;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .fc-card.dragging { transition: none; }
+
+    .fc-stamp {
+      position: absolute;
+      top: 18px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .fc-stamp.right { left: 16px; background: var(--green-soft); color: var(--green); border: 2px solid var(--green); transform: rotate(-10deg); }
+    .fc-stamp.left { right: 16px; background: var(--amber-soft); color: #B45309; border: 2px solid var(--amber); transform: rotate(10deg); }
+
+    .fc-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 16px 4px;
+    }
+
+    .fc-question { font-size: 17.5px; font-weight: 700; color: var(--text); line-height: 1.48; }
+
+    .fc-answer-box {
+      background: var(--green-soft);
+      border: 1.5px solid var(--green-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeUp 0.16s ease;
+    }
+
+    .fc-answer-box.show { display: flex; }
+    .fc-answer-word { font-size: 19px; font-weight: 800; color: #065F46; }
+    .fc-answer-exp { font-size: 13px; color: var(--text-2); line-height: 1.45; }
+
+    .fc-controls {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .fc-btn-again {
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      color: #92400E;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .fc-btn-learned {
+      padding: 13px 12px;
+      border-radius: var(--radius-md);
+      background: var(--green-soft);
+      border: 1.5px solid var(--green-border);
+      color: #065F46;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ================= GROUP LOBBY & RESULTS ================= */
+    .lobby-player-list { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .lobby-player { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
     .result-hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1194,40 +985,13 @@
       margin-bottom: 12px;
     }
 
-    .result-tag {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
+    .result-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
     .result-tag.win { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
     .result-tag.loss { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
     .result-tag.draw { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
-
-    .result-title {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-
-    .result-scores {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .result-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 11px;
-    }
-
+    .result-title { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .result-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .result-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 11px; }
     .result-box .lbl { font-size: 11.5px; color: var(--text-3); font-weight: 600; }
     .result-box .val { font-size: 22px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 2px; }
 
@@ -1244,45 +1008,13 @@
       border: 1px solid var(--primary-border);
     }
 
-    .review-section {
-      margin-top: 18px;
-    }
-
-    .review-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px;
-      margin-bottom: 10px;
-    }
-
+    .review-section { margin-top: 18px; }
+    .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px; margin-bottom: 10px; }
     .review-card.wrong-border { border-left: 3.5px solid var(--red); }
     .review-card.correct-border { border-left: 3.5px solid var(--green); }
-
-    .review-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .review-q {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-      line-height: 1.45;
-    }
-
-    .review-line {
-      font-size: 12.5px;
-      padding: 6px 9px;
-      border-radius: 7px;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
+    .review-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .review-q { font-size: 13.5px; font-weight: 700; color: var(--text); margin-bottom: 8px; line-height: 1.45; }
+    .review-line { font-size: 12.5px; padding: 6px 9px; border-radius: 7px; margin-bottom: 6px; font-weight: 600; }
     .review-line.yours-wrong { background: var(--red-soft); color: #991B1B; border: 1px solid var(--red-border); }
     .review-line.ans-correct { background: var(--green-soft); color: #065F46; border: 1px solid var(--green-border); }
     .review-exp { font-size: 12px; color: var(--text-2); line-height: 1.45; margin-top: 4px; }
@@ -1317,25 +1049,14 @@
 
     .sheet-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
     .sheet-sub { font-size: 13px; color: var(--text-3); margin-bottom: 14px; }
-
-    .text-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border-strong);
-      font-size: 14.5px;
-      color: var(--text);
-      outline: none;
-      margin-bottom: 12px;
-    }
-
+    .text-input { width: 100%; padding: 12px 14px; border-radius: var(--radius-md); border: 1.5px solid var(--border-strong); font-size: 14.5px; color: var(--text); outline: none; margin-bottom: 12px; }
     .text-input:focus { border-color: var(--primary); }
 
     .empty-box {
       background: var(--surface);
       border: 1px dashed var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: 28px 18px;
+      padding: 26px 18px;
       text-align: center;
       color: var(--text-3);
       font-size: 13.5px;
@@ -1383,7 +1104,7 @@
         <div class="avatar-circle" id="headerAvatar">SB</div>
         <div class="brand-text">
           <div class="brand-title" id="appTitle">SSC Vocab Battle</div>
-          <div class="brand-sub">1v1, Survival &amp; Group PYQ Arena</div>
+          <div class="brand-sub">1v1 • 60s Blitz • Flashcards • Groups</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -1453,37 +1174,63 @@
           </div>
         </div>
 
-        <!-- NEW: SURVIVAL SUDDEN DEATH + GROUP STUDY ROOM -->
+        <!-- 2x2 MODES GRID -->
         <div class="modes-grid">
+          <button class="mode-card blitz" id="startBlitzBtn" type="button">
+            <div class="mode-head">
+              <div class="mode-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+              </div>
+              <span class="mode-pill" id="bestBlitzPill">Best: 0</span>
+            </div>
+            <div>
+              <div class="mode-title">60s Time Attack</div>
+              <div class="mode-sub">+2s right • -3s wrong Blitz</div>
+            </div>
+          </button>
+
           <button class="mode-card survival" id="startSurvivalBtn" type="button">
             <div class="mode-head">
               <div class="mode-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
               </div>
               <span class="mode-pill" id="bestSurvivalPill">Best: 0</span>
             </div>
             <div>
               <div class="mode-title">Survival Mode</div>
-              <div class="mode-sub">Solo Sudden Death • 1 mistake = Out</div>
+              <div class="mode-sub">Sudden Death • 1 wrong = Out</div>
+            </div>
+          </button>
+
+          <button class="mode-card flashcards" id="startFlashcardsBtn" type="button">
+            <div class="mode-head">
+              <div class="mode-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="15" height="18" rx="2"/><path d="M18 8h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8"/></svg>
+              </div>
+              <span class="mode-pill">Commute</span>
+            </div>
+            <div>
+              <div class="mode-title">Swipe Flashcards</div>
+              <div class="mode-sub">Untimed swipe + Audio TTS</div>
             </div>
           </button>
 
           <button class="mode-card group" id="openGroupSheetBtn" type="button">
             <div class="mode-head">
               <div class="mode-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
               <span class="mode-pill">2–10 Friends</span>
             </div>
             <div>
               <div class="mode-title">Group Study Room</div>
-              <div class="mode-sub">Live multi-friend PYQ scoreboard</div>
+              <div class="mode-sub">Live multi-friend scoreboard</div>
             </div>
           </button>
         </div>
 
         <div class="section-head">
-          <div class="section-title">Select Battle Category</div>
+          <div class="section-title">Select Category</div>
           <div class="section-meta" style="color:var(--green);">Anti-Repeat Active</div>
         </div>
 
@@ -1509,6 +1256,19 @@
               <div class="cat-info">
                 <div class="cat-name">Synonyms &amp; Antonyms</div>
                 <div class="cat-desc">Most repeated SSC vocabulary</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="spelling" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4-14 4 14"/><path d="M5.5 15h5"/><path d="M14 14h6"/><path d="m15 10 5 8"/><path d="m20 10-5 8"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">Spelling &amp; Confusing Words <span class="new-tag">Trap</span></div>
+                <div class="cat-desc">Elude/Allude, Accommodation, Bureaucracy</div>
               </div>
             </div>
             <span class="cat-action">Select</span>
@@ -1559,18 +1319,33 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
             <span>Challenge 1v1 Friend</span>
           </button>
-          <button class="btn-secondary" id="openJoinSheetBtn" type="button" style="width:auto; padding:12px 14px;">
+          <button class="btn-secondary" id="openJoinSheetBtn" type="button" style="width:auto; padding:11px 14px;">
             Join Code
           </button>
         </div>
+
+        <!-- TELEGRAM INLINE BATTLE CARD TRIGGER -->
+        <button class="inline-share-banner" id="inlineBattleShareBtn" type="button">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <div class="cat-icon" style="background:var(--primary-soft); border-color:var(--primary-border); color:var(--primary);">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:13.5px; font-weight:700; color:var(--text);">Drop Battle Card in Any Group</div>
+              <div style="font-size:11.5px; color:var(--text-3);">Send live PYQ quiz cards via @shinchanvocabbot</div>
+            </div>
+          </div>
+          <span style="font-size:12px; font-weight:700; color:var(--primary); flex-shrink:0;">Share →</span>
+        </button>
       </section>
 
       <!-- 2. LEADERBOARD -->
       <section class="screen" id="screen-leaderboard">
         <div class="section-head" style="margin-top:4px;">
           <div class="pill-tabs" id="lbModeTabs">
-            <button class="pill-tab active" data-lb="xp" type="button">Overall XP</button>
-            <button class="pill-tab" data-lb="survival" type="button">Survival Best</button>
+            <button class="pill-tab active" data-lb="xp" type="button">XP</button>
+            <button class="pill-tab" data-lb="blitz" type="button">60s Blitz</button>
+            <button class="pill-tab" data-lb="survival" type="button">Survival</button>
           </div>
           <button class="btn-ghost" id="refreshLbBtn" type="button" style="padding:6px 10px; font-size:12px;">Refresh</button>
         </div>
@@ -1579,23 +1354,29 @@
         </div>
       </section>
 
-      <!-- 3. MISTAKES VAULT (+ REVISION QUIZ) -->
+      <!-- 3. VAULT (MISTAKES + STARRED CHEAT-SHEET + 1-TAP PDF EXPORT) -->
       <section class="screen" id="screen-mistakes">
         <div class="section-head" style="margin-top:4px;">
-          <div class="section-title">Mistake Vault</div>
-          <div class="section-meta" id="mistakeCountMeta">0 to revise</div>
+          <div class="pill-tabs" id="vaultTabs">
+            <button class="pill-tab active" data-vtab="mistakes" type="button" id="vTabMistakes">Mistakes (0)</button>
+            <button class="pill-tab" data-vtab="starred" type="button" id="vTabStarred">Starred (0)</button>
+          </div>
+          <button class="btn-ghost" id="openPdfSheetBtn" type="button" style="padding:6px 10px; font-size:12px; color:var(--primary); border-color:var(--primary-border); background:var(--primary-soft);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>PDF</span>
+          </button>
         </div>
 
-        <div class="revision-hero" id="revisionHeroCard">
-          <div>
-            <div style="font-size:15px; font-weight:700; color:var(--text);">Spaced Repetition Revision Quiz</div>
-            <div style="font-size:12.5px; color:var(--text-2); margin-top:2px;">Answer your saved mistakes correctly to earn +5 XP each and auto-clear them from your vault.</div>
+        <div class="vault-hero" id="vaultHeroCard">
+          <div id="vaultHeroTextWrap">
+            <div style="font-size:14.5px; font-weight:700; color:var(--text);" id="vaultHeroTitle">Spaced Repetition Revision Quiz</div>
+            <div style="font-size:12px; color:var(--text-2); margin-top:2px;" id="vaultHeroSub">Answer saved mistakes correctly to earn +5 XP each and auto-clear them.</div>
           </div>
           <button class="btn-primary" id="startMistakeQuizBtn" type="button">Start Revision Quiz</button>
         </div>
 
         <div id="mistakesList">
-          <div class="empty-box">No mistakes saved yet. Wrong answers from your battles appear here for quick revision.</div>
+          <div class="empty-box">No items saved yet.</div>
         </div>
       </section>
 
@@ -1640,7 +1421,7 @@
       <button class="nav-item" data-tab="mistakes" type="button">
         <span class="nav-badge" id="mistakesBadge">0</span>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-        <span>Mistakes</span>
+        <span>Vault</span>
       </button>
 
       <button class="nav-item" data-tab="roadmap" type="button">
@@ -1679,7 +1460,7 @@
           <div class="exam-chip purple" style="margin-bottom:4px;">Group Study Room</div>
           <h2 style="font-size:19px; font-weight:800; letter-spacing:-0.02em;" id="groupLobbyCat">One Word Substitution</h2>
         </div>
-        <button class="btn-ghost" id="leaveGroupBtn" type="button" style="padding:7px 12px; font-size:12.5px;">Leave</button>
+        <button class="btn-ghost" id="leaveGroupBtn" type="button">Leave</button>
       </div>
 
       <div class="card" style="padding:14px; text-align:center; margin-bottom:12px;">
@@ -1687,7 +1468,7 @@
         <div class="code-pill" id="groupCodeText" style="display:inline-block; margin-bottom:12px;">grp_xxxxxx</div>
         <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
           <button class="btn-primary" id="shareGroupBtn" type="button">Share in Telegram Group</button>
-          <button class="btn-secondary" id="copyGroupBtn" type="button" style="width:auto; padding:12px 14px;">Copy</button>
+          <button class="btn-secondary" id="copyGroupBtn" type="button" style="width:auto; padding:11px 14px;">Copy</button>
         </div>
       </div>
 
@@ -1711,7 +1492,7 @@
   <div class="overlay" id="overlay-vs">
     <div class="overlay-inner">
       <div class="center-box">
-        <div class="exam-chip" style="margin-bottom:0;">Match Found • Starting Soon</div>
+        <div class="exam-chip">Match Found • Starting Soon</div>
         <div class="vs-card">
           <div class="vs-player">
             <div class="vs-avatar" id="vsYouAvatar">YO</div>
@@ -1730,7 +1511,7 @@
     </div>
   </div>
 
-  <!-- OVERLAY 4: UNIFIED LIVE ARENA (1v1, GROUP, SURVIVAL, MISTAKE QUIZ) -->
+  <!-- OVERLAY 4: UNIFIED LIVE ARENA (1v1, BLITZ, SURVIVAL, GROUP, MISTAKE QUIZ) -->
   <div class="overlay" id="overlay-battle">
     <div class="overlay-inner">
       <div class="arena-scorebar">
@@ -1738,7 +1519,10 @@
           <span class="score-name" id="arenaLeftLabel">You</span>
           <span class="score-pts you" id="arenaLeftVal">0</span>
         </div>
-        <div class="round-pill" id="arenaCenterPill">Q 1 / 10</div>
+        <div class="round-pill" id="arenaCenterPill">
+          <span id="arenaCenterText">Q 1 / 10</span>
+          <span class="time-delta-pop" id="timeDeltaPop">+2s</span>
+        </div>
         <div class="score-side right">
           <span class="score-name" id="arenaRightLabel">Opponent</span>
           <span class="score-pts" id="arenaRightVal">0</span>
@@ -1758,7 +1542,17 @@
       </div>
 
       <div class="question-card">
-        <div class="exam-chip" id="arenaExamTag">SSC PYQ</div>
+        <div class="card-top-bar">
+          <span class="exam-chip" id="arenaExamTag">SSC PYQ</span>
+          <div class="card-tools">
+            <button class="icon-btn" id="arenaSpeakBtn" type="button" title="Pronounce word" aria-label="Pronounce word" style="width:30px; height:30px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <button class="icon-btn" id="arenaStarBtn" type="button" title="Star for Cheat-Sheet" aria-label="Star question" style="width:30px; height:30px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+          </div>
+        </div>
         <div class="question-text" id="arenaQuestion">Loading question...</div>
       </div>
 
@@ -1768,7 +1562,6 @@
         <strong id="arenaExpTitle">Explanation:</strong> <span id="arenaExpText"></span>
       </div>
 
-      <!-- Group Live Round Standings -->
       <div class="live-board" id="groupLiveBoard">
         <div style="font-size:12px; font-weight:700; color:var(--text-2); margin-bottom:6px;">Live Room Standings</div>
         <div id="groupLiveRows"></div>
@@ -1776,7 +1569,68 @@
     </div>
   </div>
 
-  <!-- OVERLAY 5: RESULT + FULL POST-MATCH REVIEW -->
+  <!-- OVERLAY 5: TINDER-STYLE SWIPE FLASHCARDS (COMMUTE MODE) -->
+  <div class="overlay" id="overlay-flashcards">
+    <div class="overlay-inner">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <div>
+          <div class="exam-chip green" style="margin-bottom:3px;">Commute Mode • Untimed</div>
+          <div style="font-size:16px; font-weight:800;" id="fcHeaderTitle">Swipe Flashcards</div>
+        </div>
+        <button class="btn-ghost" id="closeFlashcardsBtn" type="button">Done</button>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:600; color:var(--text-3); margin-bottom:6px;">
+        <span id="fcCounterText">Card 1 / 20</span>
+        <span id="fcLearnedText" style="color:var(--green);">Learned: 0 (+0 XP)</span>
+      </div>
+      <div class="progress-track" style="height:6px;">
+        <div class="progress-fill" id="fcProgressFill" style="width:5%; background:var(--green);"></div>
+      </div>
+
+      <div class="fc-stage" id="fcStage">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-stamp right" id="fcStampRight">YAAD HO GAYA ✓</div>
+          <div class="fc-stamp left" id="fcStampLeft">DOBARA DIKHAO ↻</div>
+
+          <div class="card-top-bar" style="margin-bottom:0;">
+            <span class="exam-chip" id="fcExamTag">SSC PYQ</span>
+            <div class="card-tools">
+              <button class="icon-btn" id="fcSpeakBtn" type="button" title="Pronounce" style="width:32px; height:32px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+              <button class="icon-btn" id="fcStarBtn" type="button" title="Star for Cheat-Sheet" style="width:32px; height:32px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="fc-body" id="fcTapArea">
+            <div class="fc-question" id="fcQuestion">Loading flashcards...</div>
+            <div class="fc-answer-box" id="fcAnswerBox">
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--green);">Correct Answer</div>
+              <div class="fc-answer-word" id="fcAnswerWord"></div>
+              <div class="fc-answer-exp" id="fcAnswerExp"></div>
+            </div>
+            <div id="fcFlipHint" style="font-size:12px; color:var(--text-3); font-weight:500;">Tap card to flip &amp; reveal answer</div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-3); font-weight:600;">
+            <span>← Swipe Left: Revise Again</span>
+            <span>Swipe Right: Learned →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <button class="fc-btn-again" id="fcAgainBtn" type="button">↻ Again</button>
+        <button class="btn-secondary" id="fcFlipBtn" type="button" style="width:auto; padding:12px 16px;">Flip</button>
+        <button class="fc-btn-learned" id="fcLearnedBtn" type="button">✓ Learned</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY 6: RESULT + FULL POST-MATCH REVIEW -->
   <div class="overlay" id="overlay-result">
     <div class="overlay-inner">
       <div class="result-hero">
@@ -1795,7 +1649,6 @@
         <div class="xp-delta-pill" id="resXpDelta">+30 XP • Aspirant</div>
       </div>
 
-      <!-- Optional Group Standings Card -->
       <div id="resGroupStandingsWrap" style="display:none; margin-bottom:14px;">
         <div class="section-head" style="margin-top:4px;">
           <div class="section-title">Final Group Standings</div>
@@ -1808,7 +1661,6 @@
         <button class="btn-primary" id="playAgainBtn" type="button">Play Again</button>
       </div>
 
-      <!-- POST-MATCH FULL REVIEW -->
       <div class="review-section" id="reviewSection" style="display:none;">
         <div class="section-head">
           <div class="section-title">Full Match Review</div>
@@ -1823,7 +1675,7 @@
     </div>
   </div>
 
-  <!-- BOTTOM SHEET 1: JOIN CODE (1v1 OR GROUP) -->
+  <!-- BOTTOM SHEET 1: JOIN CODE -->
   <div class="sheet-backdrop" id="joinSheet">
     <div class="sheet-box">
       <div class="sheet-title">Join Battle or Group Room</div>
@@ -1836,7 +1688,7 @@
     </div>
   </div>
 
-  <!-- BOTTOM SHEET 2: CREATE / JOIN GROUP STUDY ROOM -->
+  <!-- BOTTOM SHEET 2: GROUP STUDY ROOM -->
   <div class="sheet-backdrop" id="groupSheet">
     <div class="sheet-box">
       <div class="sheet-title">Group Study Room (2–10 Friends)</div>
@@ -1855,6 +1707,21 @@
         <button class="btn-primary" id="createGroupRoomBtn" type="button">Create Group Room</button>
         <button class="btn-secondary" id="joinGroupFromSheetBtn" type="button">Join Existing Room Code</button>
         <button class="btn-ghost" id="closeGroupSheetBtn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET 3: 1-TAP PDF CHEAT-SHEET EXPORT -->
+  <div class="sheet-backdrop" id="pdfSheet">
+    <div class="sheet-box">
+      <div class="sheet-title">Export Revision Cheat-Sheet (PDF)</div>
+      <div class="sheet-sub">Clean printable PDF of your Starred &amp; Mistake PYQs — delivered directly to your Telegram chat + download.</div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn-primary" id="exportPdfAllBtn" type="button">Export All (Starred + Mistakes)</button>
+        <button class="btn-secondary" id="exportPdfStarredBtn" type="button">Export Starred Only</button>
+        <button class="btn-secondary" id="exportPdfMistakesBtn" type="button">Export Mistakes Only</button>
+        <button class="btn-ghost" id="closePdfSheetBtn" type="button">Cancel</button>
       </div>
     </div>
   </div>
@@ -1888,6 +1755,7 @@
       const CATEGORY_LABELS = {
         ows: 'One Word Substitution',
         synonyms: 'Synonyms & Antonyms',
+        spelling: 'Spelling & Confusing Words',
         idioms: 'Idioms & Phrases',
         static_gk: 'Static GK',
         mix: 'Mix Rapid-Fire'
@@ -1914,40 +1782,46 @@
           firstName: (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || 'Aspirant',
           xp: 0,
           rank: 'Aspirant',
-          stats: { played: 0, won: 0, lost: 0, currentStreak: 0, bestStreak: 0, bestSurvival: 0 },
-          mistakes: []
+          stats: { played: 0, won: 0, lost: 0, currentStreak: 0, bestStreak: 0, bestSurvival: 0, bestBlitz: 0 },
+          mistakes: [],
+          starred: []
         },
         selectedCategory: 'ows',
         groupQCount: 10,
         activeTab: 'home',
+        vaultTab: 'mistakes',
         lbMode: 'xp',
         soundOn: localStorage.getItem('ssc_sound') !== 'off',
-        arenaMode: '1v1', // '1v1' | 'group' | 'survival' | 'mistake'
+        arenaMode: '1v1',
         lastMode: '1v1',
         roomCode: null,
         groupRoomCode: null,
         opponentName: 'Opponent',
         answeredThisRound: false,
         pickedIndex: null,
+        currentArenaItem: null,
         timerInterval: null,
-        pendingStartCode: null,
+        blitzEndAt: 0,
+        pendingStartParam: null,
         lastReview: [],
-        reviewFilter: 'all'
+        reviewFilter: 'all',
+        // Flashcard Deck State
+        fcDeck: [],
+        fcTotalOriginal: 0,
+        fcLearnedIds: [],
+        fcFlipped: false
       };
 
-      // Detect deep-link startapp param (supports both room_... and grp_...)
       (function detectStartParam() {
         const urlParams = new URLSearchParams(window.location.search);
         const fromUrl = urlParams.get('startapp') || urlParams.get('room');
         const fromTg = tg && tg.initDataUnsafe ? tg.initDataUnsafe.start_param : null;
         const code = (fromTg || fromUrl || '').trim();
-        if (code && (code.startsWith('room_') || code.startsWith('grp_'))) {
-          state.pendingStartCode = code;
-        }
+        if (code) state.pendingStartParam = code;
       })();
 
       /* =====================================================================
-         3. HELPERS
+         3. HELPERS & ZERO-SERVER AUDIO PRONUNCIATION (WEB SPEECH API)
          ===================================================================== */
       const $ = (id) => document.getElementById(id);
 
@@ -1963,6 +1837,69 @@
         const parts = String(name || 'AS').trim().split(/\s+/).filter(Boolean);
         if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
         return (parts[0] || 'AS').slice(0, 2).toUpperCase();
+      }
+
+      function isQuestionStarred(qText) {
+        if (!qText || !Array.isArray(state.user.starred)) return false;
+        const key = qText.trim().toLowerCase();
+        return state.user.starred.some((s) => (s.question || '').trim().toLowerCase() === key);
+      }
+
+      function extractSpeakableText(question, answer) {
+        const cleanQ = String(question || '').replace(/\s*\(SSC[^)]*\)\s*$/i, '').trim();
+        const cleanA = String(answer || '').trim();
+
+        // If Synonym/Antonym, pronounce the target vocab word!
+        const synMatch = cleanQ.match(/^(?:Synonym|Antonym)\s+of\s*['"]?([A-Za-z-]+)['"]?/i);
+        if (synMatch && synMatch[1]) {
+          return cleanA ? `${synMatch[1]}. ${cleanA}` : synMatch[1];
+        }
+        // If OWS and answer is known, pronounce the one-word substitute!
+        if (/^OWS/i.test(cleanQ) && cleanA) {
+          return cleanA;
+        }
+        // If Spelling Trap and answer is known, pronounce the correct spelling word!
+        if (/^Spelling Trap/i.test(cleanQ) && cleanA) {
+          return cleanA;
+        }
+        // If Idiom, pronounce the idiom phrase cleanly
+        if (/^Idiom:/i.test(cleanQ)) {
+          return cleanQ.replace(/^Idiom:\s*/i, '').trim();
+        }
+        if (cleanA && cleanA.split(/\s+/).length <= 3 && !cleanQ.includes('_____')) {
+          return cleanA;
+        }
+        return cleanQ.replace(/^(OWS|Confusing Words|Spelling Trap)\s*:\s*/i, '').replace(/_____/g, cleanA || 'blank');
+      }
+
+      function speakText(text, btnEl) {
+        const toSpeak = String(text || '').trim();
+        if (!toSpeak) return;
+        if (!('speechSynthesis' in window)) {
+          showToast('Audio pronunciation is not supported in this browser.');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(toSpeak);
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const preferred = voices.find((v) => /en[-_]IN/i.test(v.lang))
+            || voices.find((v) => /en[-_]GB/i.test(v.lang))
+            || voices.find((v) => /^en/i.test(v.lang));
+          if (preferred) utter.voice = preferred;
+          utter.lang = preferred ? preferred.lang : 'en-IN';
+          utter.rate = 0.92;
+          utter.pitch = 1.0;
+
+          if (btnEl) {
+            btnEl.classList.add('speaking');
+            utter.onend = () => btnEl.classList.remove('speaking');
+            utter.onerror = () => btnEl.classList.remove('speaking');
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          showToast('Audio unavailable on this device.');
+        }
       }
 
       function haptic(type) {
@@ -1990,24 +1927,24 @@
           const now = audioCtx.currentTime;
           if (type === 'correct') {
             osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.start(now);
+            osc.stop(now + 0.17);
+          } else if (type === 'wrong') {
+            osc.frequency.setValueAtTime(240, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
             gain.gain.setValueAtTime(0.08, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
             osc.start(now);
             osc.stop(now + 0.19);
-          } else if (type === 'wrong') {
-            osc.frequency.setValueAtTime(240, now);
-            osc.frequency.exponentialRampToValueAtTime(160, now + 0.15);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-            osc.start(now);
-            osc.stop(now + 0.21);
           } else {
             osc.frequency.setValueAtTime(440, now);
             gain.gain.setValueAtTime(0.04, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
             osc.start(now);
-            osc.stop(now + 0.07);
+            osc.stop(now + 0.06);
           }
         } catch (e) {}
       }
@@ -2027,10 +1964,13 @@
       }
 
       function hideAllOverlays() {
-        ['overlay-search', 'overlay-group-lobby', 'overlay-vs', 'overlay-battle', 'overlay-result'].forEach((id) => {
+        ['overlay-search', 'overlay-group-lobby', 'overlay-vs', 'overlay-battle', 'overlay-flashcards', 'overlay-result'].forEach((id) => {
           $(id).classList.remove('show');
         });
         clearInterval(state.timerInterval);
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
       }
 
       function showOverlay(id) {
@@ -2058,8 +1998,189 @@
         }, 80);
       }
 
+      function startBlitzGlobalClock(timeLeftMs) {
+        state.blitzEndAt = Date.now() + Math.max(0, timeLeftMs);
+        clearInterval(state.timerInterval);
+        const bar = $('arenaTimerBar');
+        const secEl = $('arenaTimerSec');
+
+        const tick = () => {
+          const left = Math.max(0, state.blitzEndAt - Date.now());
+          const pct = Math.min(100, (left / 60000) * 100);
+          bar.style.width = pct + '%';
+          const sec = (left / 1000).toFixed(left < 10000 ? 1 : 0);
+          secEl.textContent = sec + 's';
+          bar.classList.toggle('urgent', left <= 10000);
+          if (left <= 0) clearInterval(state.timerInterval);
+        };
+        tick();
+        state.timerInterval = setInterval(tick, 90);
+      }
+
+      function showTimeDelta(delta) {
+        const pop = $('timeDeltaPop');
+        pop.textContent = delta > 0 ? `+${delta}s` : `${delta}s`;
+        pop.className = 'time-delta-pop ' + (delta > 0 ? 'plus' : 'minus');
+        setTimeout(() => { pop.className = 'time-delta-pop'; }, 550);
+      }
+
+      function toggleStarItem(item) {
+        if (!item || !item.question) return;
+        haptic('light');
+        if (state.socket && state.connected) {
+          state.socket.emit('toggle_star', item);
+        }
+        // Optimistic update
+        const key = item.question.trim().toLowerCase();
+        const idx = (state.user.starred || []).findIndex((s) => (s.question || '').trim().toLowerCase() === key);
+        if (idx !== -1) {
+          state.user.starred.splice(idx, 1);
+          showToast('Removed from Starred Cheat-Sheet');
+          return false;
+        } else {
+          if (!Array.isArray(state.user.starred)) state.user.starred = [];
+          state.user.starred.unshift({
+            question: item.question,
+            correctAnswer: item.correctAnswer || '',
+            options: item.options || [],
+            category: item.category || 'mix',
+            examTag: item.examTag || 'SSC PYQ',
+            explanation: item.explanation || '',
+            addedAt: new Date().toISOString()
+          });
+          showToast('Saved to Starred Cheat-Sheet ★');
+          return true;
+        }
+      }
+
       /* =====================================================================
-         4. RENDERERS
+         4. 1-TAP PDF CHEAT-SHEET GENERATOR (jsPDF + TELEGRAM BOT DM DELIVERY)
+         ===================================================================== */
+      function exportCheatSheetPdf(scope) {
+        const mistakes = Array.isArray(state.user.mistakes) ? state.user.mistakes : [];
+        const starred = Array.isArray(state.user.starred) ? state.user.starred : [];
+
+        let items = [];
+        let titleLabel = 'Complete Revision Cheat-Sheet';
+        if (scope === 'starred') {
+          items = starred;
+          titleLabel = 'Starred Vocab Cheat-Sheet';
+        } else if (scope === 'mistakes') {
+          items = mistakes;
+          titleLabel = 'Mistake Vault Cheat-Sheet';
+        } else {
+          const map = new Map();
+          starred.forEach((s) => map.set((s.question || '').toLowerCase(), { ...s, _src: 'Starred' }));
+          mistakes.forEach((m) => {
+            const k = (m.question || '').toLowerCase();
+            if (!map.has(k)) map.set(k, { ...m, _src: 'Mistake' });
+          });
+          items = Array.from(map.values());
+        }
+
+        if (!items.length) {
+          showToast('No saved questions to export in this filter yet.');
+          return;
+        }
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF engine loading... please retry in 2 seconds.');
+          return;
+        }
+
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+          const pageW = doc.internal.pageSize.getWidth();
+          const pageH = doc.internal.pageSize.getHeight();
+          const margin = 40;
+          const maxW = pageW - margin * 2;
+          let y = 44;
+
+          // Clean EdTech PDF Header
+          doc.setFillColor(37, 99, 235);
+          doc.rect(0, 0, pageW, 74, 'F');
+          doc.setTextColor(255, 255, 255);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(17);
+          doc.text(`SSC VOCAB BATTLE — ${titleLabel.toUpperCase()}`, margin, 34);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(10);
+          const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+          doc.text(`Aspirant: ${state.user.firstName || 'Aspirant'} (${state.user.rank || 'Aspirant'})  |  Total PYQs: ${items.length}  |  Generated: ${dateStr}`, margin, 54);
+
+          y = 96;
+
+          const sanitizePdf = (s) => String(s || '').replace(/[^\x20-\x7E\n]/g, ' ').replace(/\s+/g, ' ').trim();
+
+          items.forEach((item, index) => {
+            const qLines = doc.splitTextToSize(`${index + 1}. ${sanitizePdf(item.question)}`, maxW - 14);
+            const ansLine = `Answer: ${sanitizePdf(item.correctAnswer || '')}   [${sanitizePdf(item.examTag || 'SSC PYQ')}]`;
+            const ansLines = doc.splitTextToSize(ansLine, maxW - 14);
+            const expText = item.explanation ? `Note: ${sanitizePdf(item.explanation)}` : '';
+            const expLines = expText ? doc.splitTextToSize(expText, maxW - 14) : [];
+
+            const blockH = (qLines.length * 14) + (ansLines.length * 13) + (expLines.length * 12) + 22;
+            if (y + blockH > pageH - 42) {
+              doc.addPage();
+              y = 44;
+            }
+
+            // Light card box
+            doc.setDrawColor(226, 232, 240);
+            doc.setFillColor(248, 250, 252);
+            doc.roundedRect(margin, y - 10, maxW, blockH, 6, 6, 'FD');
+
+            doc.setTextColor(15, 23, 42);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10.5);
+            doc.text(qLines, margin + 8, y + 4);
+            y += qLines.length * 14 + 4;
+
+            doc.setTextColor(5, 150, 105);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.text(ansLines, margin + 8, y);
+            y += ansLines.length * 13;
+
+            if (expLines.length) {
+              doc.setTextColor(71, 85, 105);
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(9.5);
+              doc.text(expLines, margin + 8, y + 2);
+              y += expLines.length * 12 + 4;
+            }
+
+            y += 14;
+          });
+
+          // Footer on last page
+          doc.setFontSize(8.5);
+          doc.setTextColor(100, 116, 139);
+          doc.text(`Generated via @${BOT_USERNAME} — SSC Vocab Battle`, margin, pageH - 20);
+
+          const filename = `SSC_Vocab_${scope}_${new Date().toISOString().slice(0, 10)}.pdf`;
+
+          // Send directly to Telegram chat if inside Telegram Mini App (100% reliable on mobile!)
+          if (state.socket && state.connected && tg && tg.initData) {
+            const dataUri = doc.output('datauristring');
+            state.socket.emit('send_pdf_to_telegram', {
+              pdfBase64: dataUri,
+              filename,
+              caption: `📄 ${titleLabel} (${items.length} SSC PYQs) — Exam se pehle fast revision ke liye!`
+            });
+            showToast('Sending PDF to your Telegram chat...');
+          } else {
+            doc.save(filename);
+            showToast('PDF downloaded!');
+          }
+        } catch (err) {
+          showToast('PDF export error: ' + err.message);
+        }
+      }
+
+      /* =====================================================================
+         5. RENDERERS
          ===================================================================== */
       function renderProfile() {
         const u = state.user;
@@ -2070,6 +2191,7 @@
         const won = Number(stats.won || 0);
         const streak = Number(stats.currentStreak || 0);
         const bestSurvival = Number(stats.bestSurvival || 0);
+        const bestBlitz = Number(stats.bestBlitz || 0);
         const winRate = played > 0 ? Math.round((won / played) * 100) : 0;
 
         $('appTitle').textContent = APP_TITLE;
@@ -2081,6 +2203,7 @@
         $('statWinRate').textContent = winRate + '%';
         $('statPlayed').textContent = played;
         $('bestSurvivalPill').textContent = 'Best: ' + bestSurvival;
+        $('bestBlitzPill').textContent = 'Best: ' + bestBlitz;
 
         let currentIdx = 0;
         for (let i = 0; i < RANKS.length; i++) {
@@ -2098,54 +2221,100 @@
           $('xpNextText').textContent = 'Highest Officer Rank Achieved';
         }
 
-        renderMistakes();
+        renderVault();
         renderRoadmap();
       }
 
-      function renderMistakes() {
-        const list = Array.isArray(state.user.mistakes) ? state.user.mistakes : [];
+      function renderVault() {
+        const mistakes = Array.isArray(state.user.mistakes) ? state.user.mistakes : [];
+        const starred = Array.isArray(state.user.starred) ? state.user.starred : [];
+
+        $('vTabMistakes').textContent = `Mistakes (${mistakes.length})`;
+        $('vTabStarred').textContent = `Starred (${starred.length})`;
+
         const badge = $('mistakesBadge');
-        $('mistakeCountMeta').textContent = list.length + ' to revise';
-
-        const quizBtn = $('startMistakeQuizBtn');
-        quizBtn.disabled = list.length === 0;
-        quizBtn.textContent = list.length > 0
-          ? `Start Revision Quiz (${Math.min(10, list.length)} PYQs)`
-          : 'Vault Empty — Play Battles First';
-
-        if (list.length > 0) {
-          badge.textContent = list.length > 99 ? '99+' : String(list.length);
+        if (mistakes.length > 0) {
+          badge.textContent = mistakes.length > 99 ? '99+' : String(mistakes.length);
           badge.classList.add('show');
         } else {
           badge.classList.remove('show');
         }
 
+        const isStarTab = state.vaultTab === 'starred';
+        const heroCard = $('vaultHeroCard');
+        const quizBtn = $('startMistakeQuizBtn');
+
+        if (isStarTab) {
+          $('vaultHeroTitle').textContent = 'Starred Cheat-Sheet & PDF Export';
+          $('vaultHeroSub').textContent = 'Tap ★ on any tough PYQ during battles or flashcards to build your personal exam-day sheet.';
+          quizBtn.textContent = `Export Starred PDF (${starred.length} PYQs)`;
+          quizBtn.disabled = starred.length === 0;
+        } else {
+          $('vaultHeroTitle').textContent = 'Spaced Repetition Revision Quiz';
+          $('vaultHeroSub').textContent = 'Answer saved mistakes correctly to earn +5 XP each and auto-clear them from your vault.';
+          quizBtn.disabled = mistakes.length === 0;
+          quizBtn.textContent = mistakes.length > 0
+            ? `Start Revision Quiz (${Math.min(10, mistakes.length)} PYQs)`
+            : 'Vault Empty — Play Battles First';
+        }
+        heroCard.style.display = 'flex';
+
+        const list = isStarTab ? starred : mistakes;
         const container = $('mistakesList');
         if (!list.length) {
-          container.innerHTML = '<div class="empty-box">No mistakes saved yet. Wrong answers from 1v1, Survival, or Group battles appear here for spaced revision.</div>';
+          container.innerHTML = `<div class="empty-box">${
+            isStarTab
+              ? 'No starred PYQs yet. Tap the ★ star icon on any question in Battle, Review, or Flashcards to bookmark it here.'
+              : 'No mistakes saved yet. Wrong answers from 1v1, 60s Blitz, Survival, or Group battles appear here.'
+          }</div>`;
           return;
         }
 
         container.innerHTML = '';
         list.forEach((m) => {
+          const starredNow = isQuestionStarred(m.question);
           const card = document.createElement('div');
           card.className = 'mistake-card';
           card.innerHTML = `
-            <div class="exam-chip">${escapeHtml(m.examTag || 'SSC PYQ')}</div>
+            <div class="card-top-bar">
+              <span class="exam-chip">${escapeHtml(m.examTag || 'SSC PYQ')}</span>
+              <div class="card-tools">
+                <button class="icon-btn speak-btn" type="button" title="Pronounce" style="width:30px; height:30px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+                <button class="icon-btn star-btn ${starredNow ? 'starred' : ''}" type="button" title="Star" style="width:30px; height:30px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="${starredNow ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              </div>
+            </div>
             <div class="mistake-q">${escapeHtml(m.question || '')}</div>
             <div class="mistake-ans">Answer: ${escapeHtml(m.correctAnswer || '')}</div>
             ${m.explanation ? `<div class="mistake-exp">${escapeHtml(m.explanation)}</div>` : ''}
-            <button class="btn-ghost" type="button" style="width:100%;">Mark as Revised</button>
+            ${!isStarTab ? '<button class="btn-ghost clear-btn" type="button" style="width:100%;">Mark as Revised</button>' : ''}
           `;
-          card.querySelector('button').addEventListener('click', () => {
-            haptic('light');
-            if (state.socket && state.connected) {
-              state.socket.emit('mark_revised', { question: m.question });
-            }
-            state.user.mistakes = state.user.mistakes.filter((item) => item.question !== m.question);
-            renderMistakes();
-            showToast('Cleared from Mistake Vault');
+
+          const speakBtn = card.querySelector('.speak-btn');
+          speakBtn.addEventListener('click', () => {
+            speakText(extractSpeakableText(m.question, m.correctAnswer), speakBtn);
           });
+
+          const starBtn = card.querySelector('.star-btn');
+          starBtn.addEventListener('click', () => {
+            toggleStarItem(m);
+            renderVault();
+          });
+
+          const clearBtn = card.querySelector('.clear-btn');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              haptic('light');
+              if (state.socket && state.connected) state.socket.emit('mark_revised', { question: m.question });
+              state.user.mistakes = state.user.mistakes.filter((item) => item.question !== m.question);
+              renderVault();
+              showToast('Cleared from Mistake Vault');
+            });
+          }
+
           container.appendChild(card);
         });
       }
@@ -2194,12 +2363,22 @@
             const rankClass = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
             const won = u.stats?.won || 0;
             const bestSurv = u.stats?.bestSurvival || 0;
-            const metric = state.lbMode === 'survival'
-              ? `${bestSurv} streak`
-              : `${Number(u.xp || 0).toLocaleString('en-IN')} XP`;
-            const sub = state.lbMode === 'survival'
-              ? `${escapeHtml(u.rank || 'Aspirant')} • ${Number(u.xp || 0).toLocaleString('en-IN')} XP`
-              : `${escapeHtml(u.rank || 'Aspirant')} • ${won} wins`;
+            const bestBlitz = u.stats?.bestBlitz || 0;
+
+            let metric = `${Number(u.xp || 0).toLocaleString('en-IN')} XP`;
+            let metricColor = '';
+            let sub = `${escapeHtml(u.rank || 'Aspirant')} • ${won} wins`;
+
+            if (state.lbMode === 'survival') {
+              metric = `${bestSurv} streak`;
+              metricColor = 'color:var(--red);';
+              sub = `${escapeHtml(u.rank || 'Aspirant')} • ${Number(u.xp || 0).toLocaleString('en-IN')} XP`;
+            } else if (state.lbMode === 'blitz') {
+              metric = `${bestBlitz} PYQs`;
+              metricColor = 'color:var(--amber);';
+              sub = `${escapeHtml(u.rank || 'Aspirant')} • 60s Time Attack`;
+            }
+
             const row = document.createElement('div');
             row.className = 'lb-row' + (isMe ? ' me' : '');
             row.innerHTML = `
@@ -2210,7 +2389,7 @@
                   <div class="lb-sub">${sub}</div>
                 </div>
               </div>
-              <div class="lb-xp" style="${state.lbMode === 'survival' ? 'color:var(--red);' : ''}">${metric}</div>
+              <div class="lb-xp" style="${metricColor}">${metric}</div>
             `;
             container.appendChild(row);
           });
@@ -2263,28 +2442,73 @@
           const yourOptText = item.yourIndex !== null && item.yourIndex !== undefined && item.options
             ? item.options[item.yourIndex]
             : null;
+          const starredNow = isQuestionStarred(item.question);
 
           const statusChip = item.isCorrect
-            ? `<span class="exam-chip green" style="margin:0;">✓ Correct${item.pointsEarned ? ' (+' + item.pointsEarned + ')' : ''}</span>`
-            : `<span class="exam-chip red" style="margin:0;">${yourOptText ? '✕ Wrong' : '⏱ Timed Out'}</span>`;
+            ? `<span class="exam-chip green">✓ Right</span>`
+            : `<span class="exam-chip red">${yourOptText ? '✕ Wrong' : '⏱ Timeout'}</span>`;
 
           card.innerHTML = `
             <div class="review-top">
-              <span class="exam-chip" style="margin:0;">Q${item.qIndex} • ${escapeHtml(item.examTag || 'SSC PYQ')}</span>
-              ${statusChip}
+              <span class="exam-chip">Q${item.qIndex} • ${escapeHtml(item.examTag || 'SSC PYQ')}</span>
+              <div class="card-tools">
+                ${statusChip}
+                <button class="icon-btn speak-btn" type="button" title="Pronounce" style="width:28px; height:28px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+                <button class="icon-btn star-btn ${starredNow ? 'starred' : ''}" type="button" title="Star" style="width:28px; height:28px;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="${starredNow ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              </div>
             </div>
             <div class="review-q">${escapeHtml(item.question)}</div>
             ${!item.isCorrect && yourOptText ? `<div class="review-line yours-wrong">Your Answer: (${letters[item.yourIndex]}) ${escapeHtml(yourOptText)}</div>` : ''}
             <div class="review-line ans-correct">Correct Answer: (${letters[item.correctIndex]}) ${escapeHtml(correctOptText)}</div>
             ${item.explanation ? `<div class="review-exp"><strong>Note:</strong> ${escapeHtml(item.explanation)}</div>` : ''}
           `;
+
+          const spBtn = card.querySelector('.speak-btn');
+          spBtn.addEventListener('click', () => speakText(extractSpeakableText(item.question, correctOptText), spBtn));
+
+          const stBtn = card.querySelector('.star-btn');
+          stBtn.addEventListener('click', () => {
+            const nowStar = toggleStarItem({
+              question: item.question,
+              correctAnswer: correctOptText,
+              options: item.options,
+              category: item.category,
+              examTag: item.examTag,
+              explanation: item.explanation
+            });
+            stBtn.classList.toggle('starred', nowStar);
+            stBtn.querySelector('svg').setAttribute('fill', nowStar ? 'currentColor' : 'none');
+            renderVault();
+          });
+
           container.appendChild(card);
         });
       }
 
-      function renderArenaQuestion(data, onPick) {
+      function syncArenaStarIcon() {
+        const starBtn = $('arenaStarBtn');
+        const starred = state.currentArenaItem && isQuestionStarred(state.currentArenaItem.question);
+        starBtn.classList.toggle('starred', Boolean(starred));
+        starBtn.querySelector('svg').setAttribute('fill', starred ? 'currentColor' : 'none');
+      }
+
+      function renderArenaQuestion(data, onPick, useRoundTimer = true) {
         state.answeredThisRound = false;
         state.pickedIndex = null;
+        state.currentArenaItem = {
+          question: data.question || '',
+          options: data.options || [],
+          category: data.category || state.selectedCategory,
+          examTag: data.examTag || 'SSC PYQ',
+          correctAnswer: '',
+          explanation: ''
+        };
+        syncArenaStarIcon();
+
         $('arenaExamTag').textContent = data.examTag || 'SSC PYQ';
         $('arenaQuestion').textContent = data.question || '';
         $('arenaExpBanner').classList.remove('show');
@@ -2311,11 +2535,15 @@
           optBox.appendChild(btn);
         });
 
-        startTimerBar(data.durationSec || 10);
+        if (useRoundTimer) startTimerBar(data.durationSec || 10);
       }
 
-      function revealArenaAnswer(correctIndex, explanation, titleText) {
-        clearInterval(state.timerInterval);
+      function revealArenaAnswer(correctIndex, explanation, titleText, stopTimer = true) {
+        if (stopTimer) clearInterval(state.timerInterval);
+        if (state.currentArenaItem && state.currentArenaItem.options) {
+          state.currentArenaItem.correctAnswer = state.currentArenaItem.options[correctIndex] || '';
+          state.currentArenaItem.explanation = explanation || '';
+        }
         const buttons = $('arenaOptions').querySelectorAll('.opt-btn');
         buttons.forEach((btn, idx) => {
           btn.disabled = true;
@@ -2331,7 +2559,151 @@
       }
 
       /* =====================================================================
-         5. NAVIGATION & BUTTON HANDLERS
+         6. TINDER-STYLE SWIPE FLASHCARDS ENGINE (COMMUTE MODE)
+         ===================================================================== */
+      function renderCurrentFlashcard() {
+        const deck = state.fcDeck;
+        const cardEl = $('fcCard');
+        cardEl.style.transform = '';
+        cardEl.style.opacity = '1';
+        $('fcStampRight').style.opacity = '0';
+        $('fcStampLeft').style.opacity = '0';
+
+        const learnedCount = state.fcLearnedIds.length;
+        $('fcLearnedText').textContent = `Learned: ${learnedCount} (+${Math.min(40, learnedCount * 2)} XP)`;
+        const pct = state.fcTotalOriginal > 0
+          ? Math.max(5, Math.round((learnedCount / state.fcTotalOriginal) * 100))
+          : 5;
+        $('fcProgressFill').style.width = pct + '%';
+
+        if (!deck.length) {
+          // Deck finished!
+          finishFlashcardsSession();
+          return;
+        }
+
+        const current = deck[0];
+        state.fcFlipped = false;
+        $('fcCounterText').textContent = `${deck.length} cards left in deck`;
+        $('fcExamTag').textContent = current.examTag || 'SSC PYQ';
+        $('fcQuestion').textContent = current.question || '';
+        $('fcAnswerWord').textContent = current.correctAnswer || '';
+        $('fcAnswerExp').textContent = current.explanation || '';
+        $('fcAnswerBox').classList.remove('show');
+        $('fcFlipHint').style.display = 'block';
+
+        const starred = isQuestionStarred(current.question);
+        const stBtn = $('fcStarBtn');
+        stBtn.classList.toggle('starred', starred);
+        stBtn.querySelector('svg').setAttribute('fill', starred ? 'currentColor' : 'none');
+      }
+
+      function flipFlashcard() {
+        if (!state.fcDeck.length) return;
+        state.fcFlipped = !state.fcFlipped;
+        haptic('light');
+        $('fcAnswerBox').classList.toggle('show', state.fcFlipped);
+        $('fcFlipHint').style.display = state.fcFlipped ? 'none' : 'block';
+      }
+
+      function swipeFlashcard(direction) {
+        if (!state.fcDeck.length) return;
+        const cardEl = $('fcCard');
+        const current = state.fcDeck.shift();
+
+        if (direction === 'right') {
+          haptic('success');
+          playTone('correct');
+          if (current._id && !state.fcLearnedIds.includes(current._id)) {
+            state.fcLearnedIds.push(current._id);
+          }
+          $('fcStampRight').style.opacity = '1';
+          cardEl.style.transform = 'translateX(120%) rotate(14deg)';
+          cardEl.style.opacity = '0';
+        } else {
+          haptic('light');
+          playTone('click');
+          // Re-insert 3–4 slots later for spaced recall
+          const insertPos = Math.min(state.fcDeck.length, 3);
+          state.fcDeck.splice(insertPos, 0, current);
+          $('fcStampLeft').style.opacity = '1';
+          cardEl.style.transform = 'translateX(-120%) rotate(-14deg)';
+          cardEl.style.opacity = '0';
+        }
+
+        setTimeout(() => renderCurrentFlashcard(), 210);
+      }
+
+      function finishFlashcardsSession() {
+        const learned = state.fcLearnedIds.length;
+        if (learned > 0 && state.socket && state.connected) {
+          state.socket.emit('flashcard_progress', { learnedIds: state.fcLearnedIds });
+        }
+        hideAllOverlays();
+        if (learned > 0) {
+          showToast(`Commute session complete! ${learned} PYQs learned (+${Math.min(40, learned * 2)} XP)`);
+        } else {
+          showToast('Flashcard session closed.');
+        }
+        state.fcDeck = [];
+        state.fcLearnedIds = [];
+      }
+
+      // Pointer / Touch Swipe Physics for Flashcards
+      (function setupFlashcardSwipe() {
+        const card = $('fcCard');
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+        let moved = false;
+
+        const onStart = (clientX, target) => {
+          if (target.closest('button')) return;
+          startX = clientX;
+          currentX = 0;
+          isDragging = true;
+          moved = false;
+          card.classList.add('dragging');
+        };
+
+        const onMove = (clientX) => {
+          if (!isDragging) return;
+          currentX = clientX - startX;
+          if (Math.abs(currentX) > 8) moved = true;
+          const rot = Math.max(-18, Math.min(18, currentX * 0.06));
+          card.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
+          const ratio = Math.min(1, Math.abs(currentX) / 90);
+          $('fcStampRight').style.opacity = currentX > 20 ? String(ratio) : '0';
+          $('fcStampLeft').style.opacity = currentX < -20 ? String(ratio) : '0';
+        };
+
+        const onEnd = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          card.classList.remove('dragging');
+          if (currentX > 85) {
+            swipeFlashcard('right');
+          } else if (currentX < -85) {
+            swipeFlashcard('left');
+          } else {
+            card.style.transform = '';
+            $('fcStampRight').style.opacity = '0';
+            $('fcStampLeft').style.opacity = '0';
+            if (!moved) flipFlashcard();
+          }
+        };
+
+        card.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX, e.target), { passive: true });
+        card.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+        card.addEventListener('touchend', onEnd);
+
+        card.addEventListener('mousedown', (e) => onStart(e.clientX, e.target));
+        window.addEventListener('mousemove', (e) => { if (isDragging) onMove(e.clientX); });
+        window.addEventListener('mouseup', onEnd);
+      })();
+
+      /* =====================================================================
+         7. NAVIGATION & BUTTON HANDLERS
          ===================================================================== */
       function switchTab(tab) {
         state.activeTab = tab;
@@ -2345,18 +2717,22 @@
       }
 
       document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => { haptic('light'); switchTab(btn.dataset.tab); });
+      });
+
+      $('rankBadgeBtn').addEventListener('click', () => { haptic('light'); switchTab('roadmap'); });
+
+      // Vault Sub-tabs
+      document.querySelectorAll('#vaultTabs .pill-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           haptic('light');
-          switchTab(btn.dataset.tab);
+          state.vaultTab = btn.dataset.vtab;
+          document.querySelectorAll('#vaultTabs .pill-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          renderVault();
         });
       });
 
-      $('rankBadgeBtn').addEventListener('click', () => {
-        haptic('light');
-        switchTab('roadmap');
-      });
-
-      // Leaderboard mode toggle
+      // Leaderboard Tabs
       document.querySelectorAll('#lbModeTabs .pill-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           haptic('light');
@@ -2366,28 +2742,30 @@
         });
       });
 
-      // Review filter tabs
+      // Review Filter Tabs
       document.querySelectorAll('#reviewFilterTabs .pill-tab').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          renderPostMatchReview(state.lastReview, btn.dataset.filter);
-        });
+        btn.addEventListener('click', () => renderPostMatchReview(state.lastReview, btn.dataset.filter));
       });
 
-      // Category selection
+      // Category Selection
+      function selectCategory(cat) {
+        state.selectedCategory = cat;
+        document.querySelectorAll('.cat-card').forEach((c) => {
+          const active = c.dataset.cat === cat;
+          c.classList.toggle('selected', active);
+          c.querySelector('.cat-action').textContent = active ? 'Selected' : 'Select';
+        });
+      }
+
       document.querySelectorAll('.cat-card').forEach((card) => {
         card.addEventListener('click', () => {
           haptic('light');
           playTone('click');
-          state.selectedCategory = card.dataset.cat;
-          document.querySelectorAll('.cat-card').forEach((c) => {
-            const active = c === card;
-            c.classList.toggle('selected', active);
-            c.querySelector('.cat-action').textContent = active ? 'Selected' : 'Select';
-          });
+          selectCategory(card.dataset.cat);
         });
       });
 
-      // Sound toggle
+      // Sound Toggle
       function syncSoundIcon() {
         $('soundIconOn').style.display = state.soundOn ? 'block' : 'none';
         $('soundIconOff').style.display = state.soundOn ? 'none' : 'block';
@@ -2408,7 +2786,44 @@
         return true;
       }
 
-      // 1v1 Random Battle
+      // Arena Speak & Star buttons
+      $('arenaSpeakBtn').addEventListener('click', () => {
+        if (!state.currentArenaItem) return;
+        const txt = extractSpeakableText(state.currentArenaItem.question, state.currentArenaItem.correctAnswer);
+        speakText(txt, $('arenaSpeakBtn'));
+      });
+
+      $('arenaStarBtn').addEventListener('click', () => {
+        if (!state.currentArenaItem) return;
+        toggleStarItem(state.currentArenaItem);
+        syncArenaStarIcon();
+        renderVault();
+      });
+
+      // Flashcard controls
+      $('fcSpeakBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cur = state.fcDeck[0];
+        if (!cur) return;
+        speakText(extractSpeakableText(cur.question, state.fcFlipped ? cur.correctAnswer : ''), $('fcSpeakBtn'));
+      });
+
+      $('fcStarBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const cur = state.fcDeck[0];
+        if (!cur) return;
+        const nowStar = toggleStarItem(cur);
+        $('fcStarBtn').classList.toggle('starred', nowStar);
+        $('fcStarBtn').querySelector('svg').setAttribute('fill', nowStar ? 'currentColor' : 'none');
+        renderVault();
+      });
+
+      $('fcFlipBtn').addEventListener('click', flipFlashcard);
+      $('fcAgainBtn').addEventListener('click', () => swipeFlashcard('left'));
+      $('fcLearnedBtn').addEventListener('click', () => swipeFlashcard('right'));
+      $('closeFlashcardsBtn').addEventListener('click', finishFlashcardsSession);
+
+      // Mode Starters
       function startRandomBattle() {
         haptic('light');
         playTone('click');
@@ -2422,7 +2837,15 @@
         state.socket.emit('find_match', { category: state.selectedCategory });
       }
 
-      // Survival Solo Sudden Death
+      function startBlitz() {
+        haptic('light');
+        playTone('click');
+        if (!ensureConnected()) return;
+        state.arenaMode = 'blitz';
+        state.lastMode = 'blitz';
+        state.socket.emit('start_blitz', { category: state.selectedCategory });
+      }
+
       function startSurvival() {
         haptic('light');
         playTone('click');
@@ -2432,26 +2855,37 @@
         state.socket.emit('start_survival', { category: state.selectedCategory });
       }
 
-      // Mistake Vault Revision Quiz
-      function startMistakeQuiz() {
+      function startFlashcards() {
         haptic('light');
         playTone('click');
         if (!ensureConnected()) return;
-        if (!state.user.mistakes || !state.user.mistakes.length) {
-          return showToast('Your Mistake Vault is empty!');
+        $('fcHeaderTitle').textContent = CATEGORY_LABELS[state.selectedCategory] || 'Swipe Flashcards';
+        state.socket.emit('get_flashcards', { category: state.selectedCategory, count: 20 });
+      }
+
+      function startMistakeQuizOrPdf() {
+        haptic('light');
+        if (state.vaultTab === 'starred') {
+          exportCheatSheetPdf('starred');
+          return;
         }
+        if (!ensureConnected()) return;
+        if (!state.user.mistakes || !state.user.mistakes.length) return showToast('Your Mistake Vault is empty!');
         state.arenaMode = 'mistake';
         state.lastMode = 'mistake';
         state.socket.emit('start_mistake_quiz', { limit: 10 });
       }
 
       $('centerBattleBtn').addEventListener('click', startRandomBattle);
+      $('startBlitzBtn').addEventListener('click', startBlitz);
       $('startSurvivalBtn').addEventListener('click', startSurvival);
-      $('startMistakeQuizBtn').addEventListener('click', startMistakeQuiz);
+      $('startFlashcardsBtn').addEventListener('click', startFlashcards);
+      $('startMistakeQuizBtn').addEventListener('click', startMistakeQuizOrPdf);
 
       $('playAgainBtn').addEventListener('click', () => {
-        if (state.lastMode === 'survival') startSurvival();
-        else if (state.lastMode === 'mistake') startMistakeQuiz();
+        if (state.lastMode === 'blitz') startBlitz();
+        else if (state.lastMode === 'survival') startSurvival();
+        else if (state.lastMode === 'mistake') startMistakeQuizOrPdf();
         else if (state.lastMode === 'group') {
           hideAllOverlays();
           $('groupSheetSub').textContent = 'Category: ' + CATEGORY_LABELS[state.selectedCategory];
@@ -2466,14 +2900,36 @@
         switchTab(state.lastMode === 'mistake' ? 'mistakes' : 'home');
       });
 
-      // Arena Quit button (Survival / Mistake Quiz)
       $('arenaQuitBtn').addEventListener('click', () => {
         if (!state.socket) return hideAllOverlays();
-        if (state.arenaMode === 'survival') state.socket.emit('quit_survival');
+        if (state.arenaMode === 'blitz') state.socket.emit('quit_blitz');
+        else if (state.arenaMode === 'survival') state.socket.emit('quit_survival');
         else if (state.arenaMode === 'mistake') state.socket.emit('quit_mistake_quiz');
       });
 
-      // Friend 1v1 Challenge
+      // Inline Battle Card Share (Play in Any Telegram Group)
+      $('inlineBattleShareBtn').addEventListener('click', () => {
+        haptic('light');
+        const queryHint = state.selectedCategory === 'mix' ? '' : state.selectedCategory;
+        if (tg && typeof tg.switchInlineQuery === 'function') {
+          try {
+            tg.switchInlineQuery(queryHint, ['groups', 'users', 'channels']);
+            return;
+          } catch (e) {}
+        }
+        const tip = `Type @${BOT_USERNAME} ${queryHint} in any Telegram group!`.trim();
+        showToast(tip);
+      });
+
+      // PDF Export Sheet
+      $('openPdfSheetBtn').addEventListener('click', () => $('pdfSheet').classList.add('show'));
+      $('closePdfSheetBtn').addEventListener('click', () => $('pdfSheet').classList.remove('show'));
+      $('pdfSheet').addEventListener('click', (e) => { if (e.target === $('pdfSheet')) $('pdfSheet').classList.remove('show'); });
+      $('exportPdfAllBtn').addEventListener('click', () => { $('pdfSheet').classList.remove('show'); exportCheatSheetPdf('all'); });
+      $('exportPdfStarredBtn').addEventListener('click', () => { $('pdfSheet').classList.remove('show'); exportCheatSheetPdf('starred'); });
+      $('exportPdfMistakesBtn').addEventListener('click', () => { $('pdfSheet').classList.remove('show'); exportCheatSheetPdf('mistakes'); });
+
+      // Friend 1v1 & Group Rooms
       $('challengeFriendBtn').addEventListener('click', () => {
         haptic('light');
         if (!ensureConnected()) return;
@@ -2506,7 +2962,6 @@
         catch (e) { showToast('Code: ' + state.roomCode); }
       });
 
-      // Group Study Room Sheet & Controls
       $('openGroupSheetBtn').addEventListener('click', () => {
         haptic('light');
         $('groupSheetSub').textContent = 'Selected Category: ' + CATEGORY_LABELS[state.selectedCategory];
@@ -2514,9 +2969,7 @@
       });
 
       $('closeGroupSheetBtn').addEventListener('click', () => $('groupSheet').classList.remove('show'));
-      $('groupSheet').addEventListener('click', (e) => {
-        if (e.target === $('groupSheet')) $('groupSheet').classList.remove('show');
-      });
+      $('groupSheet').addEventListener('click', (e) => { if (e.target === $('groupSheet')) $('groupSheet').classList.remove('show'); });
 
       document.querySelectorAll('#groupQCountTabs .pill-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2530,10 +2983,7 @@
         $('groupSheet').classList.remove('show');
         state.arenaMode = 'group';
         state.lastMode = 'group';
-        state.socket.emit('create_group_room', {
-          category: state.selectedCategory,
-          questionCount: state.groupQCount
-        });
+        state.socket.emit('create_group_room', { category: state.selectedCategory, questionCount: state.groupQCount });
       });
 
       $('joinGroupFromSheetBtn').addEventListener('click', () => {
@@ -2545,10 +2995,7 @@
 
       $('shareGroupBtn').addEventListener('click', () => {
         if (!state.groupRoomCode) return;
-        shareTelegramInvite(
-          state.groupRoomCode,
-          `👥 Join my SSC Group Study Battle (${CATEGORY_LABELS[state.selectedCategory]})! Up to 10 friends live:`
-        );
+        shareTelegramInvite(state.groupRoomCode, `👥 Join my SSC Group Study Battle (${CATEGORY_LABELS[state.selectedCategory]})! Up to 10 friends live:`);
       });
 
       $('copyGroupBtn').addEventListener('click', async () => {
@@ -2568,7 +3015,6 @@
         state.socket.emit('start_group_match');
       });
 
-      // Join Code Sheet
       $('openJoinSheetBtn').addEventListener('click', () => {
         $('joinCodeInput').value = '';
         $('joinSheet').classList.add('show');
@@ -2576,9 +3022,7 @@
       });
 
       $('closeJoinSheetBtn').addEventListener('click', () => $('joinSheet').classList.remove('show'));
-      $('joinSheet').addEventListener('click', (e) => {
-        if (e.target === $('joinSheet')) $('joinSheet').classList.remove('show');
-      });
+      $('joinSheet').addEventListener('click', (e) => { if (e.target === $('joinSheet')) $('joinSheet').classList.remove('show'); });
 
       $('confirmJoinBtn').addEventListener('click', () => {
         const code = $('joinCodeInput').value.trim();
@@ -2599,7 +3043,7 @@
       $('refreshLbBtn').addEventListener('click', loadLeaderboard);
 
       /* =====================================================================
-         6. SOCKET.IO ENGINE
+         8. SOCKET.IO ENGINE
          ===================================================================== */
       function connectSocket() {
         const cleanUrl = (BACKEND_URL || '').trim().replace(/\/$/, '');
@@ -2632,17 +3076,25 @@
           setStatus('live', 'Live');
           renderProfile();
 
-          if (state.pendingStartCode) {
-            const code = state.pendingStartCode;
-            state.pendingStartCode = null;
-            if (code.startsWith('grp_')) {
+          // Handle deep-link startapp parameter (room_, grp_, blitz, spelling, flashcards)
+          if (state.pendingStartParam) {
+            const p = state.pendingStartParam;
+            state.pendingStartParam = null;
+            if (p.startsWith('grp_')) {
               state.arenaMode = 'group';
               state.lastMode = 'group';
-              socket.emit('join_group_room', { roomCode: code });
-            } else {
+              socket.emit('join_group_room', { roomCode: p });
+            } else if (p.startsWith('room_')) {
               state.arenaMode = '1v1';
               state.lastMode = '1v1';
-              socket.emit('join_room', { roomCode: code });
+              socket.emit('join_room', { roomCode: p });
+            } else if (p === 'blitz') {
+              startBlitz();
+            } else if (p === 'spelling') {
+              selectCategory('spelling');
+              startBlitz();
+            } else if (p === 'flashcards') {
+              startFlashcards();
             }
           }
         });
@@ -2656,6 +3108,27 @@
         socket.on('error_msg', (msg) => {
           hideAllOverlays();
           showToast(msg || 'Something went wrong.');
+        });
+
+        socket.on('profile_updated', ({ user }) => {
+          if (user) {
+            state.user = user;
+            renderProfile();
+          }
+        });
+
+        socket.on('starred_updated', ({ starred }) => {
+          if (Array.isArray(starred)) {
+            state.user.starred = starred;
+            renderVault();
+            syncArenaStarIcon();
+          }
+        });
+
+        socket.on('pdf_export_result', ({ ok, message }) => {
+          if (ok) haptic('success');
+          else haptic('error');
+          showToast(message || (ok ? 'PDF sent to Telegram!' : 'PDF export failed.'));
         });
 
         // ---------- 1v1 EVENTS ----------
@@ -2678,7 +3151,6 @@
           $('vsYouAvatar').textContent = getInitials(state.user.firstName);
           $('vsYouName').textContent = state.user.firstName || 'You';
           $('vsYouRank').textContent = state.user.rank || 'Aspirant';
-
           $('vsOppAvatar').textContent = getInitials(state.opponentName);
           $('vsOppName').textContent = state.opponentName;
           $('vsOppRank').textContent = opponent?.rank || 'Aspirant';
@@ -2695,14 +3167,14 @@
           showOverlay('overlay-battle');
           $('arenaQuitBtn').style.display = 'none';
           $('arenaProgressNote').textContent = '1v1 Live Battle';
-          $('arenaCenterPill').textContent = `Q ${data.qIndex} / ${data.total}`;
-          renderArenaQuestion(data, (idx) => socket.emit('submit_answer', { optionIndex: idx }));
+          $('arenaCenterText').textContent = `Q ${data.qIndex} / ${data.total}`;
+          renderArenaQuestion(data, (idx) => socket.emit('submit_answer', { optionIndex: idx }), true);
         });
 
         socket.on('round_result', (res) => {
           $('arenaLeftVal').textContent = res.yourScore;
           $('arenaRightVal').textContent = res.oppScore;
-          revealArenaAnswer(res.correctIndex, res.explanation);
+          revealArenaAnswer(res.correctIndex, res.explanation, 'Explanation:', true);
           if (res.yourAnswer && res.yourAnswer.isCorrect) { haptic('success'); playTone('correct'); }
           else { haptic('error'); playTone('wrong'); }
         });
@@ -2735,7 +3207,64 @@
           showOverlay('overlay-result');
         });
 
-        // ---------- SURVIVAL SUDDEN DEATH EVENTS ----------
+        // ---------- 60-SECOND TIME ATTACK (BLITZ) EVENTS ----------
+        socket.on('blitz_question', (data) => {
+          state.arenaMode = 'blitz';
+          state.lastMode = 'blitz';
+          if (!$('overlay-battle').classList.contains('show')) {
+            showOverlay('overlay-battle');
+          }
+          $('arenaQuitBtn').style.display = 'inline-flex';
+          $('arenaQuitBtn').textContent = 'End Blitz';
+          $('arenaProgressNote').textContent = '60s Time Attack • +2s Right / -3s Wrong';
+          $('arenaLeftLabel').textContent = 'Solved';
+          $('arenaLeftVal').className = 'score-pts amber';
+          $('arenaLeftVal').textContent = data.solved;
+          $('arenaCenterText').textContent = `Q #${data.qIndex}`;
+          $('arenaRightLabel').textContent = 'Best';
+          $('arenaRightVal').textContent = data.bestBlitz;
+
+          renderArenaQuestion(data, (idx) => socket.emit('submit_blitz_answer', { optionIndex: idx }), false);
+          startBlitzGlobalClock(data.timeLeftMs);
+        });
+
+        socket.on('blitz_answer_result', (res) => {
+          $('arenaLeftVal').textContent = res.solved;
+          $('arenaRightVal').textContent = res.bestBlitz;
+          showTimeDelta(res.timeDelta);
+          startBlitzGlobalClock(res.timeLeftMs);
+
+          if (res.isCorrect) { haptic('success'); playTone('correct'); }
+          else { haptic('error'); playTone('wrong'); }
+          revealArenaAnswer(res.correctIndex, '', '', false);
+        });
+
+        socket.on('blitz_end', (res) => {
+          clearInterval(state.timerInterval);
+          state.user.xp = res.newXp;
+          state.user.rank = res.newRank;
+          if (!state.user.stats) state.user.stats = {};
+          state.user.stats.bestBlitz = res.bestBlitz;
+          if (Array.isArray(res.mistakes)) state.user.mistakes = res.mistakes;
+          renderProfile();
+
+          $('resGroupStandingsWrap').style.display = 'none';
+          const tag = $('resTag');
+          tag.className = 'result-tag ' + (res.isNewBest ? 'win' : 'draw');
+          tag.textContent = res.isNewBest ? 'NEW BLITZ RECORD!' : '60s TIME ATTACK OVER';
+          $('resTitle').textContent = `Solved ${res.solved} PYQs in Time Attack`;
+          $('resLeftLbl').textContent = 'Correct';
+          $('resLeftVal').textContent = res.solved;
+          $('resRightLbl').textContent = 'Best Record';
+          $('resRightVal').textContent = res.bestBlitz;
+          $('resXpDelta').textContent = `+${res.xpDelta} XP • ${res.newRank}`;
+          $('playAgainBtn').textContent = 'Play Blitz Again';
+
+          renderPostMatchReview(res.review || [], 'all');
+          showOverlay('overlay-result');
+        });
+
+        // ---------- SURVIVAL EVENTS ----------
         socket.on('survival_round_start', (data) => {
           state.arenaMode = 'survival';
           state.lastMode = 'survival';
@@ -2746,24 +3275,22 @@
           $('arenaLeftLabel').textContent = 'Streak';
           $('arenaLeftVal').className = 'score-pts fire';
           $('arenaLeftVal').textContent = data.streak;
-          $('arenaCenterPill').textContent = `Q #${data.qIndex}`;
+          $('arenaCenterText').textContent = `Q #${data.qIndex}`;
           $('arenaRightLabel').textContent = 'Personal Best';
           $('arenaRightVal').textContent = data.bestSurvival;
 
-          renderArenaQuestion(data, (idx) => socket.emit('submit_survival_answer', { optionIndex: idx }));
+          renderArenaQuestion(data, (idx) => socket.emit('submit_survival_answer', { optionIndex: idx }), true);
         });
 
         socket.on('survival_round_result', (res) => {
           $('arenaLeftVal').textContent = res.streak;
           $('arenaRightVal').textContent = res.bestSurvival;
           if (res.alive) {
-            haptic('success');
-            playTone('correct');
-            revealArenaAnswer(res.correctIndex, res.explanation, `Survived! (+${res.pointsEarned} pts)`);
+            haptic('success'); playTone('correct');
+            revealArenaAnswer(res.correctIndex, res.explanation, `Survived! (+${res.pointsEarned} pts)`, true);
           } else {
-            haptic('error');
-            playTone('wrong');
-            revealArenaAnswer(res.correctIndex, res.explanation, 'Sudden Death — Run Over!');
+            haptic('error'); playTone('wrong');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Sudden Death — Run Over!', true);
           }
         });
 
@@ -2792,7 +3319,19 @@
           showOverlay('overlay-result');
         });
 
-        // ---------- MISTAKE VAULT REVISION QUIZ EVENTS ----------
+        // ---------- SWIPE FLASHCARDS EVENTS ----------
+        socket.on('flashcards_data', ({ cards }) => {
+          if (!Array.isArray(cards) || !cards.length) {
+            return showToast('No flashcards available in this category.');
+          }
+          state.fcDeck = cards;
+          state.fcTotalOriginal = cards.length;
+          state.fcLearnedIds = [];
+          showOverlay('overlay-flashcards');
+          renderCurrentFlashcard();
+        });
+
+        // ---------- MISTAKE VAULT QUIZ EVENTS ----------
         socket.on('mistake_round_start', (data) => {
           state.arenaMode = 'mistake';
           state.lastMode = 'mistake';
@@ -2803,23 +3342,21 @@
           $('arenaLeftLabel').textContent = 'Mastered';
           $('arenaLeftVal').className = 'score-pts green';
           $('arenaLeftVal').textContent = data.masteredCount;
-          $('arenaCenterPill').textContent = `Rev ${data.qIndex} / ${data.total}`;
+          $('arenaCenterText').textContent = `Rev ${data.qIndex} / ${data.total}`;
           $('arenaRightLabel').textContent = 'Reward';
           $('arenaRightVal').textContent = '+5 XP';
 
-          renderArenaQuestion(data, (idx) => socket.emit('submit_mistake_answer', { optionIndex: idx }));
+          renderArenaQuestion(data, (idx) => socket.emit('submit_mistake_answer', { optionIndex: idx }), true);
         });
 
         socket.on('mistake_round_result', (res) => {
           $('arenaLeftVal').textContent = res.masteredCount;
           if (res.isCorrect) {
-            haptic('success');
-            playTone('correct');
-            revealArenaAnswer(res.correctIndex, res.explanation, 'Mastered! Cleared from Vault:');
+            haptic('success'); playTone('correct');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Mastered! Cleared from Vault:', true);
           } else {
-            haptic('error');
-            playTone('wrong');
-            revealArenaAnswer(res.correctIndex, res.explanation, 'Kept in Vault for next revision:');
+            haptic('error'); playTone('wrong');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Kept in Vault for next revision:', true);
           }
         });
 
@@ -2846,7 +3383,7 @@
           showOverlay('overlay-result');
         });
 
-        // ---------- GROUP STUDY ROOM EVENTS (2–10 FRIENDS) ----------
+        // ---------- GROUP STUDY ROOM EVENTS ----------
         socket.on('group_lobby_update', (lobby) => {
           state.arenaMode = 'group';
           state.lastMode = 'group';
@@ -2868,7 +3405,7 @@
                   <div style="font-size:11.5px; color:var(--text-3);">${escapeHtml(p.rank)}</div>
                 </div>
               </div>
-              ${p.isHost ? '<span class="exam-chip purple" style="margin:0;">Host</span>' : `<span style="font-size:12px; color:var(--text-3);">#${idx + 1}</span>`}
+              ${p.isHost ? '<span class="exam-chip purple">Host</span>' : `<span style="font-size:12px; color:var(--text-3);">#${idx + 1}</span>`}
             `;
             listEl.appendChild(row);
           });
@@ -2886,13 +3423,11 @@
             startBtn.style.display = 'none';
             $('groupGuestWait').style.display = 'block';
           }
-
           showOverlay('overlay-group-lobby');
         });
 
         socket.on('group_match_starting', () => {
-          haptic('success');
-          playTone('correct');
+          haptic('success'); playTone('correct');
           showToast('Group Battle starting!');
         });
 
@@ -2902,12 +3437,12 @@
           $('arenaLeftLabel').textContent = 'Your Score';
           $('arenaLeftVal').className = 'score-pts you';
           if (data.qIndex === 1) $('arenaLeftVal').textContent = '0';
-          $('arenaCenterPill').textContent = `Q ${data.qIndex} / ${data.total}`;
+          $('arenaCenterText').textContent = `Q ${data.qIndex} / ${data.total}`;
           $('arenaRightLabel').textContent = 'Players';
           $('arenaRightVal').textContent = data.playerCount;
           $('arenaProgressNote').textContent = `Group Room • 0 / ${data.playerCount} answered`;
 
-          renderArenaQuestion(data, (idx) => socket.emit('submit_group_answer', { optionIndex: idx }));
+          renderArenaQuestion(data, (idx) => socket.emit('submit_group_answer', { optionIndex: idx }), true);
         });
 
         socket.on('group_answer_progress', ({ answeredCount, totalPlayers }) => {
@@ -2916,7 +3451,7 @@
 
         socket.on('group_round_result', (res) => {
           $('arenaLeftVal').textContent = res.yourScore;
-          revealArenaAnswer(res.correctIndex, res.explanation);
+          revealArenaAnswer(res.correctIndex, res.explanation, 'Explanation:', true);
           if (res.yourAnswer && res.yourAnswer.isCorrect) { haptic('success'); playTone('correct'); }
           else { haptic('error'); playTone('wrong'); }
 
@@ -2959,7 +3494,6 @@
           $('resXpDelta').textContent = `+${res.xpDelta} XP • ${res.newRank}`;
           $('playAgainBtn').textContent = 'New Group Room';
 
-          // Render Full Group Standings
           const wrap = $('resGroupStandingsWrap');
           const list = $('resGroupStandings');
           list.innerHTML = '';

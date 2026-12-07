@@ -350,6 +350,68 @@
 
     .inline-share-banner:active { background: var(--surface-soft); }
 
+    
+    /* ================= OFFICIAL CHANNELS (TG + WA LOGOS) ================= */
+    .social-strip {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .social-strip-text {
+      min-width: 0;
+    }
+
+    .social-strip-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .social-strip-sub {
+      font-size: 11px;
+      color: var(--text-3);
+    }
+
+    .social-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .social-logo-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .social-logo-btn:active {
+      transform: scale(0.92);
+    }
+
+    .social-logo-btn.tg {
+      background: #E0F2FE;
+      border: 1px solid #BAE6FD;
+      color: #0088CC;
+    }
+
+    .social-logo-btn.wa {
+      background: #DCFCE7;
+      border: 1px solid #BBF7D0;
+      color: #16A34A;
+    }
+
     /* ================= BUTTONS ================= */
     .friend-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px; }
 
@@ -1337,6 +1399,26 @@
           </div>
           <span style="font-size:12px; font-weight:700; color:var(--primary); flex-shrink:0;">Share →</span>
         </button>
+        <!-- OFFICIAL TELEGRAM & WHATSAPP CHANNELS -->
+        <div class="social-strip">
+          <div class="social-strip-text">
+            <div class="social-strip-title">Join Official Study Channels</div>
+            <div class="social-strip-sub">Daily PYQs, PDFs &amp; SSC Exam Updates</div>
+          </div>
+          <div class="social-logos">
+            <button class="social-logo-btn tg" id="openTgChannelBtn" type="button" aria-label="Join Telegram Channel" title="Telegram Channel">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.94 4.17c.23-.96-.33-1.35-.98-1.1L2.63 10.14c-.94.37-.93.9-.17 1.13l4.7 1.47 10.89-6.87c.51-.31.98-.14.6.2L9.83 14.03l-.34 4.92c.5 0 .72-.23 1-.5l2.4-2.33 4.99 3.68c.92.51 1.58.25 1.81-.85l3.25-14.78z"/>
+              </svg>
+            </button>
+            <button class="social-logo-btn wa" id="openWaChannelBtn" type="button" aria-label="Join WhatsApp Channel" title="WhatsApp Channel">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.79 14.03c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
       </section>
 
       <!-- 2. LEADERBOARD -->
@@ -1382,6 +1464,26 @@
 
       <!-- 4. SSC RANK ROADMAP -->
       <section class="screen" id="screen-roadmap">
+        <!-- OFFICIAL TELEGRAM & WHATSAPP CHANNELS (LADDER TAB) -->
+        <div class="social-strip" style="margin-top:0; margin-bottom:14px;">
+          <div class="social-strip-text">
+            <div class="social-strip-title">Join Official Study Channels</div>
+            <div class="social-strip-sub">Daily PYQs, PDFs &amp; SSC Exam Updates</div>
+          </div>
+          <div class="social-logos">
+            <button class="social-logo-btn tg" id="openTgChannelBtnLadder" type="button" aria-label="Join Telegram Channel" title="Telegram Channel">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.94 4.17c.23-.96-.33-1.35-.98-1.1L2.63 10.14c-.94.37-.93.9-.17 1.13l4.7 1.47 10.89-6.87c.51-.31.98-.14.6.2L9.83 14.03l-.34 4.92c.5 0 .72-.23 1-.5l2.4-2.33 4.99 3.68c.92.51 1.58.25 1.81-.85l3.25-14.78z"/>
+              </svg>
+            </button>
+            <button class="social-logo-btn wa" id="openWaChannelBtnLadder" type="button" aria-label="Join WhatsApp Channel" title="WhatsApp Channel">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.79 14.03c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
         <div class="section-head" style="margin-top:4px;">
           <div class="section-title">SSC Officer Rank Ladder</div>
           <div class="section-meta">8 Tiers</div>
@@ -1740,6 +1842,8 @@
       const BOT_USERNAME = 'shinchanvocabbot';
       const MINI_APP_SHORT_NAME = 'battle';
       const APP_TITLE = 'SSC Vocab Battle';
+      const TELEGRAM_CHANNEL_URL = 'https://t.me/+_Gs2pkHo3UE0ZDhl';
+      const WHATSAPP_CHANNEL_URL = 'https://whatsapp.com/channel/0029Vb9IEVT5Ui2SvBSmKb1N';
 
       const RANKS = [
         { name: 'Aspirant', minXp: 0 },
@@ -2906,6 +3010,24 @@
         else if (state.arenaMode === 'survival') state.socket.emit('quit_survival');
         else if (state.arenaMode === 'mistake') state.socket.emit('quit_mistake_quiz');
       });
+
+      // Official Telegram & WhatsApp Channel Buttons (Home + Ladder)
+      function openTelegramChannel() {
+        haptic('light');
+        if (tg && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(TELEGRAM_CHANNEL_URL);
+        else window.open(TELEGRAM_CHANNEL_URL, '_blank');
+      }
+
+      function openWhatsAppChannel() {
+        haptic('light');
+        if (tg && typeof tg.openLink === 'function') tg.openLink(WHATSAPP_CHANNEL_URL);
+        else window.open(WHATSAPP_CHANNEL_URL, '_blank');
+      }
+
+      $('openTgChannelBtn').addEventListener('click', openTelegramChannel);
+      $('openWaChannelBtn').addEventListener('click', openWhatsAppChannel);
+      $('openTgChannelBtnLadder').addEventListener('click', openTelegramChannel);
+      $('openWaChannelBtnLadder').addEventListener('click', openWhatsAppChannel);
 
       // Inline Battle Card Share (Play in Any Telegram Group)
       $('inlineBattleShareBtn').addEventListener('click', () => {

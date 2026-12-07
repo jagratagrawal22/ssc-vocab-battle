@@ -1533,6 +1533,33 @@
     </nav>
   </div>
 
+  <!-- OVERLAY 0: FORCE CHANNEL JOIN GATE (LOCKS MINI APP UNTIL JOINED) -->
+  <div class="overlay" id="overlay-channel-gate" style="z-index:90;">
+    <div class="overlay-inner">
+      <div class="center-box">
+        <div class="pulse-ring" style="background:#E0F2FE; border-color:#BAE6FD; color:#0088CC;">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.94 4.17c.23-.96-.33-1.35-.98-1.1L2.63 10.14c-.94.37-.93.9-.17 1.13l4.7 1.47 10.89-6.87c.51-.31.98-.14.6.2L9.83 14.03l-.34 4.92c.5 0 .72-.23 1-.5l2.4-2.33 4.99 3.68c.92.51 1.58.25 1.81-.85l3.25-14.78z"/>
+          </svg>
+        </div>
+        <div class="exam-chip">Channel Membership Required</div>
+        <h2 style="font-size:21px; font-weight:800; letter-spacing:-0.02em;">Join Channel to Play</h2>
+        <p style="font-size:13.5px; color:var(--text-2); max-width:320px; line-height:1.5;">
+          SSC Vocab Battle khelne ke liye hamara official Telegram Channel join karna zaroori hai. Join karne ke baad neeche <strong>Continue</strong> par tap karein.
+        </p>
+
+        <div style="width:100%; max-width:320px; display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+          <button class="btn-primary" id="gateJoinChannelBtn" type="button" style="background:#0088CC; box-shadow:0 3px 10px rgba(0,136,204,0.28);">
+            📢 Join Telegram Channel
+          </button>
+          <button class="btn-secondary" id="gateContinueBtn" type="button" style="border-color:var(--green-border); background:var(--green-soft); color:#065F46; font-weight:700;">
+            ✅ Joined — Continue
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- OVERLAY 1: 1v1 SEARCHING / FRIEND ROOM -->
   <div class="overlay" id="overlay-search">
     <div class="overlay-inner">
@@ -2068,7 +2095,7 @@
       }
 
       function hideAllOverlays() {
-        ['overlay-search', 'overlay-group-lobby', 'overlay-vs', 'overlay-battle', 'overlay-flashcards', 'overlay-result'].forEach((id) => {
+        ['overlay-channel-gate', 'overlay-search', 'overlay-group-lobby', 'overlay-vs', 'overlay-battle', 'overlay-flashcards', 'overlay-result'].forEach((id) => {
           $(id).classList.remove('show');
         });
         clearInterval(state.timerInterval);
@@ -3029,6 +3056,20 @@
       $('openTgChannelBtnLadder').addEventListener('click', openTelegramChannel);
       $('openWaChannelBtnLadder').addEventListener('click', openWhatsAppChannel);
 
+      // Force Channel Join Gate buttons
+      $('gateJoinChannelBtn').addEventListener('click', openTelegramChannel);
+      $('gateContinueBtn').addEventListener('click', () => {
+        haptic('light');
+        if (!state.socket || !state.socket.connected) {
+          showToast('Connecting to server... please wait.');
+          return;
+        }
+        const btn = $('gateContinueBtn');
+        btn.disabled = true;
+        btn.textContent = 'Verifying membership...';
+        state.socket.emit('verify_channel_join');
+      });
+
       // Inline Battle Card Share (Play in Any Telegram Group)
       $('inlineBattleShareBtn').addEventListener('click', () => {
         haptic('light');
@@ -3192,9 +3233,27 @@
           setStatus('connecting', 'Reconnecting');
         });
 
+        socket.on('channel_required', () => {
+          state.connected = false;
+          setStatus('connecting', 'Join Required');
+          const btn = $('gateContinueBtn');
+          btn.disabled = false;
+          btn.textContent = '✅ Joined — Continue';
+          showOverlay('overlay-channel-gate');
+        });
+
+        socket.on('channel_not_joined', ({ message } = {}) => {
+          haptic('error');
+          const btn = $('gateContinueBtn');
+          btn.disabled = false;
+          btn.textContent = '✅ Joined — Continue';
+          showToast(message || 'Pehle Telegram Channel join karein, phir Continue dabayein!');
+        });
+
         socket.on('auth_ok', (user) => {
           state.connected = true;
           state.user = user;
+          $('overlay-channel-gate').classList.remove('show');
           setStatus('live', 'Live');
           renderProfile();
 

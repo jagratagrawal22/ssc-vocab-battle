@@ -412,6 +412,63 @@
       color: #16A34A;
     }
 
+    
+    /* ================= JAIDEEP SIR VOCAB SET WISE ================= */
+    .jaideep-folder-card {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 60%, #FEF3C7 100%);
+      border: 1.5px solid #93C5FD;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.12s ease;
+    }
+
+    .jaideep-folder-card:active { transform: scale(0.985); }
+
+    .jaideep-sets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .set-folder-tile {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .set-folder-tile:active { background: var(--surface-soft); border-color: var(--primary); }
+
+    .part-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .part-card:active { background: var(--surface-soft); border-color: var(--primary); }
+
     /* ================= BUTTONS ================= */
     .friend-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px; }
 
@@ -1419,6 +1476,21 @@
           </div>
         </div>
 
+
+        <!-- JAIDEEP SIR VOCAB SET WISE FOLDER -->
+        <button class="jaideep-folder-card" id="openJaideepFolderBtn" type="button">
+          <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+            <div style="width:42px; height:42px; border-radius:12px; background:#2563EB; color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:14.5px; font-weight:800; color:var(--text); letter-spacing:-0.01em;">Jaideep Sir Vocab Set Wise</div>
+              <div style="font-size:11.5px; color:var(--text-2); margin-top:2px;">Set 1, Set 2... • Part 1 &amp; 2 (25 Qs each) • Main XP</div>
+            </div>
+          </div>
+          <span style="font-size:12px; font-weight:700; color:var(--primary); flex-shrink:0;">Open →</span>
+        </button>
+
       </section>
 
       <!-- 2. LEADERBOARD -->
@@ -1855,6 +1927,47 @@
     </div>
   </div>
 
+  <!-- OVERLAY 7: JAIDEEP SIR VOCAB SET WISE FOLDER -->
+  <div class="overlay" id="overlay-jaideep">
+    <div class="overlay-inner">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <div>
+          <div class="exam-chip" style="margin-bottom:4px;">Book Vocab • Main XP</div>
+          <h2 style="font-size:19px; font-weight:800; letter-spacing:-0.02em;" id="jaideepHeaderTitle">Jaideep Sir Vocab Set Wise</h2>
+        </div>
+        <button class="btn-ghost" id="closeJaideepBtn" type="button">Back</button>
+      </div>
+
+      <div id="jaideepSetsView">
+        <div class="jaideep-sets-grid" id="jaideepSetsGrid">
+          <div class="empty-box" style="grid-column:1 / -1;">Loading sets...</div>
+        </div>
+      </div>
+
+      <div id="jaideepPartsView" style="display:none;">
+        <button class="btn-ghost" id="backToJaideepSetsBtn" type="button" style="margin-bottom:12px;">← All Sets</button>
+        <div id="jaideepPartsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET 4: JAIDEEP SIR PART MODE PICKER -->
+  <div class="sheet-backdrop" id="jaideepModeSheet">
+    <div class="sheet-box">
+      <div class="sheet-title" id="jaideepModeSheetTitle">Set 1 — Part 1</div>
+      <div class="sheet-sub" id="jaideepModeSheetSub">Choose how you want to play (10s timer • XP adds to main leaderboard)</div>
+
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn-primary" id="jModeNormalBtn" type="button">📝 Normal Quiz Mode (All 25 Qs • 10s/Q)</button>
+        <button class="btn-secondary" id="jMode1v1Btn" type="button">⚔️ 1v1 Live Battle (10s/Q)</button>
+        <button class="btn-secondary" id="jModeSurvivalBtn" type="button">🔥 Survival Mode (Sudden Death)</button>
+        <button class="btn-secondary" id="jModeBlitzBtn" type="button">⚡ 60s Time Attack (Blitz)</button>
+        <button class="btn-secondary" id="jModeSoloBtn" type="button">🃏 Solo Flashcards (Commute)</button>
+        <button class="btn-ghost" id="closeJaideepModeSheetBtn" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
@@ -1940,7 +2053,10 @@
         fcDeck: [],
         fcTotalOriginal: 0,
         fcLearnedIds: [],
-        fcFlipped: false
+        fcFlipped: false,
+        jaideepSets: [],
+        activeJaideepSet: null,
+        activeJaideepPart: null
       };
 
       (function detectStartParam() {
@@ -2095,7 +2211,7 @@
       }
 
       function hideAllOverlays() {
-        ['overlay-channel-gate', 'overlay-search', 'overlay-group-lobby', 'overlay-vs', 'overlay-battle', 'overlay-flashcards', 'overlay-result'].forEach((id) => {
+        ['overlay-channel-gate', 'overlay-search', 'overlay-group-lobby', 'overlay-vs', 'overlay-battle', 'overlay-flashcards', 'overlay-result', 'overlay-jaideep'].forEach((id) => {
           $(id).classList.remove('show');
         });
         clearInterval(state.timerInterval);
@@ -3014,7 +3130,9 @@
       $('startMistakeQuizBtn').addEventListener('click', startMistakeQuizOrPdf);
 
       $('playAgainBtn').addEventListener('click', () => {
-        if (state.lastMode === 'blitz') startBlitz();
+        if (state.lastMode === 'normal' && state.activeJaideepSet && state.activeJaideepPart) {
+          launchJaideepMode('normal');
+        } else if (state.lastMode === 'blitz') startBlitz();
         else if (state.lastMode === 'survival') startSurvival();
         else if (state.lastMode === 'mistake') startMistakeQuizOrPdf();
         else if (state.lastMode === 'group') {
@@ -3036,6 +3154,7 @@
         if (state.arenaMode === 'blitz') state.socket.emit('quit_blitz');
         else if (state.arenaMode === 'survival') state.socket.emit('quit_survival');
         else if (state.arenaMode === 'mistake') state.socket.emit('quit_mistake_quiz');
+        else if (state.arenaMode === 'normal') state.socket.emit('quit_normal_quiz');
       });
 
       // Official Telegram & WhatsApp Channel Buttons (Home + Ladder)
@@ -3069,6 +3188,131 @@
         btn.textContent = 'Verifying membership...';
         state.socket.emit('verify_channel_join');
       });
+
+      // ================= JAIDEEP SIR VOCAB SET WISE =================
+      async function openJaideepFolder() {
+        haptic('light');
+        showOverlay('overlay-jaideep');
+        $('jaideepSetsView').style.display = 'block';
+        $('jaideepPartsView').style.display = 'none';
+        $('jaideepHeaderTitle').textContent = 'Jaideep Sir Vocab Set Wise';
+        $('jaideepSetsGrid').innerHTML = '<div class="empty-box" style="grid-column:1 / -1;">Loading sets...</div>';
+
+        try {
+          const res = await fetch(`${BACKEND_URL.replace(/\/$/, '')}/api/jaideep/sets`);
+          const sets = await res.json();
+          state.jaideepSets = Array.isArray(sets) ? sets : [];
+          renderJaideepSets();
+        } catch (err) {
+          $('jaideepSetsGrid').innerHTML = '<div class="empty-box" style="grid-column:1 / -1;">Could not load sets. Try again.</div>';
+        }
+      }
+
+      function renderJaideepSets() {
+        const grid = $('jaideepSetsGrid');
+        if (!state.jaideepSets.length) {
+          grid.innerHTML = '<div class="empty-box" style="grid-column:1 / -1;">No sets uploaded yet. Admin can upload Set 1 Part 1 &amp; Part 2 JSON via bot!</div>';
+          return;
+        }
+        grid.innerHTML = '';
+        state.jaideepSets.forEach((s) => {
+          const totalQs = (s.parts || []).reduce((acc, p) => acc + (p.count || 0), 0);
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'set-folder-tile';
+          tile.innerHTML = `
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="width:32px; height:32px; border-radius:9px; background:var(--primary-soft); color:var(--primary); display:inline-flex; align-items:center; justify-content:center;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+              </span>
+              <span class="exam-chip">${(s.parts || []).length} Parts</span>
+            </div>
+            <div style="font-size:15px; font-weight:800; color:var(--text);">Set ${s.set}</div>
+            <div style="font-size:11.5px; color:var(--text-3);">${totalQs} Questions</div>
+          `;
+          tile.addEventListener('click', () => openJaideepSetParts(s));
+          grid.appendChild(tile);
+        });
+      }
+
+      function openJaideepSetParts(setObj) {
+        haptic('light');
+        state.activeJaideepSet = setObj.set;
+        $('jaideepHeaderTitle').textContent = `Jaideep Sir — Set ${setObj.set}`;
+        $('jaideepSetsView').style.display = 'none';
+        $('jaideepPartsView').style.display = 'block';
+
+        const list = $('jaideepPartsList');
+        list.innerHTML = '';
+        (setObj.parts || []).forEach((p) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'part-card';
+          card.innerHTML = `
+            <div>
+              <div style="font-size:15px; font-weight:800; color:var(--text);">Set ${setObj.set} — Part ${p.part}</div>
+              <div style="font-size:12px; color:var(--text-3); margin-top:2px;">${p.count} Questions • Normal, 1v1, Survival, 60s &amp; Solo</div>
+            </div>
+            <span class="cat-action" style="background:var(--primary); color:#fff; border-color:var(--primary);">Play</span>
+          `;
+          card.addEventListener('click', () => {
+            haptic('light');
+            state.activeJaideepPart = p.part;
+            $('jaideepModeSheetTitle').textContent = `Set ${setObj.set} — Part ${p.part} (${p.count} Qs)`;
+            $('jaideepModeSheet').classList.add('show');
+          });
+          list.appendChild(card);
+        });
+      }
+
+      $('openJaideepFolderBtn').addEventListener('click', openJaideepFolder);
+      $('closeJaideepBtn').addEventListener('click', hideAllOverlays);
+      $('backToJaideepSetsBtn').addEventListener('click', () => {
+        $('jaideepPartsView').style.display = 'none';
+        $('jaideepSetsView').style.display = 'block';
+        $('jaideepHeaderTitle').textContent = 'Jaideep Sir Vocab Set Wise';
+      });
+      $('closeJaideepModeSheetBtn').addEventListener('click', () => $('jaideepModeSheet').classList.remove('show'));
+      $('jaideepModeSheet').addEventListener('click', (e) => { if (e.target === $('jaideepModeSheet')) $('jaideepModeSheet').classList.remove('show'); });
+
+      function launchJaideepMode(mode) {
+        $('jaideepModeSheet').classList.remove('show');
+        if (!ensureConnected()) return;
+        const jSet = state.activeJaideepSet;
+        const jPart = state.activeJaideepPart;
+        if (!jSet || !jPart) return;
+
+        if (mode === 'normal') {
+          state.arenaMode = 'normal';
+          state.lastMode = 'normal';
+          state.socket.emit('start_normal_quiz', { jaideepSet: jSet, jaideepPart: jPart });
+        } else if (mode === '1v1') {
+          state.arenaMode = '1v1';
+          state.lastMode = '1v1';
+          $('roomShareBox').style.display = 'none';
+          $('searchTitle').textContent = 'Finding Opponent...';
+          $('searchSub').textContent = `Jaideep Sir Set ${jSet} Part ${jPart} — 1v1 Battle`;
+          showOverlay('overlay-search');
+          state.socket.emit('find_match', { jaideepSet: jSet, jaideepPart: jPart });
+        } else if (mode === 'survival') {
+          state.arenaMode = 'survival';
+          state.lastMode = 'survival';
+          state.socket.emit('start_survival', { jaideepSet: jSet, jaideepPart: jPart });
+        } else if (mode === 'blitz') {
+          state.arenaMode = 'blitz';
+          state.lastMode = 'blitz';
+          state.socket.emit('start_blitz', { jaideepSet: jSet, jaideepPart: jPart });
+        } else if (mode === 'solo') {
+          $('fcHeaderTitle').textContent = `Jaideep Sir • Set ${jSet} Part ${jPart}`;
+          state.socket.emit('get_flashcards', { jaideepSet: jSet, jaideepPart: jPart, count: 30 });
+        }
+      }
+
+      $('jModeNormalBtn').addEventListener('click', () => launchJaideepMode('normal'));
+      $('jMode1v1Btn').addEventListener('click', () => launchJaideepMode('1v1'));
+      $('jModeSurvivalBtn').addEventListener('click', () => launchJaideepMode('survival'));
+      $('jModeBlitzBtn').addEventListener('click', () => launchJaideepMode('blitz'));
+      $('jModeSoloBtn').addEventListener('click', () => launchJaideepMode('solo'));
 
       // Inline Battle Card Share (Play in Any Telegram Group)
       $('inlineBattleShareBtn').addEventListener('click', () => {
@@ -3510,6 +3754,59 @@
           state.fcLearnedIds = [];
           showOverlay('overlay-flashcards');
           renderCurrentFlashcard();
+        });
+
+        // ---------- NORMAL QUIZ MODE EVENTS ----------
+        socket.on('normal_round_start', (data) => {
+          state.arenaMode = 'normal';
+          state.lastMode = 'normal';
+          showOverlay('overlay-battle');
+          $('arenaQuitBtn').style.display = 'inline-flex';
+          $('arenaQuitBtn').textContent = 'Finish';
+          $('arenaProgressNote').textContent = `${data.title || 'Normal Quiz'} • 10s Timer`;
+          $('arenaLeftLabel').textContent = 'Correct';
+          $('arenaLeftVal').className = 'score-pts green';
+          $('arenaLeftVal').textContent = data.correctCount;
+          $('arenaCenterText').textContent = `Q ${data.qIndex} / ${data.total}`;
+          $('arenaRightLabel').textContent = 'XP/Right';
+          $('arenaRightVal').textContent = '+2 XP';
+
+          renderArenaQuestion(data, (idx) => socket.emit('submit_normal_answer', { optionIndex: idx }), true);
+        });
+
+        socket.on('normal_round_result', (res) => {
+          $('arenaLeftVal').textContent = res.correctCount;
+          if (res.isCorrect) {
+            haptic('success'); playTone('correct');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Correct! (+2 XP):', true);
+          } else {
+            haptic('error'); playTone('wrong');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Explanation:', true);
+          }
+        });
+
+        socket.on('normal_quiz_end', (res) => {
+          clearInterval(state.timerInterval);
+          state.user.xp = res.newXp;
+          state.user.rank = res.newRank;
+          if (Array.isArray(res.mistakes)) state.user.mistakes = res.mistakes;
+          renderProfile();
+
+          $('resGroupStandingsWrap').style.display = 'none';
+          const pct = res.total > 0 ? Math.round((res.correctCount / res.total) * 100) : 0;
+          const tag = $('resTag');
+          tag.className = 'result-tag ' + (pct >= 60 ? 'win' : 'draw');
+          tag.textContent = `${res.title || 'NORMAL QUIZ'} COMPLETE`;
+          $('resTitle').textContent = `Scored ${res.correctCount} / ${res.total} (${pct}%)`;
+          $('resLeftLbl').textContent = 'Correct';
+          $('resLeftVal').textContent = res.correctCount;
+          $('resRightLbl').textContent = 'Wrong / Skipped';
+          $('resRightVal').textContent = res.wrongCount;
+          $('resXpDelta').textContent = `+${res.xpDelta} XP • ${res.newRank}`;
+          $('playAgainBtn').textContent = 'Re-Attempt Part';
+
+          renderPostMatchReview(res.review || [], 'all');
+          showOverlay('overlay-result');
         });
 
         // ---------- MISTAKE VAULT QUIZ EVENTS ----------

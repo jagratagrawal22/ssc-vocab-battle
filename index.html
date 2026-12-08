@@ -45,6 +45,131 @@
       --nav-h: 68px;
     }
 
+    /* ================= NIGHT / DARK THEME ================= */
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #131C2E;
+      --surface-soft: #1B263B;
+      --border: #24324B;
+      --border-strong: #334666;
+      --text: #F1F5F9;
+      --text-2: #CBD5E1;
+      --text-3: #94A3B8;
+      --primary: #3B82F6;
+      --primary-hover: #2563EB;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-border: rgba(59, 130, 246, 0.4);
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.36);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --red-border: rgba(248, 113, 113, 0.36);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.36);
+      --purple: #A78BFA;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --purple-border: rgba(167, 139, 250, 0.36);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(19, 28, 46, 0.94);
+    }
+
+    [data-theme="dark"] .bottom-nav {
+      background: #131C2E;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="dark"] .nav-battle-btn {
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.4), 0 0 0 4px #131C2E;
+    }
+
+    [data-theme="dark"] .sheet-box {
+      background: #131C2E;
+    }
+
+    [data-theme="dark"] .progress-track {
+      background: #24324B;
+    }
+
+    [data-theme="dark"] .mode-card.blitz,
+    [data-theme="dark"] .mode-card.survival,
+    [data-theme="dark"] .mode-card.flashcards,
+    [data-theme="dark"] .mode-card.group {
+      background: var(--surface);
+    }
+
+    [data-theme="dark"] .mode-card.blitz .mode-pill,
+    [data-theme="dark"] .stat-tile.streak .stat-top,
+    [data-theme="dark"] .new-tag,
+    [data-theme="dark"] .exam-chip.amber,
+    [data-theme="dark"] .fc-btn-again {
+      color: #FCD34D;
+    }
+
+    [data-theme="dark"] .stat-tile.winrate .stat-top,
+    [data-theme="dark"] .opt-btn.correct,
+    [data-theme="dark"] .fc-answer-word,
+    [data-theme="dark"] .fc-btn-learned,
+    [data-theme="dark"] .review-line.ans-correct {
+      color: #6EE7B7;
+    }
+
+    [data-theme="dark"] .stat-tile.battles .stat-top {
+      color: #93C5FD;
+    }
+
+    [data-theme="dark"] .opt-btn.wrong,
+    [data-theme="dark"] .review-line.yours-wrong {
+      color: #FCA5A5;
+    }
+
+    [data-theme="dark"] .cat-card.selected {
+      background: rgba(59, 130, 246, 0.12);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+    }
+
+    [data-theme="dark"] .jaideep-folder-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18) 0%, #131C2E 60%, rgba(251, 191, 36, 0.12) 100%);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    [data-theme="dark"] .social-logo-btn.tg {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38BDF8;
+    }
+
+    [data-theme="dark"] .social-logo-btn.wa {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.35);
+      color: #4ADE80;
+    }
+
+    [data-theme="dark"] .lb-rank.top1 { background: rgba(251, 191, 36, 0.2); border-color: rgba(251, 191, 36, 0.45); color: #FCD34D; }
+    [data-theme="dark"] .lb-rank.top2 { background: rgba(148, 163, 184, 0.2); border-color: rgba(148, 163, 184, 0.45); color: #E2E8F0; }
+    [data-theme="dark"] .lb-rank.top3 { background: rgba(251, 146, 60, 0.2); border-color: rgba(251, 146, 60, 0.45); color: #FDBA74; }
+
+    [data-theme="dark"] .text-input {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    [data-theme="dark"] .toast {
+      background: #1E293B;
+      border: 1px solid var(--border-strong);
+    }
+
+    [data-theme="dark"] #gateContinueBtn {
+      color: #6EE7B7 !important;
+    }
+
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -895,11 +1020,75 @@
     .time-delta-pop.plus { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); opacity: 1; transform: translateY(-4px); }
     .time-delta-pop.minus { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); opacity: 1; transform: translateY(-4px); }
 
-    .timer-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .timer-track { flex: 1; height: 7px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
-    .timer-bar { height: 100%; width: 100%; background: var(--primary); border-radius: 999px; transition: width 0.1s linear, background-color 0.2s ease; }
-    .timer-bar.urgent { background: var(--red); }
-    .timer-sec { font-size: 13px; font-weight: 800; color: var(--text); min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+    /* DESIGN 2: COMPACT CIRCULAR RING TIMER (DISTRACTION-FREE) */
+    .arena-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .arena-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .ring-timer-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-timer-svg {
+      width: 44px;
+      height: 44px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-timer-bg {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 3.5;
+    }
+
+    .ring-timer-progress {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 113.1;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.12s linear, stroke 0.2s ease;
+    }
+
+    .ring-timer-progress.urgent {
+      stroke: var(--red);
+    }
+
+    .ring-timer-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .ring-timer-num.urgent {
+      color: var(--red);
+    }
 
     .question-card {
       background: var(--surface);
@@ -1231,6 +1420,22 @@
           <span class="status-dot"></span>
           <span id="statusText">Connecting</span>
         </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle Day/Night theme" title="Day / Night Mode">
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
         <button class="icon-btn" id="soundToggle" aria-label="Toggle sound" title="Sound On/Off">
           <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1730,16 +1935,18 @@
         </div>
       </div>
 
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-        <div id="arenaProgressNote" style="font-size:12px; font-weight:600; color:var(--text-3);"></div>
-        <button class="btn-ghost" id="arenaQuitBtn" type="button" style="display:none; padding:5px 10px; font-size:12px;">End Run</button>
-      </div>
-
-      <div class="timer-row">
-        <div class="timer-track">
-          <div class="timer-bar" id="arenaTimerBar"></div>
+      <div class="arena-meta-row">
+        <div class="arena-meta-left">
+          <div id="arenaProgressNote" style="font-size:12px; font-weight:600; color:var(--text-3);"></div>
+          <button class="btn-ghost" id="arenaQuitBtn" type="button" style="display:none; padding:4px 10px; font-size:11.5px;">End Run</button>
         </div>
-        <div class="timer-sec" id="arenaTimerSec">10s</div>
+        <div class="ring-timer-wrap" aria-label="Countdown timer">
+          <svg class="ring-timer-svg" viewBox="0 0 44 44">
+            <circle class="ring-timer-bg" cx="22" cy="22" r="18"></circle>
+            <circle class="ring-timer-progress" id="arenaTimerRing" cx="22" cy="22" r="18"></circle>
+          </svg>
+          <span class="ring-timer-num" id="arenaTimerSec">10</span>
+        </div>
       </div>
 
       <div class="question-card">
@@ -2225,22 +2432,31 @@
         $(id).classList.add('show');
       }
 
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 18; // 113.097
+
+      function updateRingTimer(ratio, label, isUrgent) {
+        const ring = $('arenaTimerRing');
+        const secEl = $('arenaTimerSec');
+        const clamped = Math.max(0, Math.min(1, ratio));
+        ring.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+        ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - clamped));
+        ring.classList.toggle('urgent', Boolean(isUrgent));
+        secEl.classList.toggle('urgent', Boolean(isUrgent));
+        secEl.textContent = String(label);
+      }
+
       function startTimerBar(durationSec) {
         clearInterval(state.timerInterval);
-        const durationMs = (durationSec || 10) * 1000;
+        const totalSec = durationSec || 10;
+        const durationMs = totalSec * 1000;
         const startedAt = Date.now();
-        const bar = $('arenaTimerBar');
-        const secEl = $('arenaTimerSec');
-        bar.classList.remove('urgent');
-        bar.style.width = '100%';
-        secEl.textContent = (durationSec || 10) + 's';
+        updateRingTimer(1, totalSec, false);
 
         state.timerInterval = setInterval(() => {
           const remainingMs = Math.max(0, durationMs - (Date.now() - startedAt));
-          bar.style.width = (remainingMs / durationMs) * 100 + '%';
+          const ratio = remainingMs / durationMs;
           const sec = Math.ceil(remainingMs / 1000);
-          secEl.textContent = sec + 's';
-          if (sec <= 3) bar.classList.add('urgent');
+          updateRingTimer(ratio, sec, sec <= 3);
           if (remainingMs <= 0) clearInterval(state.timerInterval);
         }, 80);
       }
@@ -2248,16 +2464,12 @@
       function startBlitzGlobalClock(timeLeftMs) {
         state.blitzEndAt = Date.now() + Math.max(0, timeLeftMs);
         clearInterval(state.timerInterval);
-        const bar = $('arenaTimerBar');
-        const secEl = $('arenaTimerSec');
 
         const tick = () => {
           const left = Math.max(0, state.blitzEndAt - Date.now());
-          const pct = Math.min(100, (left / 60000) * 100);
-          bar.style.width = pct + '%';
-          const sec = (left / 1000).toFixed(left < 10000 ? 1 : 0);
-          secEl.textContent = sec + 's';
-          bar.classList.toggle('urgent', left <= 10000);
+          const ratio = Math.min(1, left / 60000);
+          const sec = Math.ceil(left / 1000);
+          updateRingTimer(ratio, sec, left <= 10000);
           if (left <= 0) clearInterval(state.timerInterval);
         };
         tick();
@@ -3010,6 +3222,31 @@
           playTone('click');
           selectCategory(card.dataset.cat);
         });
+      });
+
+      // Day / Night Theme Toggle
+      let currentTheme = localStorage.getItem('ssc_theme') || (tg && tg.colorScheme === 'dark' ? 'dark' : 'light');
+
+      function applyTheme(theme) {
+        currentTheme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        localStorage.setItem('ssc_theme', currentTheme);
+        const isDark = currentTheme === 'dark';
+        $('themeIconMoon').style.display = isDark ? 'none' : 'block';
+        $('themeIconSun').style.display = isDark ? 'block' : 'none';
+        if (tg) {
+          try {
+            if (tg.setHeaderColor) tg.setHeaderColor(isDark ? '#131c2e' : '#ffffff');
+            if (tg.setBackgroundColor) tg.setBackgroundColor(isDark ? '#0b1120' : '#f4f7fb');
+          } catch (e) {}
+        }
+      }
+
+      applyTheme(currentTheme);
+      $('themeToggle').addEventListener('click', () => {
+        haptic('light');
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        showToast(currentTheme === 'dark' ? 'Night Mode ON' : 'Day Mode ON');
       });
 
       // Sound Toggle

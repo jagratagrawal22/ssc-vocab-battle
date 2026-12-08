@@ -1649,7 +1649,7 @@
 
         <div class="section-head">
           <div class="section-title">Select Subject &amp; Category</div>
-          <div class="section-meta" style="color:var(--green);">Anti-Repeat Active</div>
+          <div class="section-meta" id="activeTopicBadge" style="color:var(--primary); font-weight:700;">Active: One Word Substitution</div>
         </div>
 
         <div class="subject-switch-bar" id="subjectSwitchBar">
@@ -3590,6 +3590,9 @@
           c.classList.toggle('selected', active);
           c.querySelector('.cat-action').textContent = active ? 'Selected' : 'Select';
         });
+        if ($('activeTopicBadge')) {
+          $('activeTopicBadge').textContent = 'Active: ' + (CATEGORY_LABELS[cat] || cat);
+        }
       }
 
       document.querySelectorAll('#subjectSwitchBar .subject-tab').forEach((btn) => {

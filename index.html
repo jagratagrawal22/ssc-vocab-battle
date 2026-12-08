@@ -1402,6 +1402,100 @@
       border: 1.5px dashed var(--primary-border);
       color: var(--primary);
     }
+  
+    /* ================= SUBJECT SWITCHER & BILINGUAL GK ================= */
+    .subject-switch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 10px;
+    }
+
+    .subject-tab {
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .subject-tab.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+    }
+
+    .gk-lang-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+    }
+
+    .gk-lang-bar.show { display: flex; }
+
+    .lang-chip-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .lang-chip-btn.show { display: inline-flex; }
+
+    .q-hi-sub {
+      display: block;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .opt-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .opt-hi-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-2);
+      line-height: 1.35;
+    }
+
+    .opt-btn.correct .opt-hi-sub { color: inherit; opacity: 0.9; }
+    .opt-btn.wrong .opt-hi-sub { color: inherit; opacity: 0.9; }
+
   </style>
 </head>
 <body>
@@ -1412,7 +1506,7 @@
         <div class="avatar-circle" id="headerAvatar">SB</div>
         <div class="brand-text">
           <div class="brand-title" id="appTitle">SSC Vocab Battle</div>
-          <div class="brand-sub">1v1 • 60s Blitz • Flashcards • Groups</div>
+          <div class="brand-sub">Vocab &amp; Bilingual GK/GS • 1v1 • Blitz • Groups</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -1554,12 +1648,27 @@
         </div>
 
         <div class="section-head">
-          <div class="section-title">Select Category</div>
+          <div class="section-title">Select Subject &amp; Category</div>
           <div class="section-meta" style="color:var(--green);">Anti-Repeat Active</div>
         </div>
 
-        <div class="cat-list" id="categoryList">
-          <button class="cat-card selected" data-cat="ows" type="button">
+        <div class="subject-switch-bar" id="subjectSwitchBar">
+          <button class="subject-tab active" data-subj="vocab" type="button">📖 English Vocab</button>
+          <button class="subject-tab" data-subj="gk" type="button">🌍 GK / GS <span class="new-tag" style="margin-left:2px;">Bilingual</span></button>
+        </div>
+
+        <div class="gk-lang-bar" id="gkLangBar">
+          <div style="font-size:12px; font-weight:700; color:var(--text-2);">GK Language:</div>
+          <div class="pill-tabs" id="gkLangTabs">
+            <button class="pill-tab" data-lang="en" type="button">EN</button>
+            <button class="pill-tab" data-lang="hi" type="button">हिन्दी</button>
+            <button class="pill-tab active" data-lang="both" type="button">EN + हि</button>
+          </div>
+        </div>
+
+        <!-- VOCAB CATEGORIES -->
+        <div class="cat-list" id="vocabCategoryList">
+          <button class="cat-card selected" data-cat="ows" data-group="vocab" type="button">
             <div class="cat-left">
               <div class="cat-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
@@ -1572,7 +1681,7 @@
             <span class="cat-action">Selected</span>
           </button>
 
-          <button class="cat-card" data-cat="synonyms" type="button">
+          <button class="cat-card" data-cat="synonyms" data-group="vocab" type="button">
             <div class="cat-left">
               <div class="cat-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
@@ -1585,53 +1694,160 @@
             <span class="cat-action">Select</span>
           </button>
 
-          <button class="cat-card" data-cat="spelling" type="button">
+          <button class="cat-card" data-cat="spelling" data-group="vocab" type="button">
             <div class="cat-left">
               <div class="cat-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4-14 4 14"/><path d="M5.5 15h5"/><path d="M14 14h6"/><path d="m15 10 5 8"/><path d="m20 10-5 8"/></svg>
               </div>
               <div class="cat-info">
                 <div class="cat-name">Spelling &amp; Confusing Words <span class="new-tag">Trap</span></div>
-                <div class="cat-desc">Elude/Allude, Accommodation, Bureaucracy</div>
+                <div class="cat-desc">Spellings, Homophones &amp; Homonyms</div>
               </div>
             </div>
             <span class="cat-action">Select</span>
           </button>
 
-          <button class="cat-card" data-cat="idioms" type="button">
+          <button class="cat-card" data-cat="idioms" data-group="vocab" type="button">
             <div class="cat-left">
               <div class="cat-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </div>
               <div class="cat-info">
                 <div class="cat-name">Idioms &amp; Phrases</div>
-                <div class="cat-desc">High-scoring Tier 1 &amp; Mains idioms</div>
+                <div class="cat-desc">Idioms, Phrases &amp; Phrasal Verbs</div>
               </div>
             </div>
             <span class="cat-action">Select</span>
           </button>
 
-          <button class="cat-card" data-cat="static_gk" type="button">
-            <div class="cat-left">
-              <div class="cat-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <div class="cat-info">
-                <div class="cat-name">Static GK</div>
-                <div class="cat-desc">Polity, History, Dance &amp; Science</div>
-              </div>
-            </div>
-            <span class="cat-action">Select</span>
-          </button>
-
-          <button class="cat-card" data-cat="mix" type="button">
+          <button class="cat-card" data-cat="mix" data-group="vocab" type="button">
             <div class="cat-left">
               <div class="cat-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
               <div class="cat-info">
-                <div class="cat-name">Mix Rapid-Fire</div>
-                <div class="cat-desc">Random unseen PYQs from all topics</div>
+                <div class="cat-name">Vocab Mix Rapid-Fire</div>
+                <div class="cat-desc">Random unseen PYQs from all Vocab topics</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+        </div>
+
+        <!-- SUBJECT-WISE GK / GS CATEGORIES (BILINGUAL EN + HI) -->
+        <div class="cat-list" id="gkCategoryList" style="display:none;">
+          <button class="cat-card" data-cat="gk_polity" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">Indian Polity</div>
+                <div class="cat-desc">Constitution, Articles, Parliament &amp; Laws</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="gk_history" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">History</div>
+                <div class="cat-desc">Ancient, Medieval &amp; Modern Freedom Struggle</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="gk_geography" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">Geography &amp; Environment</div>
+                <div class="cat-desc">Rivers, Climate, Census, Ecology &amp; Biodiversity</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="gk_science" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 8.5V3"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">Science &amp; Tech</div>
+                <div class="cat-desc">Physics, Chemistry, Biology, ISRO &amp; Computer</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="gk_economics" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">Economics</div>
+                <div class="cat-desc">GDP, Budget, RBI, Five Year Plans &amp; Reforms</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="gk_art_culture" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">Art &amp; Culture</div>
+                <div class="cat-desc">Classical &amp; Folk Dance, Music, Festivals, Temples</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="static_gk" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">Static GK</div>
+                <div class="cat-desc">Sports, Books, Awards, Schemes &amp; Organisations</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="gk_current" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">Current Affairs <span class="new-tag">2025-26</span></div>
+                <div class="cat-desc">Summits, Appointments, Awards &amp; Indices</div>
+              </div>
+            </div>
+            <span class="cat-action">Select</span>
+          </button>
+
+          <button class="cat-card" data-cat="gk_mix" data-group="gk" type="button">
+            <div class="cat-left">
+              <div class="cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">All GK / GS Mix Rapid-Fire</div>
+                <div class="cat-desc">Random unseen PYQs across all GK subjects</div>
               </div>
             </div>
             <span class="cat-action">Select</span>
@@ -1953,6 +2169,7 @@
         <div class="card-top-bar">
           <span class="exam-chip" id="arenaExamTag">SSC PYQ</span>
           <div class="card-tools">
+            <button class="lang-chip-btn" id="arenaLangToggle" type="button" title="Switch Language (EN / Hindi / Both)">EN+हि</button>
             <button class="icon-btn" id="arenaSpeakBtn" type="button" title="Pronounce word" aria-label="Pronounce word" style="width:30px; height:30px;">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
             </button>
@@ -2004,6 +2221,7 @@
           <div class="card-top-bar" style="margin-bottom:0;">
             <span class="exam-chip" id="fcExamTag">SSC PYQ</span>
             <div class="card-tools">
+              <button class="lang-chip-btn" id="fcLangToggle" type="button" title="Switch Language (EN / Hindi / Both)" style="height:32px;">EN+हि</button>
               <button class="icon-btn" id="fcSpeakBtn" type="button" title="Pronounce" style="width:32px; height:32px;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
               </button>
@@ -2210,9 +2428,22 @@
         synonyms: 'Synonyms & Antonyms',
         spelling: 'Spelling & Confusing Words',
         idioms: 'Idioms & Phrases',
+        mix: 'Vocab Mix Rapid-Fire',
+        gk_polity: 'Indian Polity',
+        gk_history: 'History',
+        gk_geography: 'Geography & Environment',
+        gk_science: 'Science & Tech',
+        gk_economics: 'Economics',
+        gk_art_culture: 'Art & Culture',
         static_gk: 'Static GK',
-        mix: 'Mix Rapid-Fire'
+        gk_current: 'Current Affairs',
+        gk_mix: 'GK / GS Mix Rapid-Fire'
       };
+
+      const GK_CAT_SET = new Set([
+        'gk_polity', 'gk_history', 'gk_geography', 'gk_science',
+        'gk_economics', 'gk_art_culture', 'static_gk', 'gk_current', 'gk_mix'
+      ]);
 
       const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
       if (tg) {
@@ -2240,6 +2471,10 @@
           starred: []
         },
         selectedCategory: 'ows',
+        activeSubject: 'vocab',
+        lastVocabCat: 'ows',
+        lastGkCat: 'gk_polity',
+        gkLang: localStorage.getItem('ssc_gk_lang') || 'both',
         groupQCount: 10,
         activeTab: 'home',
         vaultTab: 'mistakes',
@@ -2289,6 +2524,92 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;');
+      }
+
+      function langLabel(code) {
+        if (code === 'hi') return 'हिन्दी';
+        if (code === 'en') return 'EN';
+        return 'EN+हि';
+      }
+
+      function formatBilingualQuestionHtml(qEn, qHi) {
+        const en = String(qEn || '').trim();
+        const hi = String(qHi || '').trim();
+        if (!hi || state.gkLang === 'en') return escapeHtml(en);
+        if (state.gkLang === 'hi') return escapeHtml(hi);
+        return `${escapeHtml(en)}<span class="q-hi-sub">${escapeHtml(hi)}</span>`;
+      }
+
+      function formatBilingualOptionHtml(optEn, optHi) {
+        const en = String(optEn || '').trim();
+        const hi = String(optHi || '').trim();
+        if (!hi || state.gkLang === 'en') return `<span class="opt-text-wrap"><span>${escapeHtml(en)}</span></span>`;
+        if (state.gkLang === 'hi') return `<span class="opt-text-wrap"><span>${escapeHtml(hi)}</span></span>`;
+        return `<span class="opt-text-wrap"><span>${escapeHtml(en)}</span><span class="opt-hi-sub">${escapeHtml(hi)}</span></span>`;
+      }
+
+      function formatBilingualInlineText(enText, hiText) {
+        const en = String(enText || '').trim();
+        const hi = String(hiText || '').trim();
+        if (!hi || state.gkLang === 'en') return escapeHtml(en);
+        if (state.gkLang === 'hi') return escapeHtml(hi);
+        return `${escapeHtml(en)} <span style="opacity:0.85;">/ ${escapeHtml(hi)}</span>`;
+      }
+
+      function syncLanguageControls() {
+        const lbl = langLabel(state.gkLang);
+        document.querySelectorAll('#gkLangTabs .pill-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === state.gkLang);
+        });
+        if ($('arenaLangToggle')) $('arenaLangToggle').textContent = lbl;
+        if ($('fcLangToggle')) $('fcLangToggle').textContent = lbl;
+      }
+
+      function setGkLanguage(lang, showMsg = false) {
+        state.gkLang = (lang === 'en' || lang === 'hi' || lang === 'both') ? lang : 'both';
+        localStorage.setItem('ssc_gk_lang', state.gkLang);
+        syncLanguageControls();
+        refreshArenaBilingualDisplay();
+        refreshFlashcardBilingualDisplay();
+        if ($('overlay-result').classList.contains('show') && state.lastReview.length) {
+          renderPostMatchReview(state.lastReview, state.reviewFilter);
+        }
+        renderVault();
+        if (showMsg) {
+          const msg = state.gkLang === 'hi' ? 'Language: हिन्दी' : state.gkLang === 'en' ? 'Language: English' : 'Language: Bilingual (EN + हिन्दी)';
+          showToast(msg);
+        }
+      }
+
+      function cycleGkLanguage() {
+        haptic('light');
+        const order = ['both', 'hi', 'en'];
+        const next = order[(order.indexOf(state.gkLang) + 1) % order.length];
+        setGkLanguage(next, true);
+      }
+
+      function refreshArenaBilingualDisplay() {
+        const item = state.currentArenaItem;
+        if (!item || !$('overlay-battle').classList.contains('show')) return;
+        const hasHi = Boolean(item.questionHi);
+        $('arenaLangToggle').classList.toggle('show', hasHi);
+        $('arenaQuestion').innerHTML = formatBilingualQuestionHtml(item.question, item.questionHi);
+        const btns = $('arenaOptions').querySelectorAll('.opt-btn');
+        const letters = ['A', 'B', 'C', 'D'];
+        btns.forEach((btn, idx) => {
+          const enOpt = (item.options && item.options[idx]) || '';
+          const hiOpt = (Array.isArray(item.optionsHi) && item.optionsHi.length === 4) ? item.optionsHi[idx] : '';
+          btn.innerHTML = `<span class="opt-key">${letters[idx]}</span>${formatBilingualOptionHtml(enOpt, hiOpt)}`;
+        });
+      }
+
+      function refreshFlashcardBilingualDisplay() {
+        const cur = state.fcDeck && state.fcDeck[0];
+        if (!cur || !$('overlay-flashcards').classList.contains('show')) return;
+        const hasHi = Boolean(cur.questionHi);
+        $('fcLangToggle').classList.toggle('show', hasHi);
+        $('fcQuestion').innerHTML = formatBilingualQuestionHtml(cur.question, cur.questionHi);
+        $('fcAnswerWord').innerHTML = formatBilingualInlineText(cur.correctAnswer, cur.correctAnswerHi);
       }
 
       function getInitials(name) {
@@ -2341,11 +2662,12 @@
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(toSpeak);
           const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          const preferred = voices.find((v) => /en[-_]IN/i.test(v.lang))
-            || voices.find((v) => /en[-_]GB/i.test(v.lang))
-            || voices.find((v) => /^en/i.test(v.lang));
+          const isHindi = /[\u0900-\u097F]/.test(toSpeak);
+          const preferred = isHindi
+            ? (voices.find((v) => /hi[-_]IN/i.test(v.lang)) || voices.find((v) => /^hi/i.test(v.lang)))
+            : (voices.find((v) => /en[-_]IN/i.test(v.lang)) || voices.find((v) => /en[-_]GB/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang)));
           if (preferred) utter.voice = preferred;
-          utter.lang = preferred ? preferred.lang : 'en-IN';
+          utter.lang = preferred ? preferred.lang : (isHindi ? 'hi-IN' : 'en-IN');
           utter.rate = 0.92;
           utter.pitch = 1.0;
 
@@ -2504,11 +2826,15 @@
           if (!Array.isArray(state.user.starred)) state.user.starred = [];
           state.user.starred.unshift({
             question: item.question,
+            questionHi: item.questionHi || '',
             correctAnswer: item.correctAnswer || '',
+            correctAnswerHi: item.correctAnswerHi || '',
             options: item.options || [],
+            optionsHi: item.optionsHi || [],
             category: item.category || 'mix',
             examTag: item.examTag || 'SSC PYQ',
             explanation: item.explanation || '',
+            explanationHi: item.explanationHi || '',
             addedAt: new Date().toISOString()
           });
           showToast('Saved to Starred Cheat-Sheet ★');
@@ -2750,8 +3076,8 @@
                 </button>
               </div>
             </div>
-            <div class="mistake-q">${escapeHtml(m.question || '')}</div>
-            <div class="mistake-ans">Answer: ${escapeHtml(m.correctAnswer || '')}</div>
+            <div class="mistake-q">${formatBilingualQuestionHtml(m.question || '', m.questionHi || '')}</div>
+            <div class="mistake-ans">Answer: ${formatBilingualInlineText(m.correctAnswer || '', m.correctAnswerHi || '')}</div>
             ${m.explanation ? `<div class="mistake-exp">${escapeHtml(m.explanation)}</div>` : ''}
             ${!isStarTab ? '<button class="btn-ghost clear-btn" type="button" style="width:100%;">Mark as Revised</button>' : ''}
           `;
@@ -2902,9 +3228,13 @@
           const card = document.createElement('div');
           card.className = 'review-card ' + (item.isCorrect ? 'correct-border' : 'wrong-border');
           const correctOptText = (item.options && item.options[item.correctIndex]) || '';
+          const correctOptHi = (Array.isArray(item.optionsHi) && item.optionsHi.length === 4) ? (item.optionsHi[item.correctIndex] || '') : '';
           const yourOptText = item.yourIndex !== null && item.yourIndex !== undefined && item.options
             ? item.options[item.yourIndex]
             : null;
+          const yourOptHi = item.yourIndex !== null && item.yourIndex !== undefined && Array.isArray(item.optionsHi) && item.optionsHi.length === 4
+            ? (item.optionsHi[item.yourIndex] || '')
+            : '';
           const starredNow = isQuestionStarred(item.question);
 
           const statusChip = item.isCorrect
@@ -2924,24 +3254,31 @@
                 </button>
               </div>
             </div>
-            <div class="review-q">${escapeHtml(item.question)}</div>
-            ${!item.isCorrect && yourOptText ? `<div class="review-line yours-wrong">Your Answer: (${letters[item.yourIndex]}) ${escapeHtml(yourOptText)}</div>` : ''}
-            <div class="review-line ans-correct">Correct Answer: (${letters[item.correctIndex]}) ${escapeHtml(correctOptText)}</div>
+            <div class="review-q">${formatBilingualQuestionHtml(item.question, item.questionHi)}</div>
+            ${!item.isCorrect && yourOptText ? `<div class="review-line yours-wrong">Your Answer: (${letters[item.yourIndex]}) ${formatBilingualInlineText(yourOptText, yourOptHi)}</div>` : ''}
+            <div class="review-line ans-correct">Correct Answer: (${letters[item.correctIndex]}) ${formatBilingualInlineText(correctOptText, correctOptHi)}</div>
             ${item.explanation ? `<div class="review-exp"><strong>Note:</strong> ${escapeHtml(item.explanation)}</div>` : ''}
           `;
 
           const spBtn = card.querySelector('.speak-btn');
-          spBtn.addEventListener('click', () => speakText(extractSpeakableText(item.question, correctOptText), spBtn));
+          spBtn.addEventListener('click', () => {
+            const txt = (state.gkLang === 'hi' && item.questionHi) ? item.questionHi : extractSpeakableText(item.question, correctOptText);
+            speakText(txt, spBtn);
+          });
 
           const stBtn = card.querySelector('.star-btn');
           stBtn.addEventListener('click', () => {
             const nowStar = toggleStarItem({
               question: item.question,
+              questionHi: item.questionHi || '',
               correctAnswer: correctOptText,
+              correctAnswerHi: correctOptHi,
               options: item.options,
+              optionsHi: item.optionsHi || [],
               category: item.category,
               examTag: item.examTag,
-              explanation: item.explanation
+              explanation: item.explanation,
+              explanationHi: item.explanationHi || ''
             });
             stBtn.classList.toggle('starred', nowStar);
             stBtn.querySelector('svg').setAttribute('fill', nowStar ? 'currentColor' : 'none');
@@ -2962,18 +3299,25 @@
       function renderArenaQuestion(data, onPick, useRoundTimer = true) {
         state.answeredThisRound = false;
         state.pickedIndex = null;
+        const optsHi = (Array.isArray(data.optionsHi) && data.optionsHi.length === 4) ? data.optionsHi : [];
         state.currentArenaItem = {
           question: data.question || '',
+          questionHi: data.questionHi || '',
           options: data.options || [],
+          optionsHi: optsHi,
           category: data.category || state.selectedCategory,
           examTag: data.examTag || 'SSC PYQ',
           correctAnswer: '',
-          explanation: ''
+          correctAnswerHi: '',
+          explanation: '',
+          explanationHi: data.explanationHi || ''
         };
         syncArenaStarIcon();
+        syncLanguageControls();
+        $('arenaLangToggle').classList.toggle('show', Boolean(data.questionHi));
 
         $('arenaExamTag').textContent = data.examTag || 'SSC PYQ';
-        $('arenaQuestion').textContent = data.question || '';
+        $('arenaQuestion').innerHTML = formatBilingualQuestionHtml(data.question || '', data.questionHi || '');
         $('arenaExpBanner').classList.remove('show');
         $('groupLiveBoard').classList.remove('show');
 
@@ -2984,7 +3328,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'opt-btn';
-          btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${escapeHtml(optText)}</span>`;
+          btn.innerHTML = `<span class="opt-key">${letters[idx]}</span>${formatBilingualOptionHtml(optText, optsHi[idx] || '')}`;
           btn.addEventListener('click', () => {
             if (state.answeredThisRound) return;
             state.answeredThisRound = true;
@@ -3005,6 +3349,9 @@
         if (stopTimer) clearInterval(state.timerInterval);
         if (state.currentArenaItem && state.currentArenaItem.options) {
           state.currentArenaItem.correctAnswer = state.currentArenaItem.options[correctIndex] || '';
+          if (Array.isArray(state.currentArenaItem.optionsHi) && state.currentArenaItem.optionsHi.length === 4) {
+            state.currentArenaItem.correctAnswerHi = state.currentArenaItem.optionsHi[correctIndex] || '';
+          }
           state.currentArenaItem.explanation = explanation || '';
         }
         const buttons = $('arenaOptions').querySelectorAll('.opt-btn');
@@ -3049,8 +3396,10 @@
         state.fcFlipped = false;
         $('fcCounterText').textContent = `${deck.length} cards left in deck`;
         $('fcExamTag').textContent = current.examTag || 'SSC PYQ';
-        $('fcQuestion').textContent = current.question || '';
-        $('fcAnswerWord').textContent = current.correctAnswer || '';
+        syncLanguageControls();
+        $('fcLangToggle').classList.toggle('show', Boolean(current.questionHi));
+        $('fcQuestion').innerHTML = formatBilingualQuestionHtml(current.question || '', current.questionHi || '');
+        $('fcAnswerWord').innerHTML = formatBilingualInlineText(current.correctAnswer || '', current.correctAnswerHi || '');
         $('fcAnswerExp').textContent = current.explanation || '';
         $('fcAnswerBox').classList.remove('show');
         $('fcFlipHint').style.display = 'block';
@@ -3210,9 +3559,32 @@
         btn.addEventListener('click', () => renderPostMatchReview(state.lastReview, btn.dataset.filter));
       });
 
-      // Category Selection
-      function selectCategory(cat) {
+      // Subject Switcher (Vocab vs GK/GS) & Category Selection
+      function switchSubjectTab(subj, autoSelectCat = true) {
+        state.activeSubject = subj === 'gk' ? 'gk' : 'vocab';
+        const isGk = state.activeSubject === 'gk';
+        document.querySelectorAll('#subjectSwitchBar .subject-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.subj === state.activeSubject);
+        });
+        $('vocabCategoryList').style.display = isGk ? 'none' : 'flex';
+        $('gkCategoryList').style.display = isGk ? 'flex' : 'none';
+        $('gkLangBar').classList.toggle('show', isGk);
+        if (autoSelectCat) {
+          selectCategory(isGk ? state.lastGkCat : state.lastVocabCat, false);
+        }
+      }
+
+      function selectCategory(cat, syncTab = true) {
+        if (!CATEGORY_LABELS[cat]) cat = 'ows';
         state.selectedCategory = cat;
+        const isGk = GK_CAT_SET.has(cat);
+        if (isGk) state.lastGkCat = cat;
+        else state.lastVocabCat = cat;
+
+        if (syncTab && state.activeSubject !== (isGk ? 'gk' : 'vocab')) {
+          switchSubjectTab(isGk ? 'gk' : 'vocab', false);
+        }
+
         document.querySelectorAll('.cat-card').forEach((c) => {
           const active = c.dataset.cat === cat;
           c.classList.toggle('selected', active);
@@ -3220,13 +3592,30 @@
         });
       }
 
+      document.querySelectorAll('#subjectSwitchBar .subject-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic('light');
+          playTone('click');
+          switchSubjectTab(btn.dataset.subj, true);
+        });
+      });
+
+      document.querySelectorAll('#gkLangTabs .pill-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic('light');
+          setGkLanguage(btn.dataset.lang, true);
+        });
+      });
+
       document.querySelectorAll('.cat-card').forEach((card) => {
         card.addEventListener('click', () => {
           haptic('light');
           playTone('click');
-          selectCategory(card.dataset.cat);
+          selectCategory(card.dataset.cat, false);
         });
       });
+
+      syncLanguageControls();
 
       // Day / Night Theme Toggle
       let currentTheme = localStorage.getItem('ssc_theme') || (tg && tg.colorScheme === 'dark' ? 'dark' : 'light');
@@ -3274,10 +3663,15 @@
         return true;
       }
 
-      // Arena Speak & Star buttons
+      // Arena Bilingual Toggle, Speak & Star buttons
+      $('arenaLangToggle').addEventListener('click', cycleGkLanguage);
+
       $('arenaSpeakBtn').addEventListener('click', () => {
         if (!state.currentArenaItem) return;
-        const txt = extractSpeakableText(state.currentArenaItem.question, state.currentArenaItem.correctAnswer);
+        const useHi = state.gkLang === 'hi' && state.currentArenaItem.questionHi;
+        const txt = useHi
+          ? state.currentArenaItem.questionHi
+          : extractSpeakableText(state.currentArenaItem.question, state.currentArenaItem.correctAnswer);
         speakText(txt, $('arenaSpeakBtn'));
       });
 
@@ -3289,11 +3683,20 @@
       });
 
       // Flashcard controls
+      $('fcLangToggle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        cycleGkLanguage();
+      });
+
       $('fcSpeakBtn').addEventListener('click', (e) => {
         e.stopPropagation();
         const cur = state.fcDeck[0];
         if (!cur) return;
-        speakText(extractSpeakableText(cur.question, state.fcFlipped ? cur.correctAnswer : ''), $('fcSpeakBtn'));
+        const useHi = state.gkLang === 'hi' && cur.questionHi;
+        const txt = useHi
+          ? (state.fcFlipped && cur.correctAnswerHi ? `${cur.questionHi}. ${cur.correctAnswerHi}` : cur.questionHi)
+          : extractSpeakableText(cur.question, state.fcFlipped ? cur.correctAnswer : '');
+        speakText(txt, $('fcSpeakBtn'));
       });
 
       $('fcStarBtn').addEventListener('click', (e) => {

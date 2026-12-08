@@ -2166,7 +2166,9 @@
 
       <div style="display:flex; flex-direction:column; gap:9px;">
         <button class="btn-primary" id="jModeNormalBtn" type="button">📝 Normal Quiz Mode (All 25 Qs • 10s/Q)</button>
-        <button class="btn-secondary" id="jMode1v1Btn" type="button">⚔️ 1v1 Live Battle (10s/Q)</button>
+        <button class="btn-secondary" id="jMode1v1Btn" type="button">⚔️ 1v1 Live Battle (All 25 Qs • 10s/Q)</button>
+        <button class="btn-secondary" id="jModeFriend1v1Btn" type="button">🤝 Challenge Friend 1v1 (All 25 Qs)</button>
+        <button class="btn-secondary" id="jModeGroupBtn" type="button">👥 Group Study Room (All 25 Qs • 2–10 Friends)</button>
         <button class="btn-secondary" id="jModeSurvivalBtn" type="button">🔥 Survival Mode (Sudden Death)</button>
         <button class="btn-secondary" id="jModeBlitzBtn" type="button">⚡ 60s Time Attack (Blitz)</button>
         <button class="btn-secondary" id="jModeSoloBtn" type="button">🃏 Solo Flashcards (Commute)</button>
@@ -2246,7 +2248,9 @@
         arenaMode: '1v1',
         lastMode: '1v1',
         roomCode: null,
+        roomLabel: '',
         groupRoomCode: null,
+        groupLabel: '',
         opponentName: 'Opponent',
         answeredThisRound: false,
         pickedIndex: null,
@@ -3307,11 +3311,17 @@
       $('fcLearnedBtn').addEventListener('click', () => swipeFlashcard('right'));
       $('closeFlashcardsBtn').addEventListener('click', finishFlashcardsSession);
 
+      function clearJaideepSelection() {
+        state.activeJaideepSet = null;
+        state.activeJaideepPart = null;
+      }
+
       // Mode Starters
       function startRandomBattle() {
         haptic('light');
         playTone('click');
         if (!ensureConnected()) return;
+        clearJaideepSelection();
         state.arenaMode = '1v1';
         state.lastMode = '1v1';
         $('roomShareBox').style.display = 'none';
@@ -3325,6 +3335,7 @@
         haptic('light');
         playTone('click');
         if (!ensureConnected()) return;
+        clearJaideepSelection();
         state.arenaMode = 'blitz';
         state.lastMode = 'blitz';
         state.socket.emit('start_blitz', { category: state.selectedCategory });
@@ -3334,6 +3345,7 @@
         haptic('light');
         playTone('click');
         if (!ensureConnected()) return;
+        clearJaideepSelection();
         state.arenaMode = 'survival';
         state.lastMode = 'survival';
         state.socket.emit('start_survival', { category: state.selectedCategory });
@@ -3343,6 +3355,7 @@
         haptic('light');
         playTone('click');
         if (!ensureConnected()) return;
+        clearJaideepSelection();
         $('fcHeaderTitle').textContent = CATEGORY_LABELS[state.selectedCategory] || 'Swipe Flashcards';
         state.socket.emit('get_flashcards', { category: state.selectedCategory, count: 20 });
       }
@@ -3354,6 +3367,7 @@
           return;
         }
         if (!ensureConnected()) return;
+        clearJaideepSelection();
         if (!state.user.mistakes || !state.user.mistakes.length) return showToast('Your Mistake Vault is empty!');
         state.arenaMode = 'mistake';
         state.lastMode = 'mistake';
@@ -3367,9 +3381,15 @@
       $('startMistakeQuizBtn').addEventListener('click', startMistakeQuizOrPdf);
 
       $('playAgainBtn').addEventListener('click', () => {
-        if (state.lastMode === 'normal' && state.activeJaideepSet && state.activeJaideepPart) {
-          launchJaideepMode('normal');
-        } else if (state.lastMode === 'blitz') startBlitz();
+        const hasJaideep = Boolean(state.activeJaideepSet && state.activeJaideepPart);
+        if (hasJaideep) {
+          if (state.lastMode === 'normal') return launchJaideepMode('normal');
+          if (state.lastMode === '1v1') return launchJaideepMode('1v1');
+          if (state.lastMode === 'group') return launchJaideepMode('group');
+          if (state.lastMode === 'survival') return launchJaideepMode('survival');
+          if (state.lastMode === 'blitz') return launchJaideepMode('blitz');
+        }
+        if (state.lastMode === 'blitz') startBlitz();
         else if (state.lastMode === 'survival') startSurvival();
         else if (state.lastMode === 'mistake') startMistakeQuizOrPdf();
         else if (state.lastMode === 'group') {
@@ -3528,9 +3548,17 @@
           state.lastMode = '1v1';
           $('roomShareBox').style.display = 'none';
           $('searchTitle').textContent = 'Finding Opponent...';
-          $('searchSub').textContent = `Jaideep Sir Set ${jSet} Part ${jPart} — 1v1 Battle`;
+          $('searchSub').textContent = `Jaideep Sir Set ${jSet} Part ${jPart} — All 25 Qs 1v1 Battle`;
           showOverlay('overlay-search');
           state.socket.emit('find_match', { jaideepSet: jSet, jaideepPart: jPart });
+        } else if (mode === 'friend_1v1') {
+          state.arenaMode = '1v1';
+          state.lastMode = '1v1';
+          state.socket.emit('create_room', { jaideepSet: jSet, jaideepPart: jPart });
+        } else if (mode === 'group') {
+          state.arenaMode = 'group';
+          state.lastMode = 'group';
+          state.socket.emit('create_group_room', { jaideepSet: jSet, jaideepPart: jPart, questionCount: 25 });
         } else if (mode === 'survival') {
           state.arenaMode = 'survival';
           state.lastMode = 'survival';
@@ -3547,6 +3575,8 @@
 
       $('jModeNormalBtn').addEventListener('click', () => launchJaideepMode('normal'));
       $('jMode1v1Btn').addEventListener('click', () => launchJaideepMode('1v1'));
+      $('jModeFriend1v1Btn').addEventListener('click', () => launchJaideepMode('friend_1v1'));
+      $('jModeGroupBtn').addEventListener('click', () => launchJaideepMode('group'));
       $('jModeSurvivalBtn').addEventListener('click', () => launchJaideepMode('survival'));
       $('jModeBlitzBtn').addEventListener('click', () => launchJaideepMode('blitz'));
       $('jModeSoloBtn').addEventListener('click', () => launchJaideepMode('solo'));
@@ -3577,6 +3607,7 @@
       $('challengeFriendBtn').addEventListener('click', () => {
         haptic('light');
         if (!ensureConnected()) return;
+        clearJaideepSelection();
         state.arenaMode = '1v1';
         state.lastMode = '1v1';
         state.socket.emit('create_room', { category: state.selectedCategory });
@@ -3597,7 +3628,8 @@
 
       $('shareRoomBtn').addEventListener('click', () => {
         if (!state.roomCode) return;
-        shareTelegramInvite(state.roomCode, `⚔️ Challenge me in a live 1v1 SSC ${CATEGORY_LABELS[state.selectedCategory]} Battle!`);
+        const label = state.roomLabel || `SSC ${CATEGORY_LABELS[state.selectedCategory]}`;
+        shareTelegramInvite(state.roomCode, `⚔️ Challenge me in a live 1v1 ${label} Battle!`);
       });
 
       $('copyRoomBtn').addEventListener('click', async () => {
@@ -3608,6 +3640,7 @@
 
       $('openGroupSheetBtn').addEventListener('click', () => {
         haptic('light');
+        clearJaideepSelection();
         $('groupSheetSub').textContent = 'Selected Category: ' + CATEGORY_LABELS[state.selectedCategory];
         $('groupSheet').classList.add('show');
       });
@@ -3639,7 +3672,8 @@
 
       $('shareGroupBtn').addEventListener('click', () => {
         if (!state.groupRoomCode) return;
-        shareTelegramInvite(state.groupRoomCode, `👥 Join my SSC Group Study Battle (${CATEGORY_LABELS[state.selectedCategory]})! Up to 10 friends live:`);
+        const label = state.groupLabel || CATEGORY_LABELS[state.selectedCategory] || 'SSC Vocab';
+        shareTelegramInvite(state.groupRoomCode, `👥 Join my SSC Group Study Battle (${label})! Up to 10 friends live:`);
       });
 
       $('copyGroupBtn').addEventListener('click', async () => {
@@ -3794,10 +3828,11 @@
         });
 
         // ---------- 1v1 EVENTS ----------
-        socket.on('room_created', ({ roomCode }) => {
+        socket.on('room_created', ({ roomCode, title, category }) => {
           state.roomCode = roomCode;
+          state.roomLabel = title || CATEGORY_LABELS[category] || CATEGORY_LABELS[state.selectedCategory] || 'SSC Vocab';
           $('searchTitle').textContent = 'Waiting for Friend...';
-          $('searchSub').textContent = `Share invite for 1v1 ${CATEGORY_LABELS[state.selectedCategory]} battle.`;
+          $('searchSub').textContent = `Share invite for 1v1 ${state.roomLabel}${title ? ' (All 25 Qs)' : ''} battle.`;
           $('roomCodeText').textContent = roomCode;
           $('roomShareBox').style.display = 'flex';
           showOverlay('overlay-search');
@@ -4103,7 +4138,8 @@
           state.arenaMode = 'group';
           state.lastMode = 'group';
           state.groupRoomCode = lobby.roomCode;
-          $('groupLobbyCat').textContent = `${CATEGORY_LABELS[lobby.category] || lobby.category} • ${lobby.questionCount} PYQs`;
+          state.groupLabel = lobby.title || CATEGORY_LABELS[lobby.category] || lobby.category;
+          $('groupLobbyCat').textContent = `${state.groupLabel} • ${lobby.questionCount} PYQs`;
           $('groupCodeText').textContent = lobby.roomCode;
           $('groupPlayerCount').textContent = `${lobby.players.length} / ${lobby.maxPlayers} Players`;
 

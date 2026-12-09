@@ -1602,14 +1602,174 @@
 
     .untimed-pill.show { display: inline-flex; }
 
+
+    /* ================= QUESTION PALETTE & PREV BUTTON ================= */
+    .arena-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .palette-trigger-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--primary);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-xs);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .palette-trigger-btn.show { display: inline-flex; }
+    .palette-trigger-btn:active { background: var(--primary-soft); transform: scale(0.94); }
+
     .practice-action-bar {
       display: none;
-      grid-template-columns: auto 1fr;
-      gap: 10px;
+      grid-template-columns: auto auto 1fr;
+      gap: 8px;
       margin-top: 14px;
     }
 
     .practice-action-bar.show { display: grid; }
+
+    .practice-action-bar button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .palette-sheet-box {
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .palette-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .palette-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 12px;
+    }
+
+    .pal-leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pal-dot.correct { background: var(--green); }
+    .pal-dot.wrong { background: var(--red); }
+    .pal-dot.skipped { background: var(--amber); }
+    .pal-dot.current { background: var(--primary); }
+    .pal-dot.unvisited { background: var(--border-strong); }
+
+    .palette-jump-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .palette-jump-row .text-input {
+      margin-bottom: 0;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 300px;
+      padding: 2px 2px 6px;
+    }
+
+    .pal-tile {
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+
+    .pal-tile:active { transform: scale(0.94); }
+    .pal-tile.correct { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .pal-tile.wrong { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+    .pal-tile.skipped { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .pal-tile.current { background: var(--primary); border-color: var(--primary); color: #FFFFFF; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3); }
+
+    .palette-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .palette-range-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .palette-range-tabs::-webkit-scrollbar { display: none; }
+
+    .pal-range-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-3);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pal-range-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
 
   </style>
 </head>
@@ -2288,14 +2448,23 @@
           <div id="arenaProgressNote" style="font-size:12px; font-weight:600; color:var(--text-3);"></div>
           <button class="btn-ghost" id="arenaQuitBtn" type="button" style="display:none; padding:4px 10px; font-size:11.5px;">End Run</button>
         </div>
-        <div class="ring-timer-wrap" id="arenaRingWrap" aria-label="Countdown timer">
-          <svg class="ring-timer-svg" viewBox="0 0 44 44">
-            <circle class="ring-timer-bg" cx="22" cy="22" r="18"></circle>
-            <circle class="ring-timer-progress" id="arenaTimerRing" cx="22" cy="22" r="18"></circle>
-          </svg>
-          <span class="ring-timer-num" id="arenaTimerSec">10</span>
+        <div class="arena-meta-right">
+          <div class="ring-timer-wrap" id="arenaRingWrap" aria-label="Countdown timer">
+            <svg class="ring-timer-svg" viewBox="0 0 44 44">
+              <circle class="ring-timer-bg" cx="22" cy="22" r="18"></circle>
+              <circle class="ring-timer-progress" id="arenaTimerRing" cx="22" cy="22" r="18"></circle>
+            </svg>
+            <span class="ring-timer-num" id="arenaTimerSec">10</span>
+          </div>
+          <span class="untimed-pill" id="arenaUntimedPill">∞ No Timer</span>
+          <button class="palette-trigger-btn" id="openPaletteBtn" type="button" title="Question Palette" aria-label="Question Palette">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+              <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+              <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+            </svg>
+          </button>
         </div>
-        <span class="untimed-pill" id="arenaUntimedPill">∞ No Timer</span>
       </div>
 
       <div class="question-card">
@@ -2321,7 +2490,8 @@
       </div>
 
       <div class="practice-action-bar" id="practiceActionBar">
-        <button class="btn-secondary" id="practiceSubmitBtn" type="button" style="width:auto; padding:12px 16px;">✓ Submit</button>
+        <button class="btn-secondary" id="practicePrevBtn" type="button" style="width:auto; padding:12px 13px;">← Prev</button>
+        <button class="btn-secondary" id="practiceSubmitBtn" type="button" style="width:auto; padding:12px 13px;">✓ Submit</button>
         <button class="btn-primary" id="practiceNextBtn" type="button">Skip →</button>
       </div>
 
@@ -2533,6 +2703,42 @@
     </div>
   </div>
 
+  <!-- BOTTOM SHEET 5: NORMAL PRACTICE QUESTION PALETTE -->
+  <div class="sheet-backdrop" id="paletteSheet">
+    <div class="sheet-box palette-sheet-box">
+      <div class="palette-head">
+        <div>
+          <div class="sheet-title" style="margin-bottom:2px;">Question Palette</div>
+          <div style="font-size:12px; color:var(--text-3); font-weight:600;" id="paletteSubtitle">Practice • 0 Questions</div>
+        </div>
+        <button class="icon-btn" id="closePaletteBtn" type="button" aria-label="Close palette">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="palette-legend">
+        <span class="pal-leg-item"><span class="pal-dot correct"></span><span id="palLegCorrect">Correct (0)</span></span>
+        <span class="pal-leg-item"><span class="pal-dot wrong"></span><span id="palLegWrong">Wrong (0)</span></span>
+        <span class="pal-leg-item"><span class="pal-dot skipped"></span><span id="palLegSkipped">Skipped (0)</span></span>
+        <span class="pal-leg-item"><span class="pal-dot current"></span><span>Current</span></span>
+        <span class="pal-leg-item"><span class="pal-dot unvisited"></span><span>Unvisited</span></span>
+      </div>
+
+      <div class="palette-jump-row">
+        <input type="number" min="1" inputmode="numeric" class="text-input" id="paletteJumpInput" placeholder="Jump to Q# (1-100)" />
+        <button class="btn-primary" id="paletteJumpGoBtn" type="button" style="width:auto; padding:10px 18px;">Go</button>
+      </div>
+
+      <div class="palette-grid" id="paletteGrid"></div>
+
+      <div class="palette-pager" id="palettePager">
+        <button class="btn-ghost" id="palettePagePrev" type="button" style="padding:5px 10px;">‹</button>
+        <div class="palette-range-tabs" id="paletteRangeTabs"></div>
+        <button class="btn-ghost" id="palettePageNext" type="button" style="padding:5px 10px;">›</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div class="toast" id="toast"></div>
 
@@ -2640,7 +2846,11 @@
         fcFlipped: false,
         jaideepSets: [],
         activeJaideepSet: null,
-        activeJaideepPart: null
+        activeJaideepPart: null,
+        practiceQIndex: 1,
+        practiceTotal: 0,
+        practicePalette: { correct: [], wrong: [], skipped: [] },
+        palettePage: 0
       };
 
       (function detectStartParam() {
@@ -2789,34 +2999,99 @@
         return cleanQ.replace(/^(OWS|Confusing Words|Spelling Trap)\s*:\s*/i, '').replace(/_____/g, cleanA || 'blank');
       }
 
-      function speakText(text, btnEl) {
-        const toSpeak = String(text || '').trim();
-        if (!toSpeak) return;
+      let ttsAudio = null;
+      let activeSpeakBtn = null;
+
+      function stopActiveAudio() {
+        if (ttsAudio) {
+          try {
+            ttsAudio.pause();
+            ttsAudio.currentTime = 0;
+          } catch (e) {}
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (activeSpeakBtn) {
+          activeSpeakBtn.classList.remove('speaking');
+          activeSpeakBtn = null;
+        }
+      }
+
+      function speakFallbackWebSpeech(toSpeak, btnEl, isHindi) {
         if (!('speechSynthesis' in window)) {
-          showToast('Audio pronunciation is not supported in this browser.');
+          if (btnEl) btnEl.classList.remove('speaking');
+          showToast('Audio load nahi hua — internet check karein.');
           return;
         }
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(toSpeak);
           const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          const isHindi = /[\u0900-\u097F]/.test(toSpeak);
           const preferred = isHindi
             ? (voices.find((v) => /hi[-_]IN/i.test(v.lang)) || voices.find((v) => /^hi/i.test(v.lang)))
             : (voices.find((v) => /en[-_]IN/i.test(v.lang)) || voices.find((v) => /en[-_]GB/i.test(v.lang)) || voices.find((v) => /^en/i.test(v.lang)));
           if (preferred) utter.voice = preferred;
           utter.lang = preferred ? preferred.lang : (isHindi ? 'hi-IN' : 'en-IN');
           utter.rate = 0.92;
-          utter.pitch = 1.0;
-
-          if (btnEl) {
-            btnEl.classList.add('speaking');
-            utter.onend = () => btnEl.classList.remove('speaking');
-            utter.onerror = () => btnEl.classList.remove('speaking');
-          }
+          utter.onend = () => { if (btnEl) btnEl.classList.remove('speaking'); };
+          utter.onerror = () => { if (btnEl) btnEl.classList.remove('speaking'); };
           window.speechSynthesis.speak(utter);
         } catch (err) {
-          showToast('Audio unavailable on this device.');
+          if (btnEl) btnEl.classList.remove('speaking');
+        }
+      }
+
+      function speakText(text, btnEl) {
+        const toSpeak = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!toSpeak) return;
+
+        // If user taps the same speaking button again, stop playback
+        if (activeSpeakBtn && btnEl && activeSpeakBtn === btnEl && ttsAudio && !ttsAudio.paused) {
+          stopActiveAudio();
+          return;
+        }
+
+        stopActiveAudio();
+
+        const isHindi = /[\u0900-\u097F]/.test(toSpeak);
+        const lang = isHindi ? 'hi' : 'en';
+        const cleanUrl = (BACKEND_URL || '').trim().replace(/\/$/, '');
+        const audioUrl = `${cleanUrl}/api/tts?lang=${lang}&text=${encodeURIComponent(toSpeak.slice(0, 550))}`;
+
+        if (!ttsAudio) {
+          ttsAudio = new Audio();
+          ttsAudio.preload = 'auto';
+        }
+
+        activeSpeakBtn = btnEl || null;
+        if (btnEl) btnEl.classList.add('speaking');
+
+        let fallbackDone = false;
+        const triggerFallback = () => {
+          if (fallbackDone) return;
+          fallbackDone = true;
+          speakFallbackWebSpeech(toSpeak, btnEl, isHindi);
+        };
+
+        ttsAudio.onended = () => {
+          if (btnEl) btnEl.classList.remove('speaking');
+          if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
+        };
+
+        ttsAudio.onerror = () => {
+          triggerFallback();
+        };
+
+        try {
+          ttsAudio.src = audioUrl;
+          ttsAudio.load();
+          const playPromise = ttsAudio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => triggerFallback());
+          }
+        } catch (err) {
+          triggerFallback();
         }
       }
 
@@ -2829,42 +3104,69 @@
       }
 
       let audioCtx = null;
-      function playTone(type) {
-        if (!state.soundOn) return;
+      function unlockAudioContext() {
         try {
           if (!audioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
+            if (!Ctx) return null;
             audioCtx = new Ctx();
           }
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      ['touchstart', 'pointerdown', 'click'].forEach((evt) => {
+        window.addEventListener(evt, () => unlockAudioContext(), { once: true, passive: true });
+      });
+
+      function fireToneOnCtx(ctx, type) {
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
           osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          const now = audioCtx.currentTime;
+          gain.connect(ctx.destination);
+          const now = ctx.currentTime;
           if (type === 'correct') {
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
             osc.start(now);
-            osc.stop(now + 0.17);
+            osc.stop(now + 0.2);
           } else if (type === 'wrong') {
+            osc.type = 'triangle';
             osc.frequency.setValueAtTime(240, now);
-            osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.frequency.exponentialRampToValueAtTime(145, now + 0.15);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
             osc.start(now);
-            osc.stop(now + 0.19);
+            osc.stop(now + 0.21);
           } else {
-            osc.frequency.setValueAtTime(440, now);
-            gain.gain.setValueAtTime(0.04, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(480, now);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
             osc.start(now);
             osc.stop(now + 0.06);
           }
         } catch (e) {}
+      }
+
+      function playTone(type) {
+        if (!state.soundOn) return;
+        const ctx = unlockAudioContext();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') {
+          ctx.resume().then(() => fireToneOnCtx(ctx, type)).catch(() => {});
+        } else {
+          fireToneOnCtx(ctx, type);
+        }
       }
 
       let toastTimer = null;
@@ -2886,9 +3188,8 @@
           $(id).classList.remove('show');
         });
         clearInterval(state.timerInterval);
-        if ('speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-        }
+        if ($('paletteSheet')) $('paletteSheet').classList.remove('show');
+        stopActiveAudio();
       }
 
       function showOverlay(id) {
@@ -3222,7 +3523,9 @@
 
           const speakBtn = card.querySelector('.speak-btn');
           speakBtn.addEventListener('click', () => {
-            speakText(extractSpeakableText(m.question, m.correctAnswer), speakBtn);
+            const useHi = state.gkLang === 'hi' && m.questionHi;
+            const txt = useHi ? m.questionHi : extractSpeakableText(m.question, m.correctAnswer);
+            speakText(txt, speakBtn);
           });
 
           const starBtn = card.querySelector('.star-btn');
@@ -3480,9 +3783,11 @@
           optBox.appendChild(btn);
         });
 
+        stopActiveAudio();
         const isPractice = state.arenaMode === 'practice';
         $('arenaRingWrap').style.display = isPractice ? 'none' : 'inline-flex';
         $('arenaUntimedPill').classList.toggle('show', isPractice);
+        $('openPaletteBtn').classList.toggle('show', isPractice);
         $('practiceActionBar').classList.toggle('show', isPractice);
         if (isPractice) {
           clearInterval(state.timerInterval);
@@ -3986,12 +4291,133 @@
         state.socket.emit('submit_practice');
       });
 
+      $('practicePrevBtn').addEventListener('click', () => {
+        haptic('light');
+        playTone('click');
+        if (!state.socket) return;
+        $('practicePrevBtn').disabled = true;
+        state.socket.emit('prev_practice_question');
+      });
+
       $('practiceNextBtn').addEventListener('click', () => {
         haptic('light');
         playTone('click');
         if (!state.socket) return;
         $('practiceNextBtn').disabled = true;
         state.socket.emit('next_practice_question');
+      });
+
+      // ================= QUESTION PALETTE (NORMAL PRACTICE MODE) =================
+      const PALETTE_PAGE_SIZE = 50;
+
+      function renderQuestionPalette() {
+        const total = state.practiceTotal || 0;
+        const curQ = state.practiceQIndex || 1;
+        const pal = state.practicePalette || { correct: [], wrong: [], skipped: [] };
+        const correctSet = new Set(pal.correct || []);
+        const wrongSet = new Set(pal.wrong || []);
+        const skippedSet = new Set(pal.skipped || []);
+
+        const catName = CATEGORY_LABELS[state.selectedCategory] || 'Practice';
+        $('paletteSubtitle').textContent = `${catName} • ${total.toLocaleString('en-IN')} Questions`;
+        $('palLegCorrect').textContent = `Correct (${correctSet.size})`;
+        $('palLegWrong').textContent = `Wrong (${wrongSet.size})`;
+        $('palLegSkipped').textContent = `Skipped (${skippedSet.size})`;
+        $('paletteJumpInput').max = String(Math.max(1, total));
+        $('paletteJumpInput').placeholder = `Jump to Q# (1-${total})`;
+
+        const totalPages = Math.max(1, Math.ceil(total / PALETTE_PAGE_SIZE));
+        state.palettePage = Math.max(0, Math.min(totalPages - 1, state.palettePage));
+        const startQ = state.palettePage * PALETTE_PAGE_SIZE + 1;
+        const endQ = Math.min(total, startQ + PALETTE_PAGE_SIZE - 1);
+
+        const grid = $('paletteGrid');
+        grid.innerHTML = '';
+        for (let qNum = startQ; qNum <= endQ; qNum++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'pal-tile';
+          if (qNum === curQ) cls += ' current';
+          else if (correctSet.has(qNum)) cls += ' correct';
+          else if (wrongSet.has(qNum)) cls += ' wrong';
+          else if (skippedSet.has(qNum)) cls += ' skipped';
+          btn.className = cls;
+          btn.textContent = String(qNum);
+          btn.addEventListener('click', () => {
+            haptic('light');
+            playTone('click');
+            $('paletteSheet').classList.remove('show');
+            if (state.socket) state.socket.emit('jump_practice_question', { qNumber: qNum });
+          });
+          grid.appendChild(btn);
+        }
+
+        // Range tabs pager
+        const pager = $('palettePager');
+        const rangeTabs = $('paletteRangeTabs');
+        if (totalPages <= 1) {
+          pager.style.display = 'none';
+        } else {
+          pager.style.display = 'flex';
+          $('palettePagePrev').disabled = state.palettePage <= 0;
+          $('palettePageNext').disabled = state.palettePage >= totalPages - 1;
+          rangeTabs.innerHTML = '';
+
+          // Show up to 5 nearby range buttons centered around current page
+          let pStart = Math.max(0, state.palettePage - 2);
+          let pEnd = Math.min(totalPages - 1, pStart + 4);
+          if (pEnd - pStart < 4) pStart = Math.max(0, pEnd - 4);
+
+          for (let p = pStart; p <= pEnd; p++) {
+            const r1 = p * PALETTE_PAGE_SIZE + 1;
+            const r2 = Math.min(total, (p + 1) * PALETTE_PAGE_SIZE);
+            const rBtn = document.createElement('button');
+            rBtn.type = 'button';
+            rBtn.className = 'pal-range-btn' + (p === state.palettePage ? ' active' : '');
+            rBtn.textContent = `${r1}-${r2}`;
+            rBtn.addEventListener('click', () => {
+              haptic('light');
+              state.palettePage = p;
+              renderQuestionPalette();
+            });
+            rangeTabs.appendChild(rBtn);
+          }
+        }
+      }
+
+      function openQuestionPalette() {
+        if (state.arenaMode !== 'practice' || !state.practiceTotal) return;
+        haptic('light');
+        state.palettePage = Math.floor(Math.max(0, state.practiceQIndex - 1) / PALETTE_PAGE_SIZE);
+        $('paletteJumpInput').value = '';
+        renderQuestionPalette();
+        $('paletteSheet').classList.add('show');
+      }
+
+      function jumpFromPaletteInput() {
+        const total = state.practiceTotal || 0;
+        const val = parseInt($('paletteJumpInput').value, 10);
+        if (!Number.isInteger(val) || val < 1 || val > total) {
+          showToast(`Enter a number between 1 and ${total}`);
+          return;
+        }
+        haptic('light');
+        playTone('click');
+        $('paletteSheet').classList.remove('show');
+        if (state.socket) state.socket.emit('jump_practice_question', { qNumber: val });
+      }
+
+      $('openPaletteBtn').addEventListener('click', openQuestionPalette);
+      $('closePaletteBtn').addEventListener('click', () => $('paletteSheet').classList.remove('show'));
+      $('paletteSheet').addEventListener('click', (e) => { if (e.target === $('paletteSheet')) $('paletteSheet').classList.remove('show'); });
+      $('paletteJumpGoBtn').addEventListener('click', jumpFromPaletteInput);
+      $('paletteJumpInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') jumpFromPaletteInput(); });
+      $('palettePagePrev').addEventListener('click', () => {
+        if (state.palettePage > 0) { state.palettePage -= 1; renderQuestionPalette(); }
+      });
+      $('palettePageNext').addEventListener('click', () => {
+        const totalPages = Math.ceil((state.practiceTotal || 0) / PALETTE_PAGE_SIZE);
+        if (state.palettePage < totalPages - 1) { state.palettePage += 1; renderQuestionPalette(); }
       });
 
       // Official Telegram & WhatsApp Channel Buttons (Home + Ladder)
@@ -4611,16 +5037,19 @@
           renderCurrentFlashcard();
         });
 
-        // ---------- NORMAL PRACTICE MODE EVENTS (NO TIMER, UNLIMITED Qs, SUBMIT ANYTIME) ----------
+        // ---------- NORMAL PRACTICE MODE EVENTS (NO TIMER, PREV/NEXT, PALETTE JUMP, SUBMIT ANYTIME) ----------
         socket.on('practice_question', (data) => {
           state.arenaMode = 'practice';
           state.lastMode = 'practice';
+          state.practiceQIndex = data.qIndex || 1;
+          state.practiceTotal = data.totalAvailable || 0;
+          if (data.palette) state.practicePalette = data.palette;
+
           if (!$('overlay-battle').classList.contains('show')) {
             showOverlay('overlay-battle');
           }
           const catName = CATEGORY_LABELS[data.selectedCategory] || CATEGORY_LABELS[state.selectedCategory] || 'Practice';
-          $('arenaQuitBtn').style.display = 'inline-flex';
-          $('arenaQuitBtn').textContent = data.attemptedCount > 0 ? `Submit (${data.attemptedCount})` : 'Exit';
+          $('arenaQuitBtn').style.display = 'none';
           $('arenaProgressNote').textContent = `${catName}`;
           $('arenaLeftLabel').textContent = 'Correct';
           $('arenaLeftVal').className = 'score-pts green';
@@ -4630,21 +5059,32 @@
           $('arenaRightVal').className = 'score-pts fire';
           $('arenaRightVal').textContent = data.wrongCount;
 
+          $('practicePrevBtn').disabled = !data.hasPrev;
           $('practiceSubmitBtn').disabled = false;
           $('practiceSubmitBtn').textContent = data.attemptedCount > 0 ? `✓ Submit (${data.attemptedCount})` : '✓ Submit';
           $('practiceNextBtn').disabled = false;
-          $('practiceNextBtn').textContent = 'Skip →';
 
           renderArenaQuestion(data, (idx) => socket.emit('submit_practice_answer', { optionIndex: idx }), false);
+
+          if (data.existingAnswer) {
+            state.answeredThisRound = true;
+            state.pickedIndex = data.existingAnswer.yourIndex;
+            const title = data.existingAnswer.isCorrect ? 'Correct! (+2 XP):' : 'Explanation:';
+            revealArenaAnswer(data.existingAnswer.correctIndex, data.existingAnswer.explanation, title, false);
+            $('practiceNextBtn').textContent = data.hasNext ? 'Next →' : 'Finish ✓';
+          } else {
+            $('practiceNextBtn').textContent = data.hasNext ? 'Skip →' : 'Finish ✓';
+          }
         });
 
         socket.on('practice_answer_result', (res) => {
+          if (res.palette) state.practicePalette = res.palette;
           $('arenaLeftVal').textContent = res.correctCount;
           $('arenaRightVal').textContent = res.wrongCount;
-          $('arenaQuitBtn').textContent = `Submit (${res.attemptedCount})`;
+          $('practicePrevBtn').disabled = !res.hasPrev;
           $('practiceSubmitBtn').textContent = `✓ Submit (${res.attemptedCount})`;
           $('practiceNextBtn').disabled = false;
-          $('practiceNextBtn').textContent = res.hasMore ? 'Next Question →' : 'Finish & Submit ✓';
+          $('practiceNextBtn').textContent = res.hasNext ? 'Next →' : 'Finish ✓';
 
           if (res.isCorrect) {
             haptic('success'); playTone('correct');
@@ -4657,7 +5097,10 @@
 
         socket.on('practice_end', (res) => {
           clearInterval(state.timerInterval);
+          stopActiveAudio();
+          $('paletteSheet').classList.remove('show');
           $('practiceActionBar').classList.remove('show');
+          $('openPaletteBtn').classList.remove('show');
           $('arenaUntimedPill').classList.remove('show');
           $('arenaRingWrap').style.display = 'inline-flex';
           $('arenaRightVal').className = 'score-pts';

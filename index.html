@@ -1496,6 +1496,121 @@
     .opt-btn.correct .opt-hi-sub { color: inherit; opacity: 0.9; }
     .opt-btn.wrong .opt-hi-sub { color: inherit; opacity: 0.9; }
 
+  
+    /* ================= NORMAL PRACTICE MODE (NO TIMER) ================= */
+    .practice-mode-card {
+      width: 100%;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--primary);
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .practice-mode-card:active {
+      transform: scale(0.985);
+    }
+
+    [data-theme="dark"] .practice-mode-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.18) 0%, var(--surface) 100%);
+      border-color: rgba(59, 130, 246, 0.65);
+    }
+
+    .practice-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .practice-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .practice-info { min-width: 0; }
+
+    .practice-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .practice-sub {
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .practice-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .practice-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .practice-arrow {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .untimed-pill {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .untimed-pill.show { display: inline-flex; }
+
+    .practice-action-bar {
+      display: none;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .practice-action-bar.show { display: grid; }
+
   </style>
 </head>
 <body>
@@ -1646,6 +1761,23 @@
             </div>
           </button>
         </div>
+
+        <!-- NORMAL PRACTICE MODE (NO TIMER, UNLIMITED Qs, SUBMIT ANYTIME) -->
+        <button class="practice-mode-card" id="startPracticeBtn" type="button">
+          <div class="practice-left">
+            <div class="practice-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m9 10 2 2 4-4"/></svg>
+            </div>
+            <div class="practice-info">
+              <div class="practice-title">Normal Practice Mode</div>
+              <div class="practice-sub">No timer • Unlimited Qs • Instant check &amp; Submit anytime</div>
+            </div>
+          </div>
+          <div class="practice-right">
+            <span class="practice-pill">No Timer</span>
+            <span class="practice-arrow">›</span>
+          </div>
+        </button>
 
         <div class="section-head">
           <div class="section-title">Select Subject &amp; Category</div>
@@ -2156,13 +2288,14 @@
           <div id="arenaProgressNote" style="font-size:12px; font-weight:600; color:var(--text-3);"></div>
           <button class="btn-ghost" id="arenaQuitBtn" type="button" style="display:none; padding:4px 10px; font-size:11.5px;">End Run</button>
         </div>
-        <div class="ring-timer-wrap" aria-label="Countdown timer">
+        <div class="ring-timer-wrap" id="arenaRingWrap" aria-label="Countdown timer">
           <svg class="ring-timer-svg" viewBox="0 0 44 44">
             <circle class="ring-timer-bg" cx="22" cy="22" r="18"></circle>
             <circle class="ring-timer-progress" id="arenaTimerRing" cx="22" cy="22" r="18"></circle>
           </svg>
           <span class="ring-timer-num" id="arenaTimerSec">10</span>
         </div>
+        <span class="untimed-pill" id="arenaUntimedPill">∞ No Timer</span>
       </div>
 
       <div class="question-card">
@@ -2185,6 +2318,11 @@
 
       <div class="exp-banner" id="arenaExpBanner">
         <strong id="arenaExpTitle">Explanation:</strong> <span id="arenaExpText"></span>
+      </div>
+
+      <div class="practice-action-bar" id="practiceActionBar">
+        <button class="btn-secondary" id="practiceSubmitBtn" type="button" style="width:auto; padding:12px 16px;">✓ Submit</button>
+        <button class="btn-primary" id="practiceNextBtn" type="button">Skip →</button>
       </div>
 
       <div class="live-board" id="groupLiveBoard">
@@ -3342,7 +3480,15 @@
           optBox.appendChild(btn);
         });
 
-        if (useRoundTimer) startTimerBar(data.durationSec || 10);
+        const isPractice = state.arenaMode === 'practice';
+        $('arenaRingWrap').style.display = isPractice ? 'none' : 'inline-flex';
+        $('arenaUntimedPill').classList.toggle('show', isPractice);
+        $('practiceActionBar').classList.toggle('show', isPractice);
+        if (isPractice) {
+          clearInterval(state.timerInterval);
+        } else if (useRoundTimer) {
+          startTimerBar(data.durationSec || 10);
+        }
       }
 
       function revealArenaAnswer(correctIndex, explanation, titleText, stopTimer = true) {
@@ -3737,6 +3883,16 @@
         state.socket.emit('find_match', { category: state.selectedCategory });
       }
 
+      function startPractice() {
+        haptic('light');
+        playTone('click');
+        if (!ensureConnected()) return;
+        clearJaideepSelection();
+        state.arenaMode = 'practice';
+        state.lastMode = 'practice';
+        state.socket.emit('start_practice', { category: state.selectedCategory });
+      }
+
       function startBlitz() {
         haptic('light');
         playTone('click');
@@ -3781,6 +3937,7 @@
       }
 
       $('centerBattleBtn').addEventListener('click', startRandomBattle);
+      $('startPracticeBtn').addEventListener('click', startPractice);
       $('startBlitzBtn').addEventListener('click', startBlitz);
       $('startSurvivalBtn').addEventListener('click', startSurvival);
       $('startFlashcardsBtn').addEventListener('click', startFlashcards);
@@ -3795,7 +3952,8 @@
           if (state.lastMode === 'survival') return launchJaideepMode('survival');
           if (state.lastMode === 'blitz') return launchJaideepMode('blitz');
         }
-        if (state.lastMode === 'blitz') startBlitz();
+        if (state.lastMode === 'practice') startPractice();
+        else if (state.lastMode === 'blitz') startBlitz();
         else if (state.lastMode === 'survival') startSurvival();
         else if (state.lastMode === 'mistake') startMistakeQuizOrPdf();
         else if (state.lastMode === 'group') {
@@ -3814,10 +3972,26 @@
 
       $('arenaQuitBtn').addEventListener('click', () => {
         if (!state.socket) return hideAllOverlays();
-        if (state.arenaMode === 'blitz') state.socket.emit('quit_blitz');
+        if (state.arenaMode === 'practice') state.socket.emit('submit_practice');
+        else if (state.arenaMode === 'blitz') state.socket.emit('quit_blitz');
         else if (state.arenaMode === 'survival') state.socket.emit('quit_survival');
         else if (state.arenaMode === 'mistake') state.socket.emit('quit_mistake_quiz');
         else if (state.arenaMode === 'normal') state.socket.emit('quit_normal_quiz');
+      });
+
+      $('practiceSubmitBtn').addEventListener('click', () => {
+        haptic('light');
+        if (!state.socket) return hideAllOverlays();
+        $('practiceSubmitBtn').disabled = true;
+        state.socket.emit('submit_practice');
+      });
+
+      $('practiceNextBtn').addEventListener('click', () => {
+        haptic('light');
+        playTone('click');
+        if (!state.socket) return;
+        $('practiceNextBtn').disabled = true;
+        state.socket.emit('next_practice_question');
       });
 
       // Official Telegram & WhatsApp Channel Buttons (Home + Ladder)
@@ -4262,6 +4436,7 @@
           $('arenaRightLabel').textContent = state.opponentName;
           $('arenaLeftVal').className = 'score-pts you';
           $('arenaLeftVal').textContent = '0';
+          $('arenaRightVal').className = 'score-pts';
           $('arenaRightVal').textContent = '0';
           showOverlay('overlay-vs');
         });
@@ -4325,6 +4500,7 @@
           $('arenaLeftVal').textContent = data.solved;
           $('arenaCenterText').textContent = `Q #${data.qIndex}`;
           $('arenaRightLabel').textContent = 'Best';
+          $('arenaRightVal').className = 'score-pts';
           $('arenaRightVal').textContent = data.bestBlitz;
 
           renderArenaQuestion(data, (idx) => socket.emit('submit_blitz_answer', { optionIndex: idx }), false);
@@ -4380,6 +4556,7 @@
           $('arenaLeftVal').textContent = data.streak;
           $('arenaCenterText').textContent = `Q #${data.qIndex}`;
           $('arenaRightLabel').textContent = 'Personal Best';
+          $('arenaRightVal').className = 'score-pts';
           $('arenaRightVal').textContent = data.bestSurvival;
 
           renderArenaQuestion(data, (idx) => socket.emit('submit_survival_answer', { optionIndex: idx }), true);
@@ -4434,6 +4611,86 @@
           renderCurrentFlashcard();
         });
 
+        // ---------- NORMAL PRACTICE MODE EVENTS (NO TIMER, UNLIMITED Qs, SUBMIT ANYTIME) ----------
+        socket.on('practice_question', (data) => {
+          state.arenaMode = 'practice';
+          state.lastMode = 'practice';
+          if (!$('overlay-battle').classList.contains('show')) {
+            showOverlay('overlay-battle');
+          }
+          const catName = CATEGORY_LABELS[data.selectedCategory] || CATEGORY_LABELS[state.selectedCategory] || 'Practice';
+          $('arenaQuitBtn').style.display = 'inline-flex';
+          $('arenaQuitBtn').textContent = data.attemptedCount > 0 ? `Submit (${data.attemptedCount})` : 'Exit';
+          $('arenaProgressNote').textContent = `${catName}`;
+          $('arenaLeftLabel').textContent = 'Correct';
+          $('arenaLeftVal').className = 'score-pts green';
+          $('arenaLeftVal').textContent = data.correctCount;
+          $('arenaCenterText').textContent = `Q ${data.qIndex} / ${data.totalAvailable}`;
+          $('arenaRightLabel').textContent = 'Wrong';
+          $('arenaRightVal').className = 'score-pts fire';
+          $('arenaRightVal').textContent = data.wrongCount;
+
+          $('practiceSubmitBtn').disabled = false;
+          $('practiceSubmitBtn').textContent = data.attemptedCount > 0 ? `✓ Submit (${data.attemptedCount})` : '✓ Submit';
+          $('practiceNextBtn').disabled = false;
+          $('practiceNextBtn').textContent = 'Skip →';
+
+          renderArenaQuestion(data, (idx) => socket.emit('submit_practice_answer', { optionIndex: idx }), false);
+        });
+
+        socket.on('practice_answer_result', (res) => {
+          $('arenaLeftVal').textContent = res.correctCount;
+          $('arenaRightVal').textContent = res.wrongCount;
+          $('arenaQuitBtn').textContent = `Submit (${res.attemptedCount})`;
+          $('practiceSubmitBtn').textContent = `✓ Submit (${res.attemptedCount})`;
+          $('practiceNextBtn').disabled = false;
+          $('practiceNextBtn').textContent = res.hasMore ? 'Next Question →' : 'Finish & Submit ✓';
+
+          if (res.isCorrect) {
+            haptic('success'); playTone('correct');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Correct! (+2 XP):', false);
+          } else {
+            haptic('error'); playTone('wrong');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Explanation:', false);
+          }
+        });
+
+        socket.on('practice_end', (res) => {
+          clearInterval(state.timerInterval);
+          $('practiceActionBar').classList.remove('show');
+          $('arenaUntimedPill').classList.remove('show');
+          $('arenaRingWrap').style.display = 'inline-flex';
+          $('arenaRightVal').className = 'score-pts';
+
+          if (!res.attempted) {
+            hideAllOverlays();
+            showToast('Practice closed (0 questions attempted).');
+            return;
+          }
+
+          state.user.xp = res.newXp;
+          state.user.rank = res.newRank;
+          if (Array.isArray(res.mistakes)) state.user.mistakes = res.mistakes;
+          renderProfile();
+
+          $('resGroupStandingsWrap').style.display = 'none';
+          const pct = Math.round((res.correctCount / res.attempted) * 100);
+          const catName = CATEGORY_LABELS[res.category] || 'Practice';
+          const tag = $('resTag');
+          tag.className = 'result-tag ' + (pct >= 60 ? 'win' : 'draw');
+          tag.textContent = res.completedAll ? `${catName.toUpperCase()} — ALL COMPLETED!` : `${catName.toUpperCase()} SUBMITTED`;
+          $('resTitle').textContent = `Attempted ${res.attempted} Qs • ${pct}% Accuracy`;
+          $('resLeftLbl').textContent = 'Correct';
+          $('resLeftVal').textContent = res.correctCount;
+          $('resRightLbl').textContent = 'Wrong';
+          $('resRightVal').textContent = res.wrongCount;
+          $('resXpDelta').textContent = `+${res.xpDelta} XP • ${res.newRank}`;
+          $('playAgainBtn').textContent = 'Practice Again';
+
+          renderPostMatchReview(res.review || [], 'all');
+          showOverlay('overlay-result');
+        });
+
         // ---------- NORMAL QUIZ MODE EVENTS ----------
         socket.on('normal_round_start', (data) => {
           state.arenaMode = 'normal';
@@ -4447,6 +4704,7 @@
           $('arenaLeftVal').textContent = data.correctCount;
           $('arenaCenterText').textContent = `Q ${data.qIndex} / ${data.total}`;
           $('arenaRightLabel').textContent = 'XP/Right';
+          $('arenaRightVal').className = 'score-pts';
           $('arenaRightVal').textContent = '+2 XP';
 
           renderArenaQuestion(data, (idx) => socket.emit('submit_normal_answer', { optionIndex: idx }), true);
@@ -4500,6 +4758,7 @@
           $('arenaLeftVal').textContent = data.masteredCount;
           $('arenaCenterText').textContent = `Rev ${data.qIndex} / ${data.total}`;
           $('arenaRightLabel').textContent = 'Reward';
+          $('arenaRightVal').className = 'score-pts';
           $('arenaRightVal').textContent = '+5 XP';
 
           renderArenaQuestion(data, (idx) => socket.emit('submit_mistake_answer', { optionIndex: idx }), true);
@@ -4596,6 +4855,7 @@
           if (data.qIndex === 1) $('arenaLeftVal').textContent = '0';
           $('arenaCenterText').textContent = `Q ${data.qIndex} / ${data.total}`;
           $('arenaRightLabel').textContent = 'Players';
+          $('arenaRightVal').className = 'score-pts';
           $('arenaRightVal').textContent = data.playerCount;
           $('arenaProgressNote').textContent = `Group Room • 0 / ${data.playerCount} answered`;
 

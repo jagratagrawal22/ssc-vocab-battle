@@ -1771,6 +1771,246 @@
     }
 
 
+
+    /* ================= NORMAL PRACTICE + CUSTOMISE MODE ROW ================= */
+    .practice-custom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    .mode-card.practice {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+    }
+
+    .mode-card.practice .mode-icon {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .mode-card.practice .mode-pill {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .mode-card.custom {
+      border-color: #5EEAD4;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFA 100%);
+    }
+
+    .mode-card.custom .mode-icon {
+      background: #CCFBF1;
+      color: #0F766E;
+      border: 1px solid #99F6E4;
+    }
+
+    .mode-card.custom .mode-pill {
+      background: #0D9488;
+      color: #FFFFFF;
+    }
+
+    [data-theme="dark"] .mode-card.practice {
+      background: linear-gradient(180deg, var(--surface) 0%, rgba(59, 130, 246, 0.16) 100%);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+
+    [data-theme="dark"] .mode-card.custom {
+      background: linear-gradient(180deg, var(--surface) 0%, rgba(20, 184, 166, 0.14) 100%);
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+
+    [data-theme="dark"] .mode-card.custom .mode-icon {
+      background: rgba(20, 184, 166, 0.18);
+      color: #2DD4BF;
+      border-color: rgba(45, 212, 191, 0.36);
+    }
+
+    [data-theme="dark"] .mode-card.custom .mode-pill {
+      background: #0F766E;
+      color: #CCFBF1;
+    }
+
+    /* ================= CUSTOMISE SETUP OVERLAY ================= */
+    .custom-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .custom-card-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .custom-topics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .custom-topic-chip {
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .custom-topic-chip.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .custom-topic-chip .ct-check {
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .custom-unseen-bar {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .custom-unseen-bar.cycle-done {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #92400E;
+    }
+
+    [data-theme="dark"] .custom-unseen-bar.cycle-done {
+      color: #FCD34D;
+    }
+
+    .custom-reset-link {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-2);
+      flex-shrink: 0;
+    }
+
+    .custom-num-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .custom-num-wrap .text-input {
+      margin-bottom: 0;
+      padding-right: 54px;
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .custom-num-unit {
+      position: absolute;
+      right: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-3);
+      pointer-events: none;
+    }
+
+    .quick-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quick-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .custom-timer-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #CCFBF1;
+      border: 1px solid #5EEAD4;
+      color: #0F766E;
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    [data-theme="dark"] .custom-timer-pill {
+      background: rgba(20, 184, 166, 0.18);
+      border-color: rgba(45, 212, 191, 0.4);
+      color: #2DD4BF;
+    }
+
+    .custom-timer-pill.show { display: inline-flex; }
+
+    .custom-timer-pill.urgent {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .exam-chip.teal {
+      background: #CCFBF1;
+      color: #0F766E;
+    }
+
+    [data-theme="dark"] .exam-chip.teal {
+      background: rgba(20, 184, 166, 0.18);
+      color: #2DD4BF;
+    }
+
   </style>
 </head>
 <body>
@@ -1922,22 +2162,34 @@
           </button>
         </div>
 
-        <!-- NORMAL PRACTICE MODE (NO TIMER, UNLIMITED Qs, SUBMIT ANYTIME) -->
-        <button class="practice-mode-card" id="startPracticeBtn" type="button">
-          <div class="practice-left">
-            <div class="practice-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m9 10 2 2 4-4"/></svg>
+        <!-- NORMAL PRACTICE & CUSTOMISE MODE SIDE-BY-SIDE -->
+        <div class="practice-custom-row">
+          <button class="mode-card practice" id="startPracticeBtn" type="button">
+            <div class="mode-head">
+              <div class="mode-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m9 10 2 2 4-4"/></svg>
+              </div>
+              <span class="mode-pill">No Timer</span>
             </div>
-            <div class="practice-info">
-              <div class="practice-title">Normal Practice Mode</div>
-              <div class="practice-sub">No timer • Unlimited Qs • Instant check &amp; Submit anytime</div>
+            <div>
+              <div class="mode-title">Normal Practice</div>
+              <div class="mode-sub">Unlimited Qs &amp; Submit anytime</div>
             </div>
-          </div>
-          <div class="practice-right">
-            <span class="practice-pill">No Timer</span>
-            <span class="practice-arrow">›</span>
-          </div>
-        </button>
+          </button>
+
+          <button class="mode-card custom" id="openCustomiseBtn" type="button">
+            <div class="mode-head">
+              <div class="mode-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              </div>
+              <span class="mode-pill">Custom</span>
+            </div>
+            <div>
+              <div class="mode-title">Customise Mode</div>
+              <div class="mode-sub">Pick topic, Qs &amp; timer • No repeat</div>
+            </div>
+          </button>
+        </div>
 
         <div class="section-head">
           <div class="section-title">Select Subject &amp; Category</div>
@@ -2457,6 +2709,7 @@
             <span class="ring-timer-num" id="arenaTimerSec">10</span>
           </div>
           <span class="untimed-pill" id="arenaUntimedPill">∞ No Timer</span>
+          <span class="custom-timer-pill" id="arenaCustomTimerPill">⏱ 15:00</span>
           <button class="palette-trigger-btn" id="openPaletteBtn" type="button" title="Question Palette" aria-label="Question Palette">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
               <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
@@ -2703,6 +2956,84 @@
     </div>
   </div>
 
+  <!-- OVERLAY 8: CUSTOMISE MODE SETUP (ZERO-REPEAT PER TOPIC) -->
+  <div class="overlay" id="overlay-customise">
+    <div class="overlay-inner">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:7px; margin-bottom:2px;">
+            <h2 style="font-size:19px; font-weight:800; letter-spacing:-0.02em;">Customise Mode</h2>
+            <span class="exam-chip teal">Custom</span>
+          </div>
+          <div style="font-size:12px; color:var(--text-3); font-weight:500;">Zero Repeat • Build Your Own Test</div>
+        </div>
+        <button class="btn-ghost" id="closeCustomiseBtn" type="button">← Back</button>
+      </div>
+
+      <!-- CARD 1: SUBJECT & TOPIC -->
+      <div class="custom-card">
+        <div class="custom-card-title">1. Select Subject &amp; Topic</div>
+        <div class="subject-switch-bar" id="customSubjectSwitch" style="margin-bottom:0;">
+          <button class="subject-tab active" data-csubj="vocab" type="button">📖 English Vocab</button>
+          <button class="subject-tab" data-csubj="gk" type="button">🌍 GK / GS</button>
+        </div>
+
+        <div class="gk-lang-bar" id="customGkLangBar" style="margin-top:10px; margin-bottom:0;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-2);">GK Language:</div>
+          <div class="pill-tabs" id="customGkLangTabs">
+            <button class="pill-tab" data-lang="en" type="button">EN</button>
+            <button class="pill-tab" data-lang="hi" type="button">हिन्दी</button>
+            <button class="pill-tab active" data-lang="both" type="button">EN + हि</button>
+          </div>
+        </div>
+
+        <div class="custom-topics-grid" id="customTopicsGrid"></div>
+
+        <div class="custom-unseen-bar" id="customUnseenBar">
+          <span id="customUnseenText">Loading available questions...</span>
+          <button class="custom-reset-link" id="customResetTopicBtn" type="button" style="display:none;">↻ Reset</button>
+        </div>
+      </div>
+
+      <!-- CARD 2: NUMBER OF QUESTIONS -->
+      <div class="custom-card">
+        <div class="custom-card-title">2. Number of Questions</div>
+        <div class="custom-num-wrap">
+          <input type="number" min="1" max="500" inputmode="numeric" class="text-input" id="customQCountInput" value="25" placeholder="Enter questions" />
+          <span class="custom-num-unit">Qs</span>
+        </div>
+        <div class="quick-pills-row" id="customQPills">
+          <button class="quick-pill" data-cq="10" type="button">10</button>
+          <button class="quick-pill active" data-cq="25" type="button">25</button>
+          <button class="quick-pill" data-cq="50" type="button">50</button>
+          <button class="quick-pill" data-cq="100" type="button">100</button>
+        </div>
+      </div>
+
+      <!-- CARD 3: TIME LIMIT -->
+      <div class="custom-card">
+        <div class="custom-card-title">3. Time Limit (Minutes)</div>
+        <div class="custom-num-wrap">
+          <input type="number" min="1" max="180" inputmode="numeric" class="text-input" id="customTimeInput" value="15" placeholder="Enter minutes" />
+          <span class="custom-num-unit">Min</span>
+        </div>
+        <div class="quick-pills-row" id="customTimePills">
+          <button class="quick-pill" data-ct="5" type="button">5m</button>
+          <button class="quick-pill" data-ct="10" type="button">10m</button>
+          <button class="quick-pill active" data-ct="15" type="button">15m</button>
+          <button class="quick-pill" data-ct="30" type="button">30m</button>
+          <button class="quick-pill" data-ct="60" type="button">60m</button>
+        </div>
+      </div>
+
+      <div style="margin-top:auto; padding-top:6px;">
+        <button class="btn-primary" id="startCustomTestBtn" type="button" style="padding:14px 16px; font-size:15px;">
+          Start Custom Test (25 Qs • 15 min)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- BOTTOM SHEET 5: NORMAL PRACTICE QUESTION PALETTE -->
   <div class="sheet-backdrop" id="paletteSheet">
     <div class="sheet-box palette-sheet-box">
@@ -2850,7 +3181,13 @@
         practiceQIndex: 1,
         practiceTotal: 0,
         practicePalette: { correct: [], wrong: [], skipped: [] },
-        palettePage: 0
+        palettePage: 0,
+        customSubject: 'vocab',
+        customCategory: 'ows',
+        customQCount: 25,
+        customTimeMin: 15,
+        customStats: {},
+        customEndAt: 0
       };
 
       (function detectStartParam() {
@@ -2906,7 +3243,7 @@
 
       function syncLanguageControls() {
         const lbl = langLabel(state.gkLang);
-        document.querySelectorAll('#gkLangTabs .pill-tab').forEach((btn) => {
+        document.querySelectorAll('#gkLangTabs .pill-tab, #customGkLangTabs .pill-tab').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.lang === state.gkLang);
         });
         if ($('arenaLangToggle')) $('arenaLangToggle').textContent = lbl;
@@ -3184,7 +3521,7 @@
       }
 
       function hideAllOverlays() {
-        ['overlay-channel-gate', 'overlay-search', 'overlay-group-lobby', 'overlay-vs', 'overlay-battle', 'overlay-flashcards', 'overlay-result', 'overlay-jaideep'].forEach((id) => {
+        ['overlay-channel-gate', 'overlay-search', 'overlay-group-lobby', 'overlay-vs', 'overlay-battle', 'overlay-flashcards', 'overlay-result', 'overlay-jaideep', 'overlay-customise'].forEach((id) => {
           $(id).classList.remove('show');
         });
         clearInterval(state.timerInterval);
@@ -3239,6 +3576,28 @@
         };
         tick();
         state.timerInterval = setInterval(tick, 90);
+      }
+
+      function formatClockMMSS(ms) {
+        const totalSec = Math.max(0, Math.ceil(ms / 1000));
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function startCustomGlobalClock(timeLeftMs) {
+        state.customEndAt = Date.now() + Math.max(0, timeLeftMs);
+        clearInterval(state.timerInterval);
+        const pill = $('arenaCustomTimerPill');
+
+        const tick = () => {
+          const left = Math.max(0, state.customEndAt - Date.now());
+          pill.textContent = `⏱ ${formatClockMMSS(left)}`;
+          pill.classList.toggle('urgent', left <= 60000);
+          if (left <= 0) clearInterval(state.timerInterval);
+        };
+        tick();
+        state.timerInterval = setInterval(tick, 250);
       }
 
       function showTimeDelta(delta) {
@@ -3785,13 +4144,16 @@
 
         stopActiveAudio();
         const isPractice = state.arenaMode === 'practice';
-        $('arenaRingWrap').style.display = isPractice ? 'none' : 'inline-flex';
+        const isCustom = state.arenaMode === 'custom';
+        const hasNavAndPalette = isPractice || isCustom;
+        $('arenaRingWrap').style.display = hasNavAndPalette ? 'none' : 'inline-flex';
         $('arenaUntimedPill').classList.toggle('show', isPractice);
-        $('openPaletteBtn').classList.toggle('show', isPractice);
-        $('practiceActionBar').classList.toggle('show', isPractice);
+        $('arenaCustomTimerPill').classList.toggle('show', isCustom);
+        $('openPaletteBtn').classList.toggle('show', hasNavAndPalette);
+        $('practiceActionBar').classList.toggle('show', hasNavAndPalette);
         if (isPractice) {
           clearInterval(state.timerInterval);
-        } else if (useRoundTimer) {
+        } else if (!isCustom && useRoundTimer) {
           startTimerBar(data.durationSec || 10);
         }
       }
@@ -4257,7 +4619,8 @@
           if (state.lastMode === 'survival') return launchJaideepMode('survival');
           if (state.lastMode === 'blitz') return launchJaideepMode('blitz');
         }
-        if (state.lastMode === 'practice') startPractice();
+        if (state.lastMode === 'custom') openCustomiseMode();
+        else if (state.lastMode === 'practice') startPractice();
         else if (state.lastMode === 'blitz') startBlitz();
         else if (state.lastMode === 'survival') startSurvival();
         else if (state.lastMode === 'mistake') startMistakeQuizOrPdf();
@@ -4277,7 +4640,8 @@
 
       $('arenaQuitBtn').addEventListener('click', () => {
         if (!state.socket) return hideAllOverlays();
-        if (state.arenaMode === 'practice') state.socket.emit('submit_practice');
+        if (state.arenaMode === 'custom') state.socket.emit('submit_custom_test');
+        else if (state.arenaMode === 'practice') state.socket.emit('submit_practice');
         else if (state.arenaMode === 'blitz') state.socket.emit('quit_blitz');
         else if (state.arenaMode === 'survival') state.socket.emit('quit_survival');
         else if (state.arenaMode === 'mistake') state.socket.emit('quit_mistake_quiz');
@@ -4288,7 +4652,8 @@
         haptic('light');
         if (!state.socket) return hideAllOverlays();
         $('practiceSubmitBtn').disabled = true;
-        state.socket.emit('submit_practice');
+        if (state.arenaMode === 'custom') state.socket.emit('submit_custom_test');
+        else state.socket.emit('submit_practice');
       });
 
       $('practicePrevBtn').addEventListener('click', () => {
@@ -4296,7 +4661,8 @@
         playTone('click');
         if (!state.socket) return;
         $('practicePrevBtn').disabled = true;
-        state.socket.emit('prev_practice_question');
+        if (state.arenaMode === 'custom') state.socket.emit('prev_custom_question');
+        else state.socket.emit('prev_practice_question');
       });
 
       $('practiceNextBtn').addEventListener('click', () => {
@@ -4304,7 +4670,200 @@
         playTone('click');
         if (!state.socket) return;
         $('practiceNextBtn').disabled = true;
-        state.socket.emit('next_practice_question');
+        if (state.arenaMode === 'custom') state.socket.emit('next_custom_question');
+        else state.socket.emit('next_practice_question');
+      });
+
+      // ================= CUSTOMISE MODE SETUP CONTROLLER =================
+      const CUSTOM_VOCAB_TOPICS = [
+        { id: 'ows', label: 'One Word (OWS)' },
+        { id: 'synonyms', label: 'Synonyms & Ant.' },
+        { id: 'spelling', label: 'Spelling Traps' },
+        { id: 'idioms', label: 'Idioms & Phrases' },
+        { id: 'mix', label: 'Vocab Mix' }
+      ];
+
+      const CUSTOM_GK_TOPICS = [
+        { id: 'gk_polity', label: 'Indian Polity' },
+        { id: 'gk_history', label: 'History' },
+        { id: 'gk_geography', label: 'Geography & Env.' },
+        { id: 'gk_science', label: 'Science & Tech' },
+        { id: 'gk_economics', label: 'Economics' },
+        { id: 'gk_art_culture', label: 'Art & Culture' },
+        { id: 'static_gk', label: 'Static GK' },
+        { id: 'gk_current', label: 'Current Affairs' },
+        { id: 'gk_mix', label: 'All GK / GS Mix' }
+      ];
+
+      function renderCustomiseTopics() {
+        const isGk = state.customSubject === 'gk';
+        document.querySelectorAll('#customSubjectSwitch .subject-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.csubj === state.customSubject);
+        });
+        $('customGkLangBar').classList.toggle('show', isGk);
+        syncLanguageControls();
+
+        const list = isGk ? CUSTOM_GK_TOPICS : CUSTOM_VOCAB_TOPICS;
+        if (!list.some((t) => t.id === state.customCategory)) {
+          state.customCategory = list[0].id;
+        }
+
+        const grid = $('customTopicsGrid');
+        grid.innerHTML = '';
+        list.forEach((t) => {
+          const isSel = t.id === state.customCategory;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'custom-topic-chip' + (isSel ? ' selected' : '');
+          chip.innerHTML = `<span>${escapeHtml(t.label)}</span><span class="ct-check">${isSel ? '✓' : ''}</span>`;
+          chip.addEventListener('click', () => {
+            haptic('light');
+            playTone('click');
+            state.customCategory = t.id;
+            renderCustomiseTopics();
+            updateCustomiseSummary();
+          });
+          grid.appendChild(chip);
+        });
+      }
+
+      function updateCustomiseSummary() {
+        const stats = state.customStats && state.customStats[state.customCategory];
+        const bar = $('customUnseenBar');
+        const txt = $('customUnseenText');
+        const resetBtn = $('customResetTopicBtn');
+
+        let maxQ = 500;
+        if (stats) {
+          maxQ = Math.max(1, stats.total || 0);
+          $('customQCountInput').max = String(maxQ);
+          if (stats.total === 0) {
+            bar.classList.add('cycle-done');
+            txt.textContent = 'No questions uploaded in this topic yet.';
+            resetBtn.style.display = 'none';
+          } else if (stats.unseen === 0) {
+            bar.classList.add('cycle-done');
+            txt.textContent = `↻ All ${stats.total.toLocaleString('en-IN')} Qs done! Next test starts fresh cycle`;
+            resetBtn.style.display = 'inline-block';
+          } else {
+            bar.classList.remove('cycle-done');
+            txt.textContent = `✓ ${stats.unseen.toLocaleString('en-IN')} / ${stats.total.toLocaleString('en-IN')} New Unseen Qs Left • No Repeat`;
+            resetBtn.style.display = stats.seen > 0 ? 'inline-block' : 'none';
+          }
+        } else {
+          bar.classList.remove('cycle-done');
+          txt.textContent = 'Loading topic question count...';
+          resetBtn.style.display = 'none';
+        }
+
+        const qVal = Math.max(1, parseInt($('customQCountInput').value, 10) || state.customQCount || 25);
+        const tVal = Math.max(1, parseInt($('customTimeInput').value, 10) || state.customTimeMin || 15);
+        state.customQCount = qVal;
+        state.customTimeMin = tVal;
+
+        document.querySelectorAll('#customQPills .quick-pill').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.cq) === qVal);
+        });
+        document.querySelectorAll('#customTimePills .quick-pill').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.ct) === tVal);
+        });
+
+        const cappedQ = stats && stats.total > 0 ? Math.min(qVal, stats.total) : qVal;
+        $('startCustomTestBtn').disabled = Boolean(stats && stats.total === 0);
+        $('startCustomTestBtn').textContent = `Start Custom Test (${cappedQ} Qs • ${tVal} min)`;
+      }
+
+      function openCustomiseMode() {
+        haptic('light');
+        playTone('click');
+        if (!ensureConnected()) return;
+        clearJaideepSelection();
+        // Pre-select the user's currently active subject & topic from Home
+        state.customSubject = GK_CAT_SET.has(state.selectedCategory) ? 'gk' : 'vocab';
+        state.customCategory = state.selectedCategory;
+        $('customQCountInput').value = String(state.customQCount || 25);
+        $('customTimeInput').value = String(state.customTimeMin || 15);
+
+        showOverlay('overlay-customise');
+        renderCustomiseTopics();
+        updateCustomiseSummary();
+        state.socket.emit('get_custom_stats');
+      }
+
+      $('openCustomiseBtn').addEventListener('click', openCustomiseMode);
+      $('closeCustomiseBtn').addEventListener('click', hideAllOverlays);
+
+      document.querySelectorAll('#customSubjectSwitch .subject-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic('light');
+          playTone('click');
+          state.customSubject = btn.dataset.csubj === 'gk' ? 'gk' : 'vocab';
+          renderCustomiseTopics();
+          updateCustomiseSummary();
+        });
+      });
+
+      document.querySelectorAll('#customGkLangTabs .pill-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic('light');
+          setGkLanguage(btn.dataset.lang, true);
+        });
+      });
+
+      document.querySelectorAll('#customQPills .quick-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic('light');
+          $('customQCountInput').value = btn.dataset.cq;
+          updateCustomiseSummary();
+        });
+      });
+
+      document.querySelectorAll('#customTimePills .quick-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic('light');
+          $('customTimeInput').value = btn.dataset.ct;
+          updateCustomiseSummary();
+        });
+      });
+
+      $('customQCountInput').addEventListener('input', updateCustomiseSummary);
+      $('customTimeInput').addEventListener('input', updateCustomiseSummary);
+
+      $('customResetTopicBtn').addEventListener('click', () => {
+        haptic('light');
+        if (!ensureConnected()) return;
+        state.socket.emit('reset_custom_topic', { category: state.customCategory });
+      });
+
+      $('startCustomTestBtn').addEventListener('click', () => {
+        haptic('light');
+        playTone('click');
+        if (!ensureConnected()) return;
+        const stats = state.customStats && state.customStats[state.customCategory];
+        let qCount = parseInt($('customQCountInput').value, 10);
+        let tMin = parseInt($('customTimeInput').value, 10);
+
+        if (!Number.isInteger(qCount) || qCount < 1) {
+          return showToast('Please enter at least 1 question.');
+        }
+        if (stats && stats.total > 0 && qCount > stats.total) {
+          qCount = stats.total;
+          $('customQCountInput').value = String(qCount);
+          showToast(`Max ${stats.total} questions available in this topic.`);
+        }
+        if (!Number.isInteger(tMin) || tMin < 1 || tMin > 180) {
+          return showToast('Please enter time between 1 and 180 minutes.');
+        }
+
+        state.customQCount = qCount;
+        state.customTimeMin = tMin;
+        state.arenaMode = 'custom';
+        state.lastMode = 'custom';
+        state.socket.emit('start_custom_test', {
+          category: state.customCategory,
+          questionCount: qCount,
+          timeMinutes: tMin
+        });
       });
 
       // ================= QUESTION PALETTE (NORMAL PRACTICE MODE) =================
@@ -4318,7 +4877,8 @@
         const wrongSet = new Set(pal.wrong || []);
         const skippedSet = new Set(pal.skipped || []);
 
-        const catName = CATEGORY_LABELS[state.selectedCategory] || 'Practice';
+        const activeCatKey = state.arenaMode === 'custom' ? state.customCategory : state.selectedCategory;
+        const catName = CATEGORY_LABELS[activeCatKey] || 'Practice';
         $('paletteSubtitle').textContent = `${catName} • ${total.toLocaleString('en-IN')} Questions`;
         $('palLegCorrect').textContent = `Correct (${correctSet.size})`;
         $('palLegWrong').textContent = `Wrong (${wrongSet.size})`;
@@ -4347,7 +4907,7 @@
             haptic('light');
             playTone('click');
             $('paletteSheet').classList.remove('show');
-            if (state.socket) state.socket.emit('jump_practice_question', { qNumber: qNum });
+            if (state.socket) state.socket.emit(state.arenaMode === 'custom' ? 'jump_custom_question' : 'jump_practice_question', { qNumber: qNum });
           });
           grid.appendChild(btn);
         }
@@ -4386,7 +4946,7 @@
       }
 
       function openQuestionPalette() {
-        if (state.arenaMode !== 'practice' || !state.practiceTotal) return;
+        if ((state.arenaMode !== 'practice' && state.arenaMode !== 'custom') || !state.practiceTotal) return;
         haptic('light');
         state.palettePage = Math.floor(Math.max(0, state.practiceQIndex - 1) / PALETTE_PAGE_SIZE);
         $('paletteJumpInput').value = '';
@@ -4404,7 +4964,7 @@
         haptic('light');
         playTone('click');
         $('paletteSheet').classList.remove('show');
-        if (state.socket) state.socket.emit('jump_practice_question', { qNumber: val });
+        if (state.socket) state.socket.emit(state.arenaMode === 'custom' ? 'jump_custom_question' : 'jump_practice_question', { qNumber: val });
       }
 
       $('openPaletteBtn').addEventListener('click', openQuestionPalette);
@@ -5129,6 +5689,125 @@
           $('resRightVal').textContent = res.wrongCount;
           $('resXpDelta').textContent = `+${res.xpDelta} XP • ${res.newRank}`;
           $('playAgainBtn').textContent = 'Practice Again';
+
+          renderPostMatchReview(res.review || [], 'all');
+          showOverlay('overlay-result');
+        });
+
+        // ---------- CUSTOMISE MODE EVENTS (ZERO-REPEAT + OVERALL TIMER + PALETTE) ----------
+        socket.on('custom_stats', ({ topics, resetTopic } = {}) => {
+          if (topics && typeof topics === 'object') {
+            state.customStats = topics;
+            if ($('overlay-customise').classList.contains('show')) {
+              updateCustomiseSummary();
+            }
+          }
+          if (resetTopic) {
+            showToast(`Cycle reset for ${CATEGORY_LABELS[resetTopic] || resetTopic}! All Qs fresh again.`);
+          }
+        });
+
+        socket.on('custom_question', (data) => {
+          state.arenaMode = 'custom';
+          state.lastMode = 'custom';
+          state.practiceQIndex = data.qIndex || 1;
+          state.practiceTotal = data.totalAvailable || 0;
+          if (data.palette) state.practicePalette = data.palette;
+
+          if (!$('overlay-battle').classList.contains('show')) {
+            showOverlay('overlay-battle');
+          }
+          if (data.cycleReset) {
+            showToast('Topic cycle complete — refreshed with fresh questions!');
+          }
+
+          const catName = CATEGORY_LABELS[data.selectedCategory] || CATEGORY_LABELS[state.customCategory] || 'Custom Test';
+          $('arenaQuitBtn').style.display = 'none';
+          $('arenaProgressNote').textContent = `${catName} • Custom`;
+          $('arenaLeftLabel').textContent = 'Correct';
+          $('arenaLeftVal').className = 'score-pts green';
+          $('arenaLeftVal').textContent = data.correctCount;
+          $('arenaCenterText').textContent = `Q ${data.qIndex} / ${data.totalAvailable}`;
+          $('arenaRightLabel').textContent = 'Wrong';
+          $('arenaRightVal').className = 'score-pts fire';
+          $('arenaRightVal').textContent = data.wrongCount;
+
+          $('practicePrevBtn').disabled = !data.hasPrev;
+          $('practiceSubmitBtn').disabled = false;
+          $('practiceSubmitBtn').textContent = data.attemptedCount > 0 ? `✓ Submit (${data.attemptedCount})` : '✓ Submit';
+          $('practiceNextBtn').disabled = false;
+
+          renderArenaQuestion(data, (idx) => socket.emit('submit_custom_answer', { optionIndex: idx }), false);
+          startCustomGlobalClock(data.timeLeftMs);
+
+          if (data.existingAnswer) {
+            state.answeredThisRound = true;
+            state.pickedIndex = data.existingAnswer.yourIndex;
+            const title = data.existingAnswer.isCorrect ? 'Correct! (+2 XP):' : 'Explanation:';
+            revealArenaAnswer(data.existingAnswer.correctIndex, data.existingAnswer.explanation, title, false);
+            $('practiceNextBtn').textContent = data.hasNext ? 'Next →' : 'Finish ✓';
+          } else {
+            $('practiceNextBtn').textContent = data.hasNext ? 'Skip →' : 'Finish ✓';
+          }
+        });
+
+        socket.on('custom_answer_result', (res) => {
+          if (res.palette) state.practicePalette = res.palette;
+          $('arenaLeftVal').textContent = res.correctCount;
+          $('arenaRightVal').textContent = res.wrongCount;
+          $('practicePrevBtn').disabled = !res.hasPrev;
+          $('practiceSubmitBtn').textContent = `✓ Submit (${res.attemptedCount})`;
+          $('practiceNextBtn').disabled = false;
+          $('practiceNextBtn').textContent = res.hasNext ? 'Next →' : 'Finish ✓';
+          if (typeof res.timeLeftMs === 'number') startCustomGlobalClock(res.timeLeftMs);
+
+          if (res.isCorrect) {
+            haptic('success'); playTone('correct');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Correct! (+2 XP):', false);
+          } else {
+            haptic('error'); playTone('wrong');
+            revealArenaAnswer(res.correctIndex, res.explanation, 'Explanation:', false);
+          }
+        });
+
+        socket.on('custom_end', (res) => {
+          clearInterval(state.timerInterval);
+          stopActiveAudio();
+          $('paletteSheet').classList.remove('show');
+          $('practiceActionBar').classList.remove('show');
+          $('openPaletteBtn').classList.remove('show');
+          $('arenaUntimedPill').classList.remove('show');
+          $('arenaCustomTimerPill').classList.remove('show');
+          $('arenaRingWrap').style.display = 'inline-flex';
+          $('arenaRightVal').className = 'score-pts';
+
+          if (!res.attempted && !res.timedOut) {
+            hideAllOverlays();
+            showToast('Custom Test closed (0 questions attempted).');
+            return;
+          }
+
+          state.user.xp = res.newXp;
+          state.user.rank = res.newRank;
+          if (Array.isArray(res.mistakes)) state.user.mistakes = res.mistakes;
+          renderProfile();
+
+          $('resGroupStandingsWrap').style.display = 'none';
+          const pct = res.attempted > 0 ? Math.round((res.correctCount / res.attempted) * 100) : 0;
+          const catName = CATEGORY_LABELS[res.category] || 'Custom Test';
+          const tag = $('resTag');
+          tag.className = 'result-tag ' + (pct >= 60 ? 'win' : 'draw');
+          tag.textContent = res.timedOut
+            ? `⏱ TIME UP • ${catName.toUpperCase()}`
+            : `CUSTOM TEST COMPLETE • ${catName.toUpperCase()}`;
+          $('resTitle').textContent = `${res.correctCount} / ${res.totalQuestions} Right (${pct}% Accuracy)`;
+          $('resLeftLbl').textContent = 'Correct';
+          $('resLeftVal').textContent = res.correctCount;
+          $('resRightLbl').textContent = 'Wrong';
+          $('resRightVal').textContent = res.wrongCount;
+          const leftInfo = typeof res.unseenLeft === 'number' ? ` • ${res.unseenLeft} New Qs Left` : '';
+          $('resXpDelta').textContent = `+${res.xpDelta} XP • ${res.newRank}${leftInfo}`;
+          $('playAgainBtn').textContent = 'New Custom Test';
 
           renderPostMatchReview(res.review || [], 'all');
           showOverlay('overlay-result');

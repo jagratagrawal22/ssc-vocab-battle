@@ -2011,6 +2011,21 @@
       color: #2DD4BF;
     }
 
+
+    /* ================= INSTANT ARENA SKELETON SHIMMER ================= */
+    .skel-line {
+      height: 14px;
+      border-radius: 7px;
+      background: linear-gradient(90deg, var(--surface-soft) 25%, var(--border) 50%, var(--surface-soft) 75%);
+      background-size: 200% 100%;
+      animation: skelPulse 1.1s infinite linear;
+    }
+
+    @keyframes skelPulse {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
   </style>
 </head>
 <body>
@@ -3987,6 +4002,71 @@
         }
       }
 
+      function buildReviewCardElement(item) {
+        const letters = ['A', 'B', 'C', 'D'];
+        const card = document.createElement('div');
+        card.className = 'review-card ' + (item.isCorrect ? 'correct-border' : 'wrong-border');
+        const correctOptText = (item.options && item.options[item.correctIndex]) || '';
+        const correctOptHi = (Array.isArray(item.optionsHi) && item.optionsHi.length === 4) ? (item.optionsHi[item.correctIndex] || '') : '';
+        const yourOptText = item.yourIndex !== null && item.yourIndex !== undefined && item.options
+          ? item.options[item.yourIndex]
+          : null;
+        const yourOptHi = item.yourIndex !== null && item.yourIndex !== undefined && Array.isArray(item.optionsHi) && item.optionsHi.length === 4
+          ? (item.optionsHi[item.yourIndex] || '')
+          : '';
+        const starredNow = isQuestionStarred(item.question);
+
+        const statusChip = item.isCorrect
+          ? `<span class="exam-chip green">✓ Right</span>`
+          : `<span class="exam-chip red">${yourOptText ? '✕ Wrong' : '⏱ Timeout'}</span>`;
+
+        card.innerHTML = `
+          <div class="review-top">
+            <span class="exam-chip">Q${item.qIndex} • ${escapeHtml(item.examTag || 'SSC PYQ')}</span>
+            <div class="card-tools">
+              ${statusChip}
+              <button class="icon-btn speak-btn" type="button" title="Pronounce" style="width:28px; height:28px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+              <button class="icon-btn star-btn ${starredNow ? 'starred' : ''}" type="button" title="Star" style="width:28px; height:28px;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="${starredNow ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="review-q">${formatBilingualQuestionHtml(item.question, item.questionHi)}</div>
+          ${!item.isCorrect && yourOptText ? `<div class="review-line yours-wrong">Your Answer: (${letters[item.yourIndex]}) ${formatBilingualInlineText(yourOptText, yourOptHi)}</div>` : ''}
+          <div class="review-line ans-correct">Correct Answer: (${letters[item.correctIndex]}) ${formatBilingualInlineText(correctOptText, correctOptHi)}</div>
+          ${item.explanation ? `<div class="review-exp"><strong>Note:</strong> ${escapeHtml(item.explanation)}</div>` : ''}
+        `;
+
+        const spBtn = card.querySelector('.speak-btn');
+        spBtn.addEventListener('click', () => {
+          const txt = (state.gkLang === 'hi' && item.questionHi) ? item.questionHi : extractSpeakableText(item.question, correctOptText);
+          speakText(txt, spBtn);
+        });
+
+        const stBtn = card.querySelector('.star-btn');
+        stBtn.addEventListener('click', () => {
+          const nowStar = toggleStarItem({
+            question: item.question,
+            questionHi: item.questionHi || '',
+            correctAnswer: correctOptText,
+            correctAnswerHi: correctOptHi,
+            options: item.options,
+            optionsHi: item.optionsHi || [],
+            category: item.category,
+            examTag: item.examTag,
+            explanation: item.explanation,
+            explanationHi: item.explanationHi || ''
+          });
+          stBtn.classList.toggle('starred', nowStar);
+          stBtn.querySelector('svg').setAttribute('fill', nowStar ? 'currentColor' : 'none');
+          renderVault();
+        });
+
+        return card;
+      }
+
       function renderPostMatchReview(reviewList, filter = 'all') {
         const list = Array.isArray(reviewList) ? reviewList : [];
         const section = $('reviewSection');
@@ -4022,71 +4102,35 @@
           return;
         }
 
-        const letters = ['A', 'B', 'C', 'D'];
         container.innerHTML = '';
-        filtered.forEach((item) => {
-          const card = document.createElement('div');
-          card.className = 'review-card ' + (item.isCorrect ? 'correct-border' : 'wrong-border');
-          const correctOptText = (item.options && item.options[item.correctIndex]) || '';
-          const correctOptHi = (Array.isArray(item.optionsHi) && item.optionsHi.length === 4) ? (item.optionsHi[item.correctIndex] || '') : '';
-          const yourOptText = item.yourIndex !== null && item.yourIndex !== undefined && item.options
-            ? item.options[item.yourIndex]
-            : null;
-          const yourOptHi = item.yourIndex !== null && item.yourIndex !== undefined && Array.isArray(item.optionsHi) && item.optionsHi.length === 4
-            ? (item.optionsHi[item.yourIndex] || '')
-            : '';
-          const starredNow = isQuestionStarred(item.question);
+        const CHUNK_SIZE = 20;
+        let renderedCount = 0;
 
-          const statusChip = item.isCorrect
-            ? `<span class="exam-chip green">✓ Right</span>`
-            : `<span class="exam-chip red">${yourOptText ? '✕ Wrong' : '⏱ Timeout'}</span>`;
+        const appendNextChunk = () => {
+          const existingMoreBtn = container.querySelector('.review-more-btn');
+          if (existingMoreBtn) existingMoreBtn.remove();
 
-          card.innerHTML = `
-            <div class="review-top">
-              <span class="exam-chip">Q${item.qIndex} • ${escapeHtml(item.examTag || 'SSC PYQ')}</span>
-              <div class="card-tools">
-                ${statusChip}
-                <button class="icon-btn speak-btn" type="button" title="Pronounce" style="width:28px; height:28px;">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                </button>
-                <button class="icon-btn star-btn ${starredNow ? 'starred' : ''}" type="button" title="Star" style="width:28px; height:28px;">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="${starredNow ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </button>
-              </div>
-            </div>
-            <div class="review-q">${formatBilingualQuestionHtml(item.question, item.questionHi)}</div>
-            ${!item.isCorrect && yourOptText ? `<div class="review-line yours-wrong">Your Answer: (${letters[item.yourIndex]}) ${formatBilingualInlineText(yourOptText, yourOptHi)}</div>` : ''}
-            <div class="review-line ans-correct">Correct Answer: (${letters[item.correctIndex]}) ${formatBilingualInlineText(correctOptText, correctOptHi)}</div>
-            ${item.explanation ? `<div class="review-exp"><strong>Note:</strong> ${escapeHtml(item.explanation)}</div>` : ''}
-          `;
+          const frag = document.createDocumentFragment();
+          const end = Math.min(filtered.length, renderedCount + CHUNK_SIZE);
+          for (let i = renderedCount; i < end; i++) {
+            frag.appendChild(buildReviewCardElement(filtered[i]));
+          }
+          renderedCount = end;
+          container.appendChild(frag);
 
-          const spBtn = card.querySelector('.speak-btn');
-          spBtn.addEventListener('click', () => {
-            const txt = (state.gkLang === 'hi' && item.questionHi) ? item.questionHi : extractSpeakableText(item.question, correctOptText);
-            speakText(txt, spBtn);
-          });
+          if (renderedCount < filtered.length) {
+            const left = filtered.length - renderedCount;
+            const moreBtn = document.createElement('button');
+            moreBtn.type = 'button';
+            moreBtn.className = 'btn-secondary review-more-btn';
+            moreBtn.style.marginTop = '6px';
+            moreBtn.textContent = `Load More (${left} remaining)`;
+            moreBtn.addEventListener('click', appendNextChunk);
+            container.appendChild(moreBtn);
+          }
+        };
 
-          const stBtn = card.querySelector('.star-btn');
-          stBtn.addEventListener('click', () => {
-            const nowStar = toggleStarItem({
-              question: item.question,
-              questionHi: item.questionHi || '',
-              correctAnswer: correctOptText,
-              correctAnswerHi: correctOptHi,
-              options: item.options,
-              optionsHi: item.optionsHi || [],
-              category: item.category,
-              examTag: item.examTag,
-              explanation: item.explanation,
-              explanationHi: item.explanationHi || ''
-            });
-            stBtn.classList.toggle('starred', nowStar);
-            stBtn.querySelector('svg').setAttribute('fill', nowStar ? 'currentColor' : 'none');
-            renderVault();
-          });
-
-          container.appendChild(card);
-        });
+        appendNextChunk();
       }
 
       function syncArenaStarIcon() {
@@ -4550,6 +4594,28 @@
         state.socket.emit('find_match', { category: state.selectedCategory });
       }
 
+      function openInstantArenaLoader(mode, catKey, subtitle) {
+        const catName = CATEGORY_LABELS[catKey] || 'Practice';
+        showOverlay('overlay-battle');
+        $('arenaProgressNote').textContent = subtitle || catName;
+        $('arenaCenterText').textContent = 'Loading...';
+        $('arenaLeftLabel').textContent = mode === 'blitz' ? 'Solved' : mode === 'survival' ? 'Streak' : 'Correct';
+        $('arenaLeftVal').textContent = '0';
+        $('arenaRightLabel').textContent = (mode === 'practice' || mode === 'custom') ? 'Wrong' : 'Best';
+        $('arenaRightVal').textContent = '0';
+        $('arenaExamTag').textContent = catName;
+        $('arenaLangToggle').classList.remove('show');
+        $('arenaExpBanner').classList.remove('show');
+        $('groupLiveBoard').classList.remove('show');
+        $('practiceActionBar').classList.remove('show');
+        $('openPaletteBtn').classList.remove('show');
+        $('arenaUntimedPill').classList.toggle('show', mode === 'practice');
+        $('arenaCustomTimerPill').classList.toggle('show', mode === 'custom');
+        $('arenaRingWrap').style.display = (mode === 'practice' || mode === 'custom') ? 'none' : 'inline-flex';
+        $('arenaQuestion').innerHTML = '<div class="skel-line" style="width:88%; margin-bottom:8px;"></div><div class="skel-line" style="width:62%;"></div>';
+        $('arenaOptions').innerHTML = [1, 2, 3, 4].map(() => '<div class="opt-btn" style="pointer-events:none;"><div class="skel-line" style="width:70%;"></div></div>').join('');
+      }
+
       function startPractice() {
         haptic('light');
         playTone('click');
@@ -4557,6 +4623,7 @@
         clearJaideepSelection();
         state.arenaMode = 'practice';
         state.lastMode = 'practice';
+        openInstantArenaLoader('practice', state.selectedCategory, CATEGORY_LABELS[state.selectedCategory]);
         state.socket.emit('start_practice', { category: state.selectedCategory });
       }
 
@@ -4567,6 +4634,7 @@
         clearJaideepSelection();
         state.arenaMode = 'blitz';
         state.lastMode = 'blitz';
+        openInstantArenaLoader('blitz', state.selectedCategory, '60s Time Attack • +2s Right / -3s Wrong');
         state.socket.emit('start_blitz', { category: state.selectedCategory });
       }
 
@@ -4577,6 +4645,7 @@
         clearJaideepSelection();
         state.arenaMode = 'survival';
         state.lastMode = 'survival';
+        openInstantArenaLoader('survival', state.selectedCategory, 'Sudden Death • 1 Wrong = Game Over');
         state.socket.emit('start_survival', { category: state.selectedCategory });
       }
 
@@ -4586,6 +4655,10 @@
         if (!ensureConnected()) return;
         clearJaideepSelection();
         $('fcHeaderTitle').textContent = CATEGORY_LABELS[state.selectedCategory] || 'Swipe Flashcards';
+        $('fcCounterText').textContent = 'Loading deck...';
+        $('fcQuestion').innerHTML = '<div class="skel-line" style="width:82%; margin:0 auto 10px;"></div><div class="skel-line" style="width:55%; margin:0 auto;"></div>';
+        $('fcAnswerBox').classList.remove('show');
+        showOverlay('overlay-flashcards');
         state.socket.emit('get_flashcards', { category: state.selectedCategory, count: 20 });
       }
 
@@ -4650,8 +4723,10 @@
 
       $('practiceSubmitBtn').addEventListener('click', () => {
         haptic('light');
+        playTone('click');
         if (!state.socket) return hideAllOverlays();
         $('practiceSubmitBtn').disabled = true;
+        $('practiceSubmitBtn').textContent = 'Submitting...';
         if (state.arenaMode === 'custom') state.socket.emit('submit_custom_test');
         else state.socket.emit('submit_practice');
       });
@@ -4769,8 +4844,20 @@
         });
 
         const cappedQ = stats && stats.total > 0 ? Math.min(qVal, stats.total) : qVal;
-        $('startCustomTestBtn').disabled = Boolean(stats && stats.total === 0);
-        $('startCustomTestBtn').textContent = `Start Custom Test (${cappedQ} Qs • ${tVal} min)`;
+        $('startCustomTestBtn').disabled = false;
+        $('startCustomTestBtn').textContent = (stats && stats.total === 0)
+          ? 'No Questions in This Topic Yet'
+          : `Start Custom Test (${cappedQ} Qs • ${tVal} min)`;
+      }
+
+      let customStartWatchdog = null;
+      function resetCustomStartBtn() {
+        clearTimeout(customStartWatchdog);
+        customStartWatchdog = null;
+        if ($('startCustomTestBtn')) {
+          $('startCustomTestBtn').disabled = false;
+          updateCustomiseSummary();
+        }
       }
 
       function openCustomiseMode() {
@@ -4778,6 +4865,7 @@
         playTone('click');
         if (!ensureConnected()) return;
         clearJaideepSelection();
+        clearTimeout(customStartWatchdog);
         // Pre-select the user's currently active subject & topic from Home
         state.customSubject = GK_CAT_SET.has(state.selectedCategory) ? 'gk' : 'vocab';
         state.customCategory = state.selectedCategory;
@@ -4840,6 +4928,9 @@
         playTone('click');
         if (!ensureConnected()) return;
         const stats = state.customStats && state.customStats[state.customCategory];
+        if (stats && stats.total === 0) {
+          return showToast('Is topic mein abhi koi question uploaded nahi hai.');
+        }
         let qCount = parseInt($('customQCountInput').value, 10);
         let tMin = parseInt($('customTimeInput').value, 10);
 
@@ -4859,6 +4950,18 @@
         state.customTimeMin = tMin;
         state.arenaMode = 'custom';
         state.lastMode = 'custom';
+
+        const btn = $('startCustomTestBtn');
+        btn.disabled = true;
+        btn.textContent = 'Starting Custom Test...';
+        clearTimeout(customStartWatchdog);
+        customStartWatchdog = setTimeout(() => {
+          resetCustomStartBtn();
+          showToast('Server se response nahi aaya — Render par server.js deploy check karein.');
+        }, 7000);
+
+        openInstantArenaLoader('custom', state.customCategory, `${CATEGORY_LABELS[state.customCategory] || 'Custom'} • Custom`);
+        $('arenaCustomTimerPill').textContent = `⏱ ${String(tMin).padStart(2, '0')}:00`;
         state.socket.emit('start_custom_test', {
           category: state.customCategory,
           questionCount: qCount,
@@ -5337,6 +5440,8 @@
           $('overlay-channel-gate').classList.remove('show');
           setStatus('live', 'Live');
           renderProfile();
+          // Preload Customise Mode question counts silently in background for 0ms open
+          socket.emit('get_custom_stats');
 
           // Handle deep-link startapp parameter (room_, grp_, blitz, spelling, flashcards)
           if (state.pendingStartParam) {
@@ -5368,7 +5473,10 @@
         });
 
         socket.on('error_msg', (msg) => {
-          hideAllOverlays();
+          resetCustomStartBtn();
+          if (!$('overlay-customise').classList.contains('show')) {
+            hideAllOverlays();
+          }
           showToast(msg || 'Something went wrong.');
         });
 
@@ -5708,6 +5816,8 @@
         });
 
         socket.on('custom_question', (data) => {
+          clearTimeout(customStartWatchdog);
+          customStartWatchdog = null;
           state.arenaMode = 'custom';
           state.lastMode = 'custom';
           state.practiceQIndex = data.qIndex || 1;
@@ -6061,6 +6171,8 @@
       }
 
       renderProfile();
+      // Pre-warm Render server HTTP + TLS immediately in parallel with Socket.IO handshake
+      fetch(`${BACKEND_URL.replace(/\/$/, '')}/health`, { mode: 'cors', cache: 'no-store' }).catch(() => {});
       connectSocket();
     })();
   </script>
